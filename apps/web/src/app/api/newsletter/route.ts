@@ -9,8 +9,10 @@ import {
   readJsonLimited,
   requireApiViewer,
 } from "@/lib/security/api-guard";
+import { hydrateDocuments } from "@/lib/persist/file-store";
 
 export async function POST(request: NextRequest) {
+  await hydrateDocuments();
   const limited = enforceRateLimit(request, { key: "newsletter", limit: 20 });
   if (limited) return limited;
 
@@ -30,7 +32,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: false, message: "E-mail requis" }, { status: 400 });
     }
     return NextResponse.json(
-      subscribeNewsletter(body.email, body.source ?? "api"),
+      await subscribeNewsletter(body.email, body.source ?? "api"),
     );
   }
   if (action === "confirm" || action === "unsubscribe") {
@@ -41,13 +43,13 @@ export async function POST(request: NextRequest) {
     if (!body.id) {
       return NextResponse.json({ ok: false, message: "id requis" }, { status: 400 });
     }
-    return NextResponse.json(confirmSubscriber(body.id));
+    return NextResponse.json(await confirmSubscriber(body.id));
   }
   if (action === "unsubscribe") {
     if (!body.email) {
       return NextResponse.json({ ok: false, message: "E-mail requis" }, { status: 400 });
     }
-    return NextResponse.json(unsubscribeByEmail(body.email));
+    return NextResponse.json(await unsubscribeByEmail(body.email));
   }
 
   return NextResponse.json({ ok: false, message: "Action inconnue" }, { status: 400 });

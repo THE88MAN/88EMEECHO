@@ -37,8 +37,8 @@ function store(): Store {
   return g.__echoDistributionStore;
 }
 
-function persist() {
-  writeJsonFile("distribution.json", store());
+async function persist(): Promise<void> {
+  await writeJsonFile("distribution.json", store());
 }
 
 export type DistributionActionResult = {
@@ -77,10 +77,10 @@ export function getDistributionSnapshot(): DistributionSnapshot {
   };
 }
 
-export function subscribeNewsletter(
+export async function subscribeNewsletter(
   emailRaw: string,
   source = "unknown",
-): DistributionActionResult {
+): Promise<DistributionActionResult> {
   const email = emailRaw.trim().toLowerCase();
   if (!EMAIL_RE.test(email)) {
     return { ok: false, message: "Adresse e-mail invalide." };
@@ -100,7 +100,7 @@ export function subscribeNewsletter(
     if (existing.status === "unsubscribed") {
       existing.status = "pending";
       existing.confirmedAt = null;
-      persist();
+      await persist();
       return {
         ok: true,
         message:
@@ -118,7 +118,7 @@ export function subscribeNewsletter(
     createdAt: new Date().toISOString(),
     confirmedAt: null,
   });
-  persist();
+  await persist();
   return {
     ok: true,
     message:
@@ -126,29 +126,29 @@ export function subscribeNewsletter(
   };
 }
 
-export function confirmSubscriber(id: string): DistributionActionResult {
+export async function confirmSubscriber(id: string): Promise<DistributionActionResult> {
   const sub = store().subscribers.find((s) => s.id === id);
   if (!sub) return { ok: false, message: "Abonné introuvable." };
   sub.status = "confirmed";
   sub.confirmedAt = new Date().toISOString();
-  persist();
+  await persist();
   return { ok: true, message: "Abonné confirmé." };
 }
 
-export function unsubscribeByEmail(emailRaw: string): DistributionActionResult {
+export async function unsubscribeByEmail(emailRaw: string): Promise<DistributionActionResult> {
   const email = emailRaw.trim().toLowerCase();
   const sub = store().subscribers.find((s) => s.email === email);
   if (!sub) return { ok: false, message: "Adresse introuvable." };
   sub.status = "unsubscribed";
-  persist();
+  await persist();
   return { ok: true, message: "Désinscription enregistrée." };
 }
 
-export function recordShare(input: {
+export async function recordShare(input: {
   channel: ShareChannel;
   path: string;
   title: string;
-}): DistributionActionResult {
+}): Promise<DistributionActionResult> {
   const event: ShareEvent = {
     id: `sh-${Date.now()}`,
     channel: input.channel,
@@ -170,14 +170,14 @@ export function recordShare(input: {
       isDemo: true,
     });
   }
-  persist();
+  await persist();
   return { ok: true, message: `Partage ${input.channel} enregistré.` };
 }
 
-export function recordPageView(
+export async function recordPageView(
   path: string,
   title: string,
-): DistributionActionResult {
+): Promise<DistributionActionResult> {
   const page = store().pageStats.find((p) => p.path === path);
   if (page) {
     page.views += 1;
@@ -190,6 +190,6 @@ export function recordPageView(
       isDemo: true,
     });
   }
-  persist();
+  await persist();
   return { ok: true, message: "Vue enregistrée." };
 }

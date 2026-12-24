@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordShare, type ShareChannel } from "@/lib/distribution";
 import { enforceRateLimit, readJsonLimited } from "@/lib/security/api-guard";
+import { hydrateDocuments } from "@/lib/persist/file-store";
 
 const CHANNELS: ShareChannel[] = [
   "copy",
@@ -12,6 +13,7 @@ const CHANNELS: ShareChannel[] = [
 ];
 
 export async function POST(request: NextRequest) {
+  await hydrateDocuments();
   const limited = enforceRateLimit(request, { key: "share", limit: 40 });
   if (limited) return limited;
 
@@ -34,7 +36,7 @@ export async function POST(request: NextRequest) {
   }
 
   return NextResponse.json(
-    recordShare({
+    await recordShare({
       channel: body.channel,
       path: body.path,
       title: body.title,

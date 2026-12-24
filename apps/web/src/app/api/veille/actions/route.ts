@@ -13,6 +13,7 @@ import {
   readJsonLimited,
   requireApiViewer,
 } from "@/lib/security/api-guard";
+import { hydrateDocuments } from "@/lib/persist/file-store";
 
 type Action =
   | "start_run"
@@ -26,6 +27,7 @@ type Action =
 export async function POST(request: NextRequest) {
   const auth = await requireApiViewer(request);
   if (auth instanceof Response) return auth;
+  await hydrateDocuments();
 
   const limited = enforceRateLimit(request, { key: "veille", limit: 60 });
   if (limited) return limited;
@@ -43,31 +45,31 @@ export async function POST(request: NextRequest) {
 
   switch (action) {
     case "start_run":
-      result = startVeilleRun(label);
+      result = await startVeilleRun(label);
       break;
     case "suspend_run":
       if (!runId) return NextResponse.json({ ok: false, message: "runId requis" }, { status: 400 });
-      result = suspendVeilleRun(runId);
+      result = await suspendVeilleRun(runId);
       break;
     case "resume_run":
       if (!runId) return NextResponse.json({ ok: false, message: "runId requis" }, { status: 400 });
-      result = resumeVeilleRun(runId);
+      result = await resumeVeilleRun(runId);
       break;
     case "advance_item":
       if (!itemId) return NextResponse.json({ ok: false, message: "itemId requis" }, { status: 400 });
-      result = advanceItemStage(itemId);
+      result = await advanceItemStage(itemId);
       break;
     case "validate_item":
       if (!itemId) return NextResponse.json({ ok: false, message: "itemId requis" }, { status: 400 });
-      result = humanValidateItem(itemId);
+      result = await humanValidateItem(itemId);
       break;
     case "publish_item":
       if (!itemId) return NextResponse.json({ ok: false, message: "itemId requis" }, { status: 400 });
-      result = humanPublishItem(itemId);
+      result = await humanPublishItem(itemId);
       break;
     case "correction_item":
       if (!itemId) return NextResponse.json({ ok: false, message: "itemId requis" }, { status: 400 });
-      result = markCorrectionNeeded(itemId);
+      result = await markCorrectionNeeded(itemId);
       break;
     default:
       return NextResponse.json({ ok: false, message: "Action inconnue" }, { status: 400 });

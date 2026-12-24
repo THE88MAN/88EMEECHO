@@ -6,6 +6,7 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/distribution";
+import { hydrateDocuments } from "@/lib/persist/file-store";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +20,7 @@ function escapeXml(s: string): string {
 }
 
 export async function GET() {
+  await hydrateDocuments();
   const articles = listJournalArticles()
     .slice()
     .sort((a, b) => {

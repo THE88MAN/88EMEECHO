@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { addInquiry, type InquiryKind } from "@/lib/inquiries/store";
 import { enforceRateLimit, readJsonLimited } from "@/lib/security/api-guard";
+import { hydrateDocuments } from "@/lib/persist/file-store";
 
 const KINDS: InquiryKind[] = [
   "partenaire",
@@ -11,6 +12,7 @@ const KINDS: InquiryKind[] = [
 ];
 
 export async function POST(request: NextRequest) {
+  await hydrateDocuments();
   const limited = enforceRateLimit(request, { key: "inquiries", limit: 12 });
   if (limited) return limited;
 
@@ -30,7 +32,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  addInquiry({
+  await addInquiry({
     kind,
     name: name.trim(),
     email: email.trim().toLowerCase(),

@@ -1,11 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Bebas_Neue,
-  Cinzel,
-  Oswald,
-  Source_Sans_3,
-  Source_Serif_4,
-} from "next/font/google";
+import localFont from "next/font/local";
 import { PublicChrome } from "@/components/PublicChrome";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -22,45 +16,45 @@ import {
 } from "@/lib/distribution";
 import "./globals.css";
 
-const display = Source_Serif_4({
+const display = localFont({
+  src: "../fonts/source-serif-4-latin.woff2",
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "400 700",
   display: "swap",
 });
 
-const condensed = Bebas_Neue({
+const condensed = localFont({
+  src: "../fonts/bebas-neue-latin.woff2",
   variable: "--font-condensed",
-  subsets: ["latin"],
-  weight: ["400"],
+  weight: "400",
   display: "swap",
 });
 
-const carton = Cinzel({
+const carton = localFont({
+  src: "../fonts/cinzel-latin.woff2",
   variable: "--font-carton",
-  subsets: ["latin"],
-  weight: ["500", "700"],
+  weight: "500 700",
   display: "swap",
 });
 
-const sans = Source_Sans_3({
+const sans = localFont({
+  src: "../fonts/source-sans-3-latin.woff2",
   variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "400 600",
   display: "swap",
 });
 
-const serif = Source_Serif_4({
+const serif = localFont({
+  src: "../fonts/source-serif-4-latin.woff2",
   variable: "--font-serif",
-  subsets: ["latin"],
-  weight: ["400", "600"],
+  weight: "400 700",
   display: "swap",
 });
 
-const oswald = Oswald({
+const oswald = localFont({
+  src: "../fonts/oswald-latin.woff2",
   variable: "--font-oswald",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: "400 500",
   display: "swap",
 });
 
@@ -105,11 +99,13 @@ export const metadata: Metadata = {
     : {}),
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { hydrateDocuments } = await import("@/lib/persist/file-store");
+  await hydrateDocuments();
   return (
     <html lang="fr">
       <body
