@@ -195,6 +195,12 @@ export default function HomePage() {
                   />
                 </div>
               ) : null}
+              {dossier.assets[0]?.caption ? (
+                <p className="mb-3 font-serif text-xs text-ink/60">
+                  {publicCopy(dossier.assets[0].caption)}
+                  {dossier.assets[0].credit ? ` · ${dossier.assets[0].credit}` : ""}
+                </p>
+              ) : null}
               <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-ink/45">
                 Archives, cartes, chronologie
               </p>

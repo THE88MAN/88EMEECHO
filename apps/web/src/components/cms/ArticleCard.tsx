@@ -25,7 +25,8 @@ export function ArticleCard({
         src={article.coverSrc}
         alt={article.coverAlt ?? article.title}
         credit={article.coverCredit}
-        label="Illustration éditoriale"
+        caption={article.coverCaption}
+        label="Illustration éditoriale — aucun lieu représenté"
       />
       <div className="p-4">
         <ContentLabelBadge label={article.contentLabel} />

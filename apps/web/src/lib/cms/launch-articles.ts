@@ -17,7 +17,7 @@ function article(input: {
   rubricSlug: RubricSlug;
   contentLabel: ContentLabel;
   sourceIds: string[];
-  photo: CreditedPhoto;
+  photo?: CreditedPhoto | null;
   country: string;
   region: GeoRegion;
   sourceDate: string;
@@ -39,12 +39,15 @@ function article(input: {
     publishedAt: PUBLISHED,
     updatedAt: PUBLISHED,
     une: input.une,
-    coverKind: "archive",
-    coverSrc: input.photo.src,
-    coverAlt: input.photo.alt,
-    coverCredit: `${input.photo.credit} · ${input.photo.license}`,
-    coverLicense: input.photo.license,
-    coverSourceUrl: input.photo.sourceUrl,
+    coverKind: input.photo ? "archive" : "illustration",
+    coverSrc: input.photo?.src ?? null,
+    coverAlt: input.photo?.alt ?? null,
+    coverCredit: input.photo
+      ? `${input.photo.credit} · ${input.photo.license}`
+      : null,
+    coverCaption: input.photo?.caption ?? null,
+    coverLicense: input.photo?.license ?? null,
+    coverSourceUrl: input.photo?.sourceUrl ?? null,
     country: input.country,
     region: input.region,
     sourceDate: input.sourceDate,
@@ -62,7 +65,7 @@ export const launchArticles: CmsArticle[] = [
     rubricSlug: "actualites",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-graphic"],
-    photo: PHOTOS.makola,
+    photo: null,
     country: "Ghana",
     region: "afrique",
     sourceDate: "2026-12-23",
@@ -138,7 +141,7 @@ Ce texte est une information contemporaine vérifiée à partir de la source cit
     rubricSlug: "actualites",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-graphic"],
-    photo: PHOTOS.makola,
+    photo: null,
     country: "Ghana",
     region: "afrique",
     sourceDate: "2026-12-23",
@@ -177,7 +180,7 @@ Ce texte est une information contemporaine vérifiée à partir de la source cit
     rubricSlug: "actualites",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-graphic"],
-    photo: PHOTOS.makola,
+    photo: null,
     country: "Ghana",
     region: "afrique",
     sourceDate: "2026-12-23",
@@ -216,7 +219,7 @@ Ce texte est une information contemporaine vérifiée à partir de la source cit
     rubricSlug: "actualites",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-premium-times"],
-    photo: PHOTOS.lagos,
+    photo: null,
     country: "Nigeria",
     region: "afrique",
     sourceDate: "2026-12-23",
@@ -253,7 +256,7 @@ Ce texte est une information contemporaine vérifiée à partir de la source cit
     rubricSlug: "actualites",
     contentLabel: "analyse_geopolitique",
     sourceIds: ["src-namibian"],
-    photo: PHOTOS.nairobi,
+    photo: null,
     country: "Namibie",
     region: "afrique",
     sourceDate: "2026-12-23",
@@ -273,7 +276,7 @@ La Namibie est ici regardée par son économie productive et par les limites de 
 
 ## Incertitudes
 
-Le chiffre de 2,6 % est une prévision rapportée par The Namibian. L’article consulté ne nomme pas, dans les premiers paragraphes, l’institution auteure de la prévision. Cette rédaction ne transforme donc pas ce chiffre en statistique officielle. La photographie associée montre Nairobi : aucune image namibienne sous licence vérifiée n’a été retenue pour cette publication.
+Le chiffre de 2,6 % est une prévision rapportée par The Namibian. L’article consulté ne nomme pas, dans les premiers paragraphes, l’institution auteure de la prévision. Cette rédaction ne transforme donc pas ce chiffre en statistique officielle. Aucune photographie namibienne sous licence vérifiée n’accompagne ce texte. L’illustration affichée ne représente aucun lieu.
 
 ## Sources
 
@@ -292,7 +295,7 @@ Ce texte est une information contemporaine vérifiée à partir de la source cit
     rubricSlug: "actualites",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-namibian"],
-    photo: PHOTOS.nairobi,
+    photo: null,
     country: "Namibie",
     region: "afrique",
     sourceDate: "2026-12-23",
@@ -312,7 +315,7 @@ Le crédit agricole est un outil de production, pas seulement un indicateur de d
 
 ## Incertitudes
 
-Les chiffres viennent d’Agribank, via The Namibian. Ils ne mesurent pas le crédit accordé par l’ensemble des banques namibiennes. Le texte ne donne pas, dans les passages consultés, le montant total prêté. Comme pour l’autre article namibien, aucune photographie locale sous licence vérifiée n’accompagne cette publication ; l’image de Nairobi est un contexte régional, pas une vue de Windhoek.
+Les chiffres viennent d’Agribank, via The Namibian. Ils ne mesurent pas le crédit accordé par l’ensemble des banques namibiennes. Le texte ne donne pas, dans les passages consultés, le montant total prêté. Comme pour l’autre article namibien, aucune photographie locale sous licence vérifiée n’accompagne cette publication. L’illustration affichée ne représente aucun lieu.
 
 ## Sources
 
@@ -370,7 +373,7 @@ Ce texte est une information contemporaine vérifiée à partir de la source cit
     rubricSlug: "diasporas",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-gleaner"],
-    photo: PHOTOS.kingston,
+    photo: null,
     country: "Jamaïque",
     region: "caraibes-antilles",
     sourceDate: "2026-12-23",
@@ -390,7 +393,7 @@ Ce récit parle de transmission, de cuisine, de calendrier familial et de distan
 
 ## Incertitudes
 
-Faute d’accès au texte intégral, d’autres témoignages annoncés par l’article ne sont pas repris. Aucun chiffre de population diasporique n’est avancé. La photographie de Kingston ne montre pas Shandean Reid.
+Faute d’accès au texte intégral, d’autres témoignages annoncés par l’article ne sont pas repris. Aucun chiffre de population diasporique n’est avancé. Aucune photographie des personnes citées n’accompagne ce texte. L’illustration affichée ne représente aucun lieu.
 
 ## Sources
 
@@ -409,7 +412,7 @@ Ce texte est une information contemporaine vérifiée à partir de la source cit
     rubricSlug: "actualites",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-daily-maverick"],
-    photo: PHOTOS.robben,
+    photo: null,
     country: "Afrique du Sud",
     region: "afrique",
     sourceDate: "2026-12-23",
@@ -427,7 +430,7 @@ Une prévision météorologique n’est pas un récit de catastrophe. Elle sert 
 
 ## Incertitudes
 
-Le chiffre de 40 °C est celui annoncé par Daily Maverick pour l’intérieur occidental. Cette rédaction n’a pas consulté le bulletin du service météorologique sud-africain. Une prévision peut être révisée. La photographie de Robben Island est une image du pays, pas une illustration de la température du jour.
+Le chiffre de 40 °C est celui annoncé par Daily Maverick pour l’intérieur occidental. Cette rédaction n’a pas consulté le bulletin du service météorologique sud-africain. Une prévision peut être révisée. Aucune photographie du jour n’accompagne ce texte. L’illustration affichée ne représente aucun lieu.
 
 ## Sources
 

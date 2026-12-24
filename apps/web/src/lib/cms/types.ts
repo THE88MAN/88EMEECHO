@@ -77,6 +77,7 @@ export type CmsArticle = {
   coverSrc?: string | null;
   coverAlt?: string | null;
   coverCredit?: string | null;
+  coverCaption?: string | null;
   coverLicense?: string | null;
   coverSourceUrl?: string | null;
   country?: string | null;

@@ -6,12 +6,14 @@ export function EditorialVisual({
   src,
   alt = "",
   credit,
+  caption,
 }: {
   label?: string;
   tall?: boolean;
   src?: string | null;
   alt?: string;
   credit?: string | null;
+  caption?: string | null;
 }) {
   if (src) {
     return (
@@ -21,8 +23,8 @@ export function EditorialVisual({
         }`}
       >
         <Image src={src} alt={alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 640px" />
-        <figcaption className="absolute bottom-0 left-0 right-0 bg-ink/70 px-2 py-1 font-sans text-[9px] uppercase tracking-[0.12em] text-ivory">
-          {credit ?? label}
+        <figcaption className="absolute bottom-0 left-0 right-0 bg-ink/75 px-2 py-1 font-sans text-[10px] leading-snug text-ivory">
+          {caption ?? credit ?? label}
         </figcaption>
       </figure>
     );

@@ -95,12 +95,13 @@ export default async function ArticlePage({ params }: Props) {
           <EditorialVisual
             src={article.coverSrc}
             alt={article.coverAlt ?? title}
-            credit={
-              article.coverCredit
-                ? `${article.coverCredit}${article.coverSourceUrl ? " · photographie de lieu ou d’archive visuelle" : ""}`
-                : null
+            credit={article.coverCredit}
+            caption={
+              article.coverCaption
+                ? `${article.coverCaption}${article.coverCredit ? ` · ${article.coverCredit}` : ""}`
+                : article.coverCredit
             }
-            label="Illustration éditoriale"
+            label="Illustration éditoriale — aucun lieu représenté"
             tall
           />
           {article.country || article.sourceDate ? (

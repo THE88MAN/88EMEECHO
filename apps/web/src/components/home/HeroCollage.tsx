@@ -2,24 +2,24 @@ import Image from "next/image";
 import { PHOTOS } from "@/lib/cms/media";
 
 const shots = [
-  { photo: PHOTOS.citadelle, className: "left-3 top-6 h-36 w-28 rotate-[-8deg] md:left-6 md:h-48 md:w-36" },
-  { photo: PHOTOS.lalibela, className: "right-3 top-4 h-32 w-40 rotate-[4deg] md:right-8 md:h-40 md:w-52" },
-  { photo: PHOTOS.makola, className: "bottom-8 left-4 h-32 w-28 rotate-[5deg] md:left-8 md:h-44 md:w-36" },
-  { photo: PHOTOS.kingston, className: "bottom-6 right-4 h-28 w-40 rotate-[-3deg] md:right-10 md:h-36 md:w-52" },
+  { photo: PHOTOS.citadelle, place: "Citadelle, Haïti", className: "left-3 top-6 h-36 w-28 rotate-[-8deg] md:left-6 md:h-48 md:w-36" },
+  { photo: PHOTOS.lalibela, place: "Lalibela, Éthiopie", className: "right-3 top-4 h-32 w-40 rotate-[4deg] md:right-8 md:h-40 md:w-52" },
+  { photo: PHOTOS.makola, place: "Makola, Accra", className: "bottom-8 left-4 h-32 w-28 rotate-[5deg] md:left-8 md:h-44 md:w-36" },
+  { photo: PHOTOS.kingston, place: "Kingston, Jamaïque", className: "bottom-6 right-4 h-28 w-40 rotate-[-3deg] md:right-10 md:h-36 md:w-52" },
 ];
 
 export function HeroCollage() {
   return (
     <div className="relative min-h-[420px] overflow-hidden md:min-h-[560px]">
       <div className="paper absolute inset-3 rotate-[-2deg] shadow-2xl md:inset-6" />
-      {shots.map(({ photo, className }) => (
+      {shots.map(({ photo, place, className }) => (
         <figure
           key={photo.src}
           className={`absolute overflow-hidden border border-ivory/30 bg-ink shadow-xl ${className}`}
         >
           <Image src={photo.src} alt={photo.alt} fill className="object-cover" sizes="220px" />
           <figcaption className="absolute bottom-0 left-0 right-0 bg-ink/65 px-1 py-0.5 font-sans text-[8px] uppercase tracking-[0.08em] text-ivory">
-            {photo.credit}
+            {place} · {photo.credit}
           </figcaption>
         </figure>
       ))}
@@ -33,7 +33,7 @@ export function HeroCollage() {
           priority
         />
         <p className="absolute bottom-2 right-2 bg-ink/70 px-1 font-sans text-[8px] uppercase tracking-[0.12em] text-ivory">
-          {PHOTOS.greatZimbabwe.credit}
+          Grand Zimbabwe · {PHOTOS.greatZimbabwe.credit}
         </p>
       </div>
       <div

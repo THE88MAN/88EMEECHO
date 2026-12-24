@@ -71,7 +71,7 @@ export default function RejoindrePage() {
           <figure key={photo.src} className="relative h-52 overflow-hidden border border-ink/10">
             <Image src={photo.src} alt={photo.alt} fill className="object-cover" sizes="33vw" />
             <figcaption className="absolute bottom-0 left-0 right-0 bg-ink/70 px-2 py-1 font-sans text-[9px] uppercase tracking-[0.12em] text-ivory">
-              {photo.credit} · {photo.license}
+              {photo.alt} · {photo.credit} · {photo.license}
             </figcaption>
           </figure>
         ))}
