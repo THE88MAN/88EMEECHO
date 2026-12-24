@@ -2,18 +2,16 @@
 
 export const ADMIN_COOKIE = "echo_admin_session";
 
-function secret(): string {
-  return (
-    process.env.ADMIN_SESSION_SECRET ||
-    process.env.ADMIN_PASSWORD ||
-    "echo-local-session"
-  );
+function secret(): string | null {
+  const password = process.env.ADMIN_PASSWORD;
+  if (!password) return null;
+  return process.env.ADMIN_SESSION_SECRET || password;
 }
 
-async function hmacHex(message: string): Promise<string> {
+async function hmacHex(message: string, keyMaterial: string): Promise<string> {
   const key = await crypto.subtle.importKey(
     "raw",
-    new TextEncoder().encode(secret()),
+    new TextEncoder().encode(keyMaterial),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign"],
@@ -29,22 +27,27 @@ async function hmacHex(message: string): Promise<string> {
 }
 
 export async function signAdminSession(): Promise<string> {
+  const keyMaterial = secret();
+  if (!keyMaterial) {
+    throw new Error("Administration verrouillée.");
+  }
   const issued = Date.now().toString();
-  const sig = await hmacHex(issued);
+  const sig = await hmacHex(issued, keyMaterial);
   return `${issued}.${sig}`;
 }
 
 export async function verifyAdminSession(
   token: string | undefined | null,
 ): Promise<boolean> {
-  if (!token) return false;
+  const keyMaterial = secret();
+  if (!keyMaterial || !token) return false;
   const [issued, sig] = token.split(".");
   if (!issued || !sig) return false;
   const age = Date.now() - Number(issued);
   if (!Number.isFinite(age) || age < 0 || age > 1000 * 60 * 60 * 12) {
     return false;
   }
-  const expected = await hmacHex(issued);
+  const expected = await hmacHex(issued, keyMaterial);
   if (expected.length !== sig.length) return false;
   let diff = 0;
   for (let i = 0; i < expected.length; i += 1) {

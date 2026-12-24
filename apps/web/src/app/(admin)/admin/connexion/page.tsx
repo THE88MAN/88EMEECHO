@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
+import { safeAdminNext } from "@/lib/admin/next-path";
 
 function LoginForm() {
   const router = useRouter();
@@ -22,7 +23,7 @@ function LoginForm() {
       setMsg(data.message ?? "Connexion refusée.");
       return;
     }
-    router.push(params.get("next") || "/admin");
+    router.push(safeAdminNext(params.get("next")));
     router.refresh();
   }
 

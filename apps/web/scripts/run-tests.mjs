@@ -14,6 +14,7 @@ const files = [
   "src/lib/distribution/distribution.test.ts",
   "src/lib/readiness/readiness.test.ts",
   "src/lib/cms/rich-text.test.ts",
+  "src/lib/admin/session.test.ts",
 ];
 
 let failed = 0;
