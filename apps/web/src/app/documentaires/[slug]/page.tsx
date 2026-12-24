@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageMasthead } from "@/components/journal/PageMasthead";
+import { DocumentaryCover } from "@/components/journal/DocumentaryCover";
 import {
   documentaryHref,
   getDocumentaryBySlug,
@@ -42,6 +43,10 @@ export default async function DocumentairePage({ params }: Props) {
           {doc.season ? ` · ${doc.season}` : ""}
           {doc.episode ? ` · ${doc.episode}` : ""}
         </p>
+
+        <div className="mt-8">
+          <DocumentaryCover doc={doc} priority />
+        </div>
 
         {doc.youtubeId ? (
           <div className="mt-8 aspect-video overflow-hidden border border-ink/15">

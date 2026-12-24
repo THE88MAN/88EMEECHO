@@ -26,6 +26,8 @@ export type Documentary = {
   relatedSlugs: string[];
   region: GeoRegion | null;
   coverSrc: string | null;
+  coverCredit: string | null;
+  coverSourceUrl: string | null;
   recommended: boolean;
   director: string | null;
   year: number | null;
@@ -61,6 +63,8 @@ function fromArticle(article: CmsArticle): Documentary {
     relatedSlugs: [],
     region: article.region ?? null,
     coverSrc: article.coverSrc ?? null,
+    coverCredit: article.coverCredit ?? null,
+    coverSourceUrl: article.coverSourceUrl ?? null,
     recommended: false,
     director: null,
     year: null,
@@ -88,6 +92,8 @@ export function listOriginalDocumentaries(): Documentary[] {
     relatedSlugs: [],
     region: doc.region,
     coverSrc: `/media/docs/${doc.youtubeId}.jpg`,
+    coverCredit: "Miniature officielle YouTube · Le 88 ème écho",
+    coverSourceUrl: `https://www.youtube.com/watch?v=${doc.youtubeId}`,
     recommended: false,
     director: "Le 88ème Écho",
     year: null,
@@ -115,6 +121,8 @@ export function listRecommendedDocumentaries(): Documentary[] {
     relatedSlugs: [],
     region: doc.region,
     coverSrc: null,
+    coverCredit: null,
+    coverSourceUrl: null,
     recommended: true,
     director: doc.director,
     year: doc.year,
@@ -164,6 +172,8 @@ export function listDocumentaries(): Documentary[] {
         relatedSlugs: dossier.articleIds,
         region: dossier.region ?? null,
         coverSrc: null,
+        coverCredit: null,
+        coverSourceUrl: null,
         recommended: false,
         director: null,
         year: null,

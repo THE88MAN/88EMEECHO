@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageMasthead } from "@/components/journal/PageMasthead";
+import { EditorialVisual } from "@/components/journal/EditorialVisual";
 import { ArticleCard } from "@/components/cms/ArticleCard";
 import { GeoFilter } from "@/components/journal/GeoFilter";
 import { getUneArticle, listArticlesByRubric, listJournalArticles } from "@/lib/cms";
@@ -33,7 +34,7 @@ export default async function ActualitesPage({ searchParams }: Props) {
       ? homepageUne
       : (listArticlesByRubric("actualites")[0] ?? listArticlesByRubric("geopolitique")[0]);
   let items = listJournalArticles().filter((a) =>
-    ["actualites", "geopolitique"].includes(a.rubricSlug),
+    ["actualites", "geopolitique", "diasporas"].includes(a.rubricSlug),
   );
 
   if (sp.categorie === "Géopolitique") {
@@ -69,6 +70,21 @@ export default async function ActualitesPage({ searchParams }: Props) {
         {une ? (
           <section className="border border-gold/30 bg-[#f7f0e2] p-6 md:p-10">
             <p className="section-kicker">La une</p>
+            <div className="mt-4">
+              <EditorialVisual
+                src={une.coverSrc}
+                alt={une.coverAlt ?? une.title}
+                credit={une.coverCredit}
+                caption={
+                  une.coverCaption
+                    ? `${une.coverCaption}${une.coverCredit ? ` · ${une.coverCredit}` : ""}`
+                    : une.coverCredit
+                }
+                label="Illustration éditoriale — aucun lieu représenté"
+                tall
+                tone="paper"
+              />
+            </div>
             <h2 className="mt-3 font-condensed text-4xl uppercase text-ink md:text-6xl">
               <Link href={`/articles/${une.slug}`}>{publicCopy(une.title)}</Link>
             </h2>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageMasthead } from "@/components/journal/PageMasthead";
+import { DocumentaryCover } from "@/components/journal/DocumentaryCover";
 import { GeoFilter } from "@/components/journal/GeoFilter";
 import {
   documentaryHref,
@@ -44,11 +45,35 @@ export default async function DocumentairesPage({ searchParams }: Props) {
         dek="Affiches, synopsis et pages permanentes. Un lecteur YouTube n’apparaît que lorsqu’un lien existe déjà dans le projet."
       />
       <div className="mx-auto max-w-salle px-[4vw] py-12">
+        {featured ? (
+          <Link
+            href={documentaryHref(featured.slug)}
+            className="card-lift block border border-gold/30 bg-ink p-6 md:p-10"
+          >
+            <p className="section-kicker">Documentaire à la une</p>
+            <div className="mt-4">
+              <DocumentaryCover doc={featured} priority tone="dark" />
+            </div>
+            <h2 className="mt-3 font-condensed text-4xl uppercase text-ivory md:text-6xl">
+              {publicCopy(featured.title)}
+            </h2>
+            <p className="mt-4 max-w-2xl font-serif text-ivory/70">
+              {publicCopy(featured.synopsis)}
+            </p>
+          </Link>
+        ) : (
+          <p className="font-serif text-ink/60">
+            Aucun documentaire au synopsis réel n’est publié. Aucun lien YouTube n’existe dans le projet.
+          </p>
+        )}
+
+        <div className="mt-10">
         <GeoFilter
           basePath="/documentaires"
           region={sp.region}
           extra={{ theme: sp.theme, pays: sp.pays, periode: sp.periode }}
         />
+        </div>
         <form className="mt-6 flex flex-wrap gap-3" method="get">
           <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ink/60">
             Thématique
@@ -86,25 +111,6 @@ export default async function DocumentairesPage({ searchParams }: Props) {
           </button>
         </form>
 
-        {featured ? (
-          <Link
-            href={documentaryHref(featured.slug)}
-            className="card-lift mt-10 block border border-gold/30 bg-ink p-6 md:p-10"
-          >
-            <p className="section-kicker">Documentaire à la une</p>
-            <h2 className="mt-3 font-condensed text-4xl uppercase text-ivory md:text-6xl">
-              {publicCopy(featured.title)}
-            </h2>
-            <p className="mt-4 max-w-2xl font-serif text-ivory/70">
-              {publicCopy(featured.synopsis)}
-            </p>
-          </Link>
-        ) : (
-          <p className="mt-10 font-serif text-ink/60">
-            Aucun documentaire au synopsis réel n’est publié. Aucun lien YouTube n’existe dans le projet.
-          </p>
-        )}
-
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {docs.map((doc) => (
             <Link
@@ -112,12 +118,7 @@ export default async function DocumentairesPage({ searchParams }: Props) {
               href={documentaryHref(doc.slug)}
               className="card-lift border border-ink/15 p-4"
             >
-              {doc.coverSrc ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={doc.coverSrc} alt="" className="mb-4 h-36 w-full object-cover" />
-              ) : (
-                <div className="mb-4 h-36 bg-gradient-to-br from-indigo/40 to-terra/30" />
-              )}
+              <DocumentaryCover doc={doc} />
               <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-gold">
                 {doc.theme}
                 {doc.season ? ` · ${doc.season}` : ""}
@@ -147,6 +148,7 @@ export default async function DocumentairesPage({ searchParams }: Props) {
                 href={documentaryHref(doc.slug)}
                 className="card-lift border border-ink/15 p-4"
               >
+                <DocumentaryCover doc={doc} />
                 <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-terra">
                   {doc.director} · {doc.year}
                 </p>

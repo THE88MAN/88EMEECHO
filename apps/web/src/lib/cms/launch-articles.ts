@@ -18,6 +18,7 @@ function article(input: {
   contentLabel: ContentLabel;
   sourceIds: string[];
   photo?: CreditedPhoto | null;
+  illustrationNote?: string;
   country: string;
   region: GeoRegion;
   sourceDate: string;
@@ -45,7 +46,7 @@ function article(input: {
     coverCredit: input.photo
       ? `${input.photo.credit} · ${input.photo.license}`
       : null,
-    coverCaption: input.photo?.caption ?? null,
+    coverCaption: input.photo?.caption ?? input.illustrationNote ?? null,
     coverLicense: input.photo?.license ?? null,
     coverSourceUrl: input.photo?.sourceUrl ?? null,
     country: input.country,
@@ -65,7 +66,7 @@ export const launchArticles: CmsArticle[] = [
     rubricSlug: "actualites",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-graphic"],
-    photo: null,
+    photo: PHOTOS.jubileeHouse,
     country: "Ghana",
     region: "afrique",
     sourceDate: "2026-12-23",
@@ -102,7 +103,7 @@ Graphic Online, « No need for overspeeding: Mahama's Christmas warning to drive
     rubricSlug: "actualites",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-graphic"],
-    photo: PHOTOS.makola,
+    photo: PHOTOS.accraCentral,
     country: "Ghana",
     region: "afrique",
     sourceDate: "2026-12-23",
@@ -141,7 +142,8 @@ Ce texte est une information contemporaine vérifiée à partir de la source cit
     rubricSlug: "actualites",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-graphic"],
-    photo: null,
+    illustrationNote:
+      "Aucune photographie licenciée d’Avenor n’a été trouvée. Illustration : aucun lieu représenté. Cette image ne montre ni Avenor ni les ventes de décembre 2026.",
     country: "Ghana",
     region: "afrique",
     sourceDate: "2026-12-23",
@@ -180,7 +182,7 @@ Ce texte est une information contemporaine vérifiée à partir de la source cit
     rubricSlug: "actualites",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-graphic"],
-    photo: null,
+    photo: PHOTOS.accraKumasi,
     country: "Ghana",
     region: "afrique",
     sourceDate: "2026-12-23",
@@ -219,7 +221,7 @@ Ce texte est une information contemporaine vérifiée à partir de la source cit
     rubricSlug: "actualites",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-premium-times"],
-    photo: null,
+    photo: PHOTOS.nigeriaPhc,
     country: "Nigeria",
     region: "afrique",
     sourceDate: "2026-12-23",
@@ -256,7 +258,7 @@ Ce texte est une information contemporaine vérifiée à partir de la source cit
     rubricSlug: "actualites",
     contentLabel: "analyse_geopolitique",
     sourceIds: ["src-namibian"],
-    photo: null,
+    photo: PHOTOS.windhoek,
     country: "Namibie",
     region: "afrique",
     sourceDate: "2026-12-23",
@@ -276,7 +278,7 @@ La Namibie est ici regardée par son économie productive et par les limites de 
 
 ## Incertitudes
 
-Le chiffre de 2,6 % est une prévision rapportée par The Namibian. L’article consulté ne nomme pas, dans les premiers paragraphes, l’institution auteure de la prévision. Cette rédaction ne transforme donc pas ce chiffre en statistique officielle. Aucune photographie namibienne sous licence vérifiée n’accompagne ce texte. L’illustration affichée ne représente aucun lieu.
+Le chiffre de 2,6 % est une prévision rapportée par The Namibian. L’article consulté ne nomme pas, dans les premiers paragraphes, l’institution auteure de la prévision. Cette rédaction ne transforme donc pas ce chiffre en statistique officielle. La photographie associée montre Independence Avenue à Windhoek : c’est une image de lieu, pas la preuve de la prévision.
 
 ## Sources
 
@@ -295,7 +297,7 @@ Ce texte est une information contemporaine vérifiée à partir de la source cit
     rubricSlug: "actualites",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-namibian"],
-    photo: null,
+    photo: PHOTOS.namibiaCattle,
     country: "Namibie",
     region: "afrique",
     sourceDate: "2026-12-23",
@@ -315,7 +317,7 @@ Le crédit agricole est un outil de production, pas seulement un indicateur de d
 
 ## Incertitudes
 
-Les chiffres viennent d’Agribank, via The Namibian. Ils ne mesurent pas le crédit accordé par l’ensemble des banques namibiennes. Le texte ne donne pas, dans les passages consultés, le montant total prêté. Comme pour l’autre article namibien, aucune photographie locale sous licence vérifiée n’accompagne cette publication. L’illustration affichée ne représente aucun lieu.
+Les chiffres viennent d’Agribank, via The Namibian. Ils ne mesurent pas le crédit accordé par l’ensemble des banques namibiennes. Le texte ne donne pas, dans les passages consultés, le montant total prêté. La photographie associée montre un élevage dans le centre de la Namibie : c’est une image de sujet, pas un dossier de crédit de 2026.
 
 ## Sources
 
@@ -334,7 +336,7 @@ Ce texte est une information contemporaine vérifiée à partir de la source cit
     rubricSlug: "actualites",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-gleaner"],
-    photo: PHOTOS.montego,
+    photo: PHOTOS.sangster,
     country: "Jamaïque",
     region: "caraibes-antilles",
     sourceDate: "2026-12-23",
@@ -354,7 +356,7 @@ La Caraïbe n’est pas seulement un lieu de dégâts. Ici, la nouvelle porte su
 
 ## Incertitudes
 
-Les chiffres de vols et de passagers sont ceux avancés par le ministre et rapportés par le journal. Cette rédaction ne les a pas recoupés auprès de l’aéroport. La prévision pour l’année suivante reste une anticipation politique, pas un résultat déjà constaté. La photographie de Montego Bay est une image de lieu, antérieure et sans lien avec le samedi cité.
+Les chiffres de vols et de passagers sont ceux avancés par le ministre et rapportés par le journal. Cette rédaction ne les a pas recoupés auprès de l’aéroport. La prévision pour l’année suivante reste une anticipation politique, pas un résultat déjà constaté. La photographie de l’aéroport Sangster, prise en mars 2024, est une image de lieu, sans lien avec le samedi cité.
 
 ## Sources
 
@@ -373,7 +375,7 @@ Ce texte est une information contemporaine vérifiée à partir de la source cit
     rubricSlug: "diasporas",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-gleaner"],
-    photo: null,
+    photo: PHOTOS.spanishTown,
     country: "Jamaïque",
     region: "caraibes-antilles",
     sourceDate: "2026-12-23",
@@ -393,7 +395,7 @@ Ce récit parle de transmission, de cuisine, de calendrier familial et de distan
 
 ## Incertitudes
 
-Faute d’accès au texte intégral, d’autres témoignages annoncés par l’article ne sont pas repris. Aucun chiffre de population diasporique n’est avancé. Aucune photographie des personnes citées n’accompagne ce texte. L’illustration affichée ne représente aucun lieu.
+Faute d’accès au texte intégral, d’autres témoignages annoncés par l’article ne sont pas repris. Aucun chiffre de population diasporique n’est avancé. Aucune photographie des personnes citées n’accompagne ce texte. La photographie associée montre Spanish Town, dans la paroisse de St Catherine nommée par le journal : c’est une image de lieu, pas le portrait des familles.
 
 ## Sources
 
@@ -412,7 +414,7 @@ Ce texte est une information contemporaine vérifiée à partir de la source cit
     rubricSlug: "actualites",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-daily-maverick"],
-    photo: null,
+    photo: PHOTOS.springbok,
     country: "Afrique du Sud",
     region: "afrique",
     sourceDate: "2026-12-23",
@@ -430,7 +432,7 @@ Une prévision météorologique n’est pas un récit de catastrophe. Elle sert 
 
 ## Incertitudes
 
-Le chiffre de 40 °C est celui annoncé par Daily Maverick pour l’intérieur occidental. Cette rédaction n’a pas consulté le bulletin du service météorologique sud-africain. Une prévision peut être révisée. Aucune photographie du jour n’accompagne ce texte. L’illustration affichée ne représente aucun lieu.
+Le chiffre de 40 °C est celui annoncé par Daily Maverick pour l’intérieur occidental. Cette rédaction n’a pas consulté le bulletin du service météorologique sud-africain. Une prévision peut être révisée. La photographie associée montre Springbok, dans le district de Namakwa nommé par le bulletin : c’est une image de lieu, pas le temps du jour de Noël.
 
 ## Sources
 

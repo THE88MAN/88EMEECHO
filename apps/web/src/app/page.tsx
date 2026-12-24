@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HeroCollage } from "@/components/home/HeroCollage";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { ArticleCard } from "@/components/cms/ArticleCard";
+import { DocumentaryCover } from "@/components/journal/DocumentaryCover";
 import {
   articleHref,
   documentaryHref,
@@ -142,17 +143,7 @@ export default function HomePage() {
                   href={documentaryHref(doc.slug)}
                   className="card-lift border border-ink/15 bg-[#f7f0e2] p-4"
                 >
-                  {doc.coverSrc ? (
-                    <div className="relative mb-3 h-36 overflow-hidden">
-                      <Image
-                        src={doc.coverSrc}
-                        alt={publicCopy(doc.title)}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 768px) 100vw, 360px"
-                      />
-                    </div>
-                  ) : null}
+                  <DocumentaryCover doc={doc} />
                   <h3 className="font-display text-2xl text-ink">
                     {publicCopy(doc.title)}
                   </h3>
