@@ -21,7 +21,12 @@ export function ArticleCard({
           : "border-ivory/10 bg-ink-soft text-ivory"
       }`}
     >
-      <EditorialVisual />
+      <EditorialVisual
+        src={article.coverSrc}
+        alt={article.coverAlt ?? article.title}
+        credit={article.coverCredit}
+        label="Illustration éditoriale"
+      />
       <div className="p-4">
         <ContentLabelBadge label={article.contentLabel} />
         <p

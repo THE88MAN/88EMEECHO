@@ -1,8 +1,10 @@
 export const mainNav = [
   { href: "/", label: "Accueil" },
   { href: "/documentaires", label: "Documentaires" },
+  { href: "/cinema", label: "Cinéma" },
   { href: "/histoire", label: "Histoire" },
   { href: "/actualites", label: "Actualités" },
+  { href: "/caraibes-antilles", label: "Caraïbes" },
   { href: "/archives", label: "Archives" },
   { href: "/a-propos", label: "À propos" },
 ] as const;

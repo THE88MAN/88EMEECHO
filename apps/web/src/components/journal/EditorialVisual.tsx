@@ -3,10 +3,31 @@ import Image from "next/image";
 export function EditorialVisual({
   label = "Illustration · logo du média",
   tall = false,
+  src,
+  alt = "",
+  credit,
 }: {
   label?: string;
   tall?: boolean;
+  src?: string | null;
+  alt?: string;
+  credit?: string | null;
 }) {
+  if (src) {
+    return (
+      <figure
+        className={`relative overflow-hidden border border-ink/10 bg-ink ${
+          tall ? "h-56 md:h-72" : "h-40"
+        }`}
+      >
+        <Image src={src} alt={alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 640px" />
+        <figcaption className="absolute bottom-0 left-0 right-0 bg-ink/70 px-2 py-1 font-sans text-[9px] uppercase tracking-[0.12em] text-ivory">
+          {credit ?? label}
+        </figcaption>
+      </figure>
+    );
+  }
+
   return (
     <div
       className={`relative overflow-hidden border border-ink/10 bg-ink ${
@@ -24,13 +45,6 @@ export function EditorialVisual({
             style={{ transform: `scale(${1 + i * 0.35})` }}
           />
         ))}
-        <Image
-          src="/logo-88eme-echo.png"
-          alt=""
-          width={88}
-          height={88}
-          className="relative z-10 h-16 w-16 object-cover shadow-lg"
-        />
       </div>
       <div className="film-grain" />
       <p className="absolute bottom-2 right-2 font-sans text-[9px] uppercase tracking-[0.16em] text-ivory/80">

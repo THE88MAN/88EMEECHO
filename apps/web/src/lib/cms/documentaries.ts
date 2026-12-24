@@ -1,11 +1,12 @@
 /**
- * Catalogue documentaire dérivé des contenus déjà présents.
- * Aucun identifiant YouTube n’est inventé : youtubeId reste null
- * tant qu’un lien réel n’existe pas dans le projet.
+ * Catalogue documentaire.
+ * Les productions du 88ème Écho n’apparaissent que si le lien YouTube
+ * a été vérifié. Les documentaires recommandés restent dans une liste séparée.
  */
 
+import { originalDocs, recommendedDocs } from "./launch-av";
 import { listStoreArticles, listStoreDossiers } from "./store";
-import type { CmsArticle } from "./types";
+import type { CmsArticle, GeoRegion } from "./types";
 
 export type Documentary = {
   id: string;
@@ -23,6 +24,13 @@ export type Documentary = {
   sourceIds: string[];
   articleSlug: string | null;
   relatedSlugs: string[];
+  region: GeoRegion | null;
+  coverSrc: string | null;
+  recommended: boolean;
+  director: string | null;
+  year: number | null;
+  legalWatchUrl: string | null;
+  referenceUrl: string | null;
 };
 
 function slugify(input: string): string {
@@ -46,15 +54,77 @@ function fromArticle(article: CmsArticle): Documentary {
     season: null,
     episode: null,
     theme: "Documentaires",
-    country: null,
+    country: article.country ?? null,
     period: null,
     sourceIds: article.sourceIds,
     articleSlug: article.slug,
     relatedSlugs: [],
+    region: article.region ?? null,
+    coverSrc: article.coverSrc ?? null,
+    recommended: false,
+    director: null,
+    year: null,
+    legalWatchUrl: null,
+    referenceUrl: null,
   };
 }
 
+export function listOriginalDocumentaries(): Documentary[] {
+  return originalDocs.map((doc) => ({
+    id: `orig-${doc.youtubeId}`,
+    slug: doc.slug,
+    title: doc.title,
+    synopsis: doc.synopsis,
+    publishedAt: null,
+    updatedAt: "2026-12-24T04:00:00Z",
+    youtubeId: doc.youtubeId,
+    season: null,
+    episode: null,
+    theme: doc.theme,
+    country: doc.country,
+    period: null,
+    sourceIds: ["src-youtube-88"],
+    articleSlug: null,
+    relatedSlugs: [],
+    region: doc.region,
+    coverSrc: `/media/docs/${doc.youtubeId}.jpg`,
+    recommended: false,
+    director: "Le 88ème Écho",
+    year: null,
+    legalWatchUrl: `https://www.youtube.com/watch?v=${doc.youtubeId}`,
+    referenceUrl: `https://www.youtube.com/watch?v=${doc.youtubeId}`,
+  }));
+}
+
+export function listRecommendedDocumentaries(): Documentary[] {
+  return recommendedDocs.map((doc) => ({
+    id: `reco-${doc.slug}`,
+    slug: doc.slug,
+    title: doc.originalTitle,
+    synopsis: doc.synopsis,
+    publishedAt: null,
+    updatedAt: "2026-12-24T04:00:00Z",
+    youtubeId: null,
+    season: null,
+    episode: null,
+    theme: "Le regard de la rédaction",
+    country: doc.country,
+    period: String(doc.year),
+    sourceIds: [],
+    articleSlug: null,
+    relatedSlugs: [],
+    region: doc.region,
+    coverSrc: null,
+    recommended: true,
+    director: doc.director,
+    year: doc.year,
+    legalWatchUrl: doc.legalWatchUrl,
+    referenceUrl: doc.wikipediaUrl,
+  }));
+}
+
 export function listDocumentaries(): Documentary[] {
+  const originals = listOriginalDocumentaries();
   const fromCms = listStoreArticles()
     .filter(
       (a) =>
@@ -69,7 +139,11 @@ export function listDocumentaries(): Documentary[] {
     if (dossier.status !== "PUBLIE" || dossier.isDemo) continue;
     for (const title of dossier.videoTitles) {
       const slug = slugify(title);
-      if (fromCms.some((d) => d.slug === slug) || extras.some((d) => d.slug === slug)) {
+      if (
+        originals.some((d) => d.slug === slug) ||
+        fromCms.some((d) => d.slug === slug) ||
+        extras.some((d) => d.slug === slug)
+      ) {
         continue;
       }
       extras.push({
@@ -83,26 +157,37 @@ export function listDocumentaries(): Documentary[] {
         season: null,
         episode: null,
         theme: "Archives",
-        country: null,
+        country: dossier.country ?? null,
         period: null,
         sourceIds: dossier.sourceIds,
         articleSlug: null,
         relatedSlugs: dossier.articleIds,
+        region: dossier.region ?? null,
+        coverSrc: null,
+        recommended: false,
+        director: null,
+        year: null,
+        legalWatchUrl: null,
+        referenceUrl: null,
       });
     }
   }
 
-  return [...fromCms, ...extras];
+  return [...originals, ...fromCms, ...extras];
 }
 
 export function getDocumentaryBySlug(slug: string): Documentary | undefined {
-  return listDocumentaries().find((d) => d.slug === slug);
+  return (
+    listDocumentaries().find((d) => d.slug === slug) ??
+    listRecommendedDocumentaries().find((d) => d.slug === slug)
+  );
 }
 
 export function filterDocumentaries(opts: {
   theme?: string;
   country?: string;
   period?: string;
+  region?: string;
 }): Documentary[] {
   return listDocumentaries().filter((d) => {
     if (opts.theme && d.theme.toLowerCase() !== opts.theme.toLowerCase()) {
@@ -110,6 +195,7 @@ export function filterDocumentaries(opts: {
     }
     if (opts.country && d.country !== opts.country) return false;
     if (opts.period && d.period !== opts.period) return false;
+    if (opts.region && d.region !== opts.region) return false;
     return true;
   });
 }

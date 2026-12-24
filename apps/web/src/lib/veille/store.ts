@@ -3,6 +3,8 @@
  * Pas d’écriture Supabase réelle en Phase 3 démo.
  */
 
+import { readJsonFile, writeJsonFile } from "@/lib/persist/file-store";
+import { collectFeedDrafts, saveCollectDraft } from "./collect";
 import {
   initialVeilleItems,
   initialVeilleJournal,
@@ -28,20 +30,53 @@ type Store = {
   items: VeilleQueueItem[];
   journal: VeilleJournalEntry[];
   crons: VeilleCronStub[];
+  lastDailyRunDay: string | null;
+  lastWeeklyRunDay: string | null;
 };
 
+const FILE = "veille.json";
 const g = globalThis as unknown as { __echoVeilleStore?: Store };
+
+function seedStore(): Store {
+  return {
+    runs: structuredClone(initialVeilleRuns),
+    items: structuredClone(initialVeilleItems),
+    journal: structuredClone(initialVeilleJournal),
+    crons: structuredClone(veilleCronStubs).map((cron) =>
+      cron.id === "cron-1"
+        ? {
+            ...cron,
+            cronExpr: "0 8 * * *",
+            enabled: true,
+            description:
+              "Veille réelle à 8 h, heure de Paris. Brouillons seulement, validation humaine avant publication.",
+          }
+        : cron,
+    ),
+    lastDailyRunDay: null,
+    lastWeeklyRunDay: null,
+  };
+}
 
 function store(): Store {
   if (!g.__echoVeilleStore) {
-    g.__echoVeilleStore = {
-      runs: structuredClone(initialVeilleRuns),
-      items: structuredClone(initialVeilleItems),
-      journal: structuredClone(initialVeilleJournal),
-      crons: structuredClone(veilleCronStubs),
-    };
+    const stored = readJsonFile<Store | null>(FILE, null);
+    g.__echoVeilleStore = stored?.runs ? stored : seedStore();
   }
   return g.__echoVeilleStore;
+}
+
+function persist(): void {
+  writeJsonFile(FILE, store());
+}
+
+function parisDay(date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Paris",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
 }
 
 function log(
@@ -58,6 +93,7 @@ function log(
     message,
     createdAt: new Date().toISOString(),
   });
+  persist();
 }
 
 export function listVeilleRuns(): VeilleRun[] {
@@ -98,16 +134,91 @@ export function startVeilleRun(label?: string): PipelineActionResult {
     finishedAt: null,
     triggeredBy: "admin-stub",
     statesTargeted: ["SN", "CI", "GH", "NG", "KE", "ZA"],
-    languagesMonitored: ["fr"],
+    languagesMonitored: ["fr", "en", "es", "pt", "ht", "nl", "ar", "sw", "am"],
     notes:
-      "Démarrage stub — veille francophone uniquement (watchLanguages=fr). Aucune collecte réseau réelle.",
+      "Collecte des flux autorisés. Textes publics en français. Aucune publication automatique.",
   };
   store().runs.unshift(run);
+  persist();
   log("info", `Veille lancée : ${run.label}`, run.id);
+  void ingestDrafts(run.id);
   return {
     ok: true,
-    message: `Stub : run « ${run.label} » démarré (file locale). Pas d’appel réseau.`,
+    message: `Run « ${run.label} » démarré. Les brouillons seront soumis à validation.`,
   };
+}
+
+async function ingestDrafts(runId: string): Promise<number> {
+  const collected = await collectFeedDrafts(2);
+  let created = 0;
+  for (const item of collected) {
+    const duplicate = store().items.some(
+      (existing) => existing.candidateSourceUrl === item.url,
+    );
+    if (duplicate) continue;
+    const id = `veille-${Date.now()}-${created}`;
+    const article = saveCollectDraft(item, id);
+    const queue: VeilleQueueItem = {
+      id,
+      runId,
+      stateCode: item.country,
+      stage: "validation",
+      publicationStatus: "A_VERIFIER",
+      uncertainty: "faible",
+      sourceLanguage: item.language,
+      sections: {
+        titre: article.title,
+        chapo: article.dek,
+        contexte: item.excerpt,
+        faits: "À vérifier par la rédaction.",
+        enjeux: "À rédiger après vérification.",
+        aConfirmer: "Brouillon automatique — publication interdite sans validation humaine.",
+        sources: [item.url],
+      },
+      autoPublishBlocked: true,
+      blockReason: "Validation humaine obligatoire.",
+      candidateSourceName: item.sourceName,
+      candidateSourceUrl: item.url,
+      sourceIds: [],
+      isDemo: false,
+      cmsArticleId: article.id,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    store().items.unshift(queue);
+    created += 1;
+  }
+  persist();
+  log(
+    "info",
+    created
+      ? `${created} brouillon(s) créés, en attente de validation.`
+      : "Aucun nouveau brouillon vérifiable.",
+    runId,
+  );
+  return created;
+}
+
+export async function runScheduledVeille(opts: { weekly: boolean }): Promise<void> {
+  const day = parisDay();
+  const snap = store();
+  if (snap.lastDailyRunDay === day && (!opts.weekly || snap.lastWeeklyRunDay === day)) {
+    return;
+  }
+  if (snap.lastDailyRunDay !== day) {
+    snap.lastDailyRunDay = day;
+    persist();
+    const run = startVeilleRun(`Veille quotidienne ${day} · 8 h Paris`);
+    log("info", run.message, null);
+  }
+  if (opts.weekly && snap.lastWeeklyRunDay !== day) {
+    snap.lastWeeklyRunDay = day;
+    persist();
+    log(
+      "info",
+      "Propositions hebdomadaires : documentaires, films, dossiers et personnalité restent à rédiger et à valider. Rien n’est publié automatiquement.",
+    );
+  }
 }
 
 export function suspendVeilleRun(runId: string): PipelineActionResult {
@@ -117,6 +228,7 @@ export function suspendVeilleRun(runId: string): PipelineActionResult {
     return { ok: false, message: `Impossible de suspendre un run « ${run.status} ».` };
   }
   run.status = "suspendu";
+  persist();
   log("info", `Run suspendu : ${run.label}`, run.id);
   return { ok: true, message: `Stub : run « ${run.label} » suspendu.` };
 }

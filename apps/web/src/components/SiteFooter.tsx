@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { mainNav } from "@/lib/nav";
-import { SITE_DOMAIN } from "@/lib/distribution";
 
 export function SiteFooter() {
   return (
@@ -19,8 +18,8 @@ export function SiteFooter() {
             />
           </Link>
           <p className="mt-4 max-w-sm font-serif text-sm leading-relaxed text-ivory/70">
-            Média documentaire francophone indépendant. Domaine officiel :{" "}
-            {SITE_DOMAIN}.
+            Média indépendant. Histoires africaines, caribéennes et
+            afro-diasporiques.
           </p>
         </div>
         <div>

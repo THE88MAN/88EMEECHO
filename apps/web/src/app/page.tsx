@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { HeroCollage } from "@/components/home/HeroCollage";
 import { NewsletterForm } from "@/components/NewsletterForm";
@@ -10,7 +11,7 @@ import {
   getUneArticle,
   listArticlesByRubric,
   listDocumentaries,
-  listPublishedArticles,
+  listJournalArticles,
   listPublishedDossiers,
 } from "@/lib/cms";
 import { homeCategories } from "@/lib/nav";
@@ -20,7 +21,7 @@ export const dynamic = "force-dynamic";
 
 export default function HomePage() {
   const une = getUneArticle();
-  const published = listPublishedArticles();
+  const published = listJournalArticles();
   const latest = [
     ...(une ? [une] : []),
     ...published.filter((article) => article.id !== une?.id),
@@ -141,6 +142,17 @@ export default function HomePage() {
                   href={documentaryHref(doc.slug)}
                   className="card-lift border border-ink/15 bg-[#f7f0e2] p-4"
                 >
+                  {doc.coverSrc ? (
+                    <div className="relative mb-3 h-36 overflow-hidden">
+                      <Image
+                        src={doc.coverSrc}
+                        alt={publicCopy(doc.title)}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, 360px"
+                      />
+                    </div>
+                  ) : null}
                   <h3 className="font-display text-2xl text-ink">
                     {publicCopy(doc.title)}
                   </h3>
@@ -172,6 +184,17 @@ export default function HomePage() {
               </Link>
             </div>
             <div className="min-h-[220px] border border-ink/10 bg-ink/5 p-6">
+              {dossier.assets[0]?.imageSrc ? (
+                <div className="relative mb-4 h-48 overflow-hidden">
+                  <Image
+                    src={dossier.assets[0].imageSrc}
+                    alt={publicCopy(dossier.assets[0].title)}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 480px"
+                  />
+                </div>
+              ) : null}
               <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-ink/45">
                 Archives, cartes, chronologie
               </p>
@@ -228,7 +251,7 @@ export default function HomePage() {
             Rédaction
           </p>
           <h2 className="mt-2 font-condensed text-5xl uppercase text-ink">
-            Actualités africaines du jour
+            Actualités africaines et caribéennes
           </h2>
           {news.length === 0 ? (
             <p className="mt-6 max-w-2xl font-serif text-ink/70">

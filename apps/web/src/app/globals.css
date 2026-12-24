@@ -49,7 +49,7 @@ body {
 
 @layer components {
   .nav-link {
-    @apply font-sans text-[11px] uppercase tracking-[0.18em] text-ivory/80 transition-colors duration-300 hover:text-gold;
+    @apply whitespace-nowrap font-sans text-[11px] uppercase tracking-[0.14em] text-ivory/80 transition-colors duration-300 hover:text-gold;
   }
 
   .section-kicker {
@@ -59,6 +59,11 @@ body {
   .paper .section-kicker,
   .paper .text-gold {
     color: #8a3a12;
+  }
+
+  .paper header .section-kicker,
+  .paper .bg-ink .section-kicker {
+    color: #c8922a;
   }
 
   .salle-pad {

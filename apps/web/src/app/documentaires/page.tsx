@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageMasthead } from "@/components/journal/PageMasthead";
-import { documentaryHref, filterDocumentaries } from "@/lib/cms";
+import { GeoFilter } from "@/components/journal/GeoFilter";
+import {
+  documentaryHref,
+  filterDocumentaries,
+} from "@/lib/cms";
+import { listRecommendedDocumentaries } from "@/lib/cms/documentaries";
+import { isGeoRegion } from "@/lib/geo";
 import { publicCopy } from "@/lib/public-copy";
 
 export const metadata: Metadata = {
@@ -13,7 +19,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 type Props = {
-  searchParams: Promise<{ theme?: string; pays?: string; periode?: string }>;
+  searchParams: Promise<{ theme?: string; pays?: string; periode?: string; region?: string }>;
 };
 
 export default async function DocumentairesPage({ searchParams }: Props) {
@@ -22,7 +28,11 @@ export default async function DocumentairesPage({ searchParams }: Props) {
     theme: sp.theme,
     country: sp.pays,
     period: sp.periode,
+    region: isGeoRegion(sp.region) ? sp.region : undefined,
   });
+  const recommended = listRecommendedDocumentaries().filter(
+    (doc) => !isGeoRegion(sp.region) || doc.region === sp.region,
+  );
   const featured = docs[0];
   const themes = [...new Set(docs.map((d) => d.theme))];
 
@@ -34,7 +44,12 @@ export default async function DocumentairesPage({ searchParams }: Props) {
         dek="Affiches, synopsis et pages permanentes. Un lecteur YouTube n’apparaît que lorsqu’un lien existe déjà dans le projet."
       />
       <div className="mx-auto max-w-salle px-[4vw] py-12">
-        <form className="flex flex-wrap gap-3" method="get">
+        <GeoFilter
+          basePath="/documentaires"
+          region={sp.region}
+          extra={{ theme: sp.theme, pays: sp.pays, periode: sp.periode }}
+        />
+        <form className="mt-6 flex flex-wrap gap-3" method="get">
           <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ink/60">
             Thématique
             <select
@@ -97,7 +112,12 @@ export default async function DocumentairesPage({ searchParams }: Props) {
               href={documentaryHref(doc.slug)}
               className="card-lift border border-ink/15 p-4"
             >
-              <div className="mb-4 h-36 bg-gradient-to-br from-indigo/40 to-terra/30" />
+              {doc.coverSrc ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={doc.coverSrc} alt="" className="mb-4 h-36 w-full object-cover" />
+              ) : (
+                <div className="mb-4 h-36 bg-gradient-to-br from-indigo/40 to-terra/30" />
+              )}
               <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-gold">
                 {doc.theme}
                 {doc.season ? ` · ${doc.season}` : ""}
@@ -111,6 +131,31 @@ export default async function DocumentairesPage({ searchParams }: Props) {
             </Link>
           ))}
         </div>
+
+        <section className="mt-16">
+          <h2 className="font-condensed text-4xl uppercase text-ink">
+            Le regard de la rédaction
+          </h2>
+          <p className="mt-3 max-w-2xl font-serif text-ink/70">
+            Documentaires d’autres cinéastes. Ils ne sont pas des productions du
+            88ème Écho. Seuls les titres vérifiés sont listés.
+          </p>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {recommended.map((doc) => (
+              <Link
+                key={doc.id}
+                href={documentaryHref(doc.slug)}
+                className="card-lift border border-ink/15 p-4"
+              >
+                <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-terra">
+                  {doc.director} · {doc.year}
+                </p>
+                <h3 className="mt-2 font-display text-2xl text-ink">{doc.title}</h3>
+                <p className="mt-2 font-serif text-sm text-ink/65">{doc.synopsis}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

@@ -42,18 +42,18 @@ export function SiteHeader() {
             priority
           />
           <span className="hidden h-10 w-px bg-gold/50 sm:block" aria-hidden />
-          <span className="min-w-0">
-            <span className="block font-condensed text-lg uppercase tracking-[0.08em] text-ivory sm:text-xl">
+          <span className="min-w-0 shrink-0">
+            <span className="block whitespace-nowrap font-condensed text-lg uppercase tracking-[0.08em] text-ivory sm:text-xl">
               LE 88ÈME ÉCHO
             </span>
-            <span className="mt-0.5 inline-block bg-terra px-2 py-0.5 font-sans text-[9px] uppercase tracking-[0.18em] text-ivory">
+            <span className="mt-0.5 inline-block whitespace-nowrap bg-terra px-2 py-0.5 font-sans text-[9px] uppercase tracking-[0.18em] text-ivory">
               Média indépendant
             </span>
           </span>
         </Link>
 
         <nav
-          className="hidden items-center gap-x-5 xl:flex"
+          className="hidden items-center gap-x-3 xl:flex"
           aria-label="Navigation principale"
         >
           {mainNav.map((item) => {
@@ -82,7 +82,7 @@ export function SiteHeader() {
           >
             Recherche
           </button>
-          <Link href="/rejoindre" className="btn-gold hidden sm:inline-flex">
+          <Link href="/rejoindre" className="btn-gold hidden whitespace-nowrap sm:inline-flex">
             Rejoindre l’Écho
           </Link>
           <button

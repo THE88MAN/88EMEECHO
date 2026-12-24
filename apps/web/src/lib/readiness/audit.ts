@@ -73,7 +73,16 @@ function checkEditorialSync(): ReadinessCheck {
 
 function checkNofiAndForbidden(): ReadinessCheck {
   const names = listForbiddenSourceNames();
-  const required = ["RFI", "Le Monde", "Jeune Afrique", "Nofi"];
+  const required = [
+    "RFI",
+    "Le Monde",
+    "Jeune Afrique",
+    "AFP",
+    "Reuters",
+    "BBC",
+    "France 24",
+    "Nofi",
+  ];
   const missing = required.filter((n) => !names.includes(n));
   if (missing.length) {
     return {
@@ -91,6 +100,10 @@ function checkNofiAndForbidden(): ReadinessCheck {
     "@nofi",
     "https://rfi.fr/afrique",
     "Selon Le Monde",
+    "https://www.afp.com/fr",
+    "https://www.reuters.com/world/africa",
+    "https://www.bbc.com/news",
+    "https://www.france24.com/fr/",
   ];
   const missed = samples.filter((s) => !isForbiddenEditorialSource(s));
   if (missed.length) {
@@ -108,7 +121,8 @@ function checkNofiAndForbidden(): ReadinessCheck {
     category: "editorial",
     title: "Sources interdites (Nofi marque entière)",
     status: "pass",
-    detail: "RFI, Le Monde, Jeune Afrique, Nofi (marque entière) actifs.",
+    detail:
+      "RFI, Le Monde, Jeune Afrique, AFP, Reuters, BBC, France 24, Nofi (marque entière) actifs.",
   };
 }
 
@@ -151,24 +165,36 @@ function checkCharterGate(): ReadinessCheck {
 }
 
 function checkFrancophone(): ReadinessCheck {
-  const watch = editorialPolicy.watchPolicy;
-  const frOnly = watch?.francophoneOnly === true;
+  const watch = editorialPolicy.watchPolicy as {
+    francophoneOnly?: boolean;
+    watchLanguages?: string[];
+    publicOutputLanguage?: string;
+  };
   const langs = watch?.watchLanguages ?? editorialPolicy.watchLanguages ?? [];
-  if (!frOnly || !langs.includes("fr")) {
+  const output = watch?.publicOutputLanguage ?? editorialPolicy.publicOutputLanguage;
+  if (
+    watch?.francophoneOnly !== false ||
+    output !== "fr" ||
+    !langs.includes("fr") ||
+    !langs.includes("en") ||
+    langs.length < 4
+  ) {
     return {
       id: "francophone",
       category: "editorial",
-      title: "Veille francophone",
+      title: "Veille et langue",
       status: "fail",
-      detail: "francophoneOnly / watchLanguages incorrects.",
+      detail:
+        "La veille doit couvrir les sources locales, y compris non francophones, et les textes publiés restent en français.",
     };
   }
   return {
     id: "francophone",
     category: "editorial",
-    title: "Veille francophone",
+    title: "Veille et langue",
     status: "pass",
-    detail: "francophoneOnly=true, watchLanguages inclut fr.",
+    detail:
+      "Textes publiés en français ; veille sur les sources locales, y compris non francophones.",
   };
 }
 

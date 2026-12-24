@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageMasthead } from "@/components/journal/PageMasthead";
-import { SITE_DOMAIN, SITE_NAME } from "@/lib/distribution";
+import { SITE_NAME } from "@/lib/distribution";
 
 export const metadata: Metadata = { title: "Mentions légales" };
 
@@ -12,10 +12,9 @@ export default function MentionsLegalesPage() {
         <p>
           Éditeur : {SITE_NAME}. Directeur de la publication : Karamba Gassama.
         </p>
-        <p>Domaine officiel : {SITE_DOMAIN}.</p>
         <p>
-          Hébergement de production : non activé. Aucun déploiement sur 88.com
-          n’a été autorisé.
+          Hébergement de production : non activé. Aucun déploiement public n’a
+          été autorisé.
         </p>
         <p>
           Contact : formulaire de la page Rejoindre. Aucune adresse e-mail

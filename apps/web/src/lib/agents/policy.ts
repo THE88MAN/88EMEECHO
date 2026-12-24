@@ -62,7 +62,7 @@ export function runCharterGate(input: {
     return {
       ok: false,
       reason:
-        "Source journalistique interdite détectée (RFI / Le Monde / Jeune Afrique / Nofi).",
+        "Source journalistique interdite détectée (RFI / Le Monde / Jeune Afrique / AFP / Reuters / BBC / France 24 / Nofi).",
     };
   }
   return { ok: true, reason: null };

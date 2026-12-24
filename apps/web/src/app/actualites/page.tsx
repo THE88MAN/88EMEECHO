@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageMasthead } from "@/components/journal/PageMasthead";
 import { ArticleCard } from "@/components/cms/ArticleCard";
-import { listArticlesByRubric, listPublishedArticles } from "@/lib/cms";
+import { GeoFilter } from "@/components/journal/GeoFilter";
+import { getUneArticle, listArticlesByRubric, listJournalArticles } from "@/lib/cms";
+import { isGeoRegion } from "@/lib/geo";
 import { actualiteCategories } from "@/lib/nav";
 import { publicCopy } from "@/lib/public-copy";
 
@@ -25,8 +27,12 @@ type Props = {
 
 export default async function ActualitesPage({ searchParams }: Props) {
   const sp = await searchParams;
-  const une = listArticlesByRubric("actualites")[0] ?? listArticlesByRubric("geopolitique")[0];
-  let items = listPublishedArticles().filter((a) =>
+  const homepageUne = getUneArticle();
+  const une =
+    homepageUne && ["actualites", "diasporas", "geopolitique"].includes(homepageUne.rubricSlug)
+      ? homepageUne
+      : (listArticlesByRubric("actualites")[0] ?? listArticlesByRubric("geopolitique")[0]);
+  let items = listJournalArticles().filter((a) =>
     ["actualites", "geopolitique"].includes(a.rubricSlug),
   );
 
@@ -43,13 +49,21 @@ export default async function ActualitesPage({ searchParams }: Props) {
   if (sp.date) {
     items = items.filter((a) => (a.publishedAt ?? "").startsWith(sp.date!));
   }
+  if (sp.pays) {
+    items = items.filter((a) =>
+      (a.country ?? "").toLowerCase().includes(sp.pays!.toLowerCase()),
+    );
+  }
+  if (isGeoRegion(sp.region)) {
+    items = items.filter((a) => a.region === sp.region);
+  }
 
   return (
     <div className="paper text-ink">
       <PageMasthead
         kicker="Rédaction numérique"
         title="Actualités"
-        dek="Collecte francophone à partir de sources africaines et caribéennes internes. Validation humaine avant publication. Aucun événement n’est inventé."
+        dek="Sources africaines et caribéennes internes, y compris non francophones. Textes en français. Validation humaine avant publication."
       />
       <div className="mx-auto max-w-salle px-[4vw] py-12">
         {une ? (
@@ -68,6 +82,12 @@ export default async function ActualitesPage({ searchParams }: Props) {
             d’événement pour remplir la une.
           </p>
         )}
+
+        <GeoFilter
+          basePath="/actualites"
+          region={sp.region}
+          extra={{ categorie: sp.categorie, pays: sp.pays, date: sp.date }}
+        />
 
         <form className="mt-10 flex flex-wrap gap-3" method="get">
           <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ink/55">

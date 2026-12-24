@@ -15,5 +15,6 @@ export {
   humanValidateItem,
   humanPublishItem,
   markCorrectionNeeded,
+  runScheduledVeille,
 } from "./store";
 export { veilleCronStubs } from "./seed";

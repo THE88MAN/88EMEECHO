@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageMasthead } from "@/components/journal/PageMasthead";
-import { listForbiddenSourceNames, editorialPolicy } from "@/lib/editorial";
+import { listForbiddenSourceNames } from "@/lib/editorial";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -101,8 +101,7 @@ export default function AProposPage() {
         </section>
 
         <p className="mt-10 font-serif text-sm text-ink/50">
-          Domaine officiel : {editorialPolicy.media.domain}. Pas de mise en
-          production sans autorisation du directeur éditorial.
+          Pas de mise en production sans autorisation du directeur éditorial.
         </p>
       </div>
     </div>

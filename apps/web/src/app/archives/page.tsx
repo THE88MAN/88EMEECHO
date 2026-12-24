@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageMasthead } from "@/components/journal/PageMasthead";
+import Image from "next/image";
+import { GeoFilter } from "@/components/journal/GeoFilter";
 import { listPublishedDossiers } from "@/lib/cms";
+import { isGeoRegion } from "@/lib/geo";
 import { publicCopy } from "@/lib/public-copy";
 
 export const metadata: Metadata = {
@@ -12,8 +15,15 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function ArchivesPage() {
-  const dossiers = listPublishedDossiers();
+export default async function ArchivesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ region?: string }>;
+}) {
+  const { region } = await searchParams;
+  const dossiers = listPublishedDossiers().filter(
+    (d) => !isGeoRegion(region) || d.region === region,
+  );
   const assets = dossiers.flatMap((d) =>
     d.assets.map((asset) => ({ ...asset, dossier: d })),
   );
@@ -26,7 +36,8 @@ export default function ArchivesPage() {
         dek="Chaque pièce indique sa provenance lorsqu’elle est disponible. Les archives authentiques, les illustrations et les reconstitutions restent distinctes."
       />
       <div className="mx-auto max-w-salle px-[4vw] py-12">
-        <div className="grid gap-5 md:grid-cols-2">
+        <GeoFilter basePath="/archives" region={region} />
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
           {dossiers.map((d) => (
             <Link
               key={d.id}
@@ -58,6 +69,17 @@ export default function ArchivesPage() {
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {assets.map((asset) => (
               <li key={asset.id} className="border border-ink/15 p-5">
+                {asset.imageSrc ? (
+                  <div className="relative mb-4 h-44 overflow-hidden">
+                    <Image
+                      src={asset.imageSrc}
+                      alt={publicCopy(asset.title)}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 480px"
+                    />
+                  </div>
+                ) : null}
                 <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-gold">
                   {asset.kind}
                   {asset.isAiReconstitution
@@ -73,6 +95,12 @@ export default function ArchivesPage() {
                 <p className="mt-2 font-serif text-xs text-ink/45">
                   Origine : {publicCopy(asset.provenance)}
                 </p>
+                {asset.credit ? (
+                  <p className="mt-1 font-serif text-xs text-ink/55">
+                    Crédit : {asset.credit}
+                    {asset.license ? ` · ${asset.license}` : ""}
+                  </p>
+                ) : null}
                 {asset.isAiReconstitution ? (
                   <p className="mt-2 font-serif text-xs text-terra">
                     Reconstitution historique générée par intelligence

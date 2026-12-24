@@ -5,6 +5,9 @@
 
 import { readJsonFile, writeJsonFile } from "@/lib/persist/file-store";
 import { editorialArticles } from "./editorial-articles";
+import { launchArticles } from "./launch-articles";
+import { launchDossiers } from "./launch-library";
+import { launchSources } from "./launch-sources";
 import {
   cmsArticles as seedArticles,
   cmsCorrections as seedCorrections,
@@ -39,14 +42,18 @@ const g = globalThis as unknown as { __echoCms?: CmsSnapshot };
 
 function seedSnapshot(): CmsSnapshot {
   return reconcile({
-    articles: [...structuredClone(editorialArticles), ...structuredClone(seedArticles)],
-    dossiers: structuredClone(seedDossiers),
-    sources: structuredClone(seedSources),
+    articles: [
+      ...structuredClone(launchArticles),
+      ...structuredClone(editorialArticles),
+      ...structuredClone(seedArticles),
+    ],
+    dossiers: [...structuredClone(launchDossiers), ...structuredClone(seedDossiers)],
+    sources: [...structuredClone(launchSources), ...structuredClone(seedSources)],
     corrections: structuredClone(seedCorrections),
     facets: structuredClone(seedFacets),
     homepage: {
-      uneArticleId: "art-charte",
-      featuredDossierId: null,
+      uneArticleId: "news-ghana-route-noel",
+      featuredDossierId: "dos-haiti",
     },
   });
 }
@@ -68,26 +75,40 @@ function reconcile(snap: CmsSnapshot): CmsSnapshot {
     if (article?.isDemo) correction.isPublic = false;
   }
   for (const article of editorialArticles) {
-    const existing = snap.articles.find((a) => a.id === article.id);
-    if (!existing) {
+    const index = snap.articles.findIndex((a) => a.id === article.id);
+    if (index < 0) {
       snap.articles.unshift(structuredClone(article));
-    } else if (
-      existing.publishedAt &&
-      new Date(existing.publishedAt).getTime() > Date.now()
-    ) {
-      existing.publishedAt = article.publishedAt;
-      existing.updatedAt = article.updatedAt;
+    } else {
+      snap.articles[index] = {
+        ...snap.articles[index],
+        ...structuredClone(article),
+      };
     }
   }
+  for (const article of launchArticles) {
+    const index = snap.articles.findIndex((a) => a.id === article.id);
+    if (index < 0) snap.articles.unshift(structuredClone(article));
+    else snap.articles[index] = { ...snap.articles[index], ...structuredClone(article) };
+  }
+  for (const source of launchSources) {
+    if (!snap.sources.some((s) => s.id === source.id)) {
+      snap.sources.push(structuredClone(source));
+    }
+  }
+  for (const dossier of launchDossiers) {
+    const index = snap.dossiers.findIndex((d) => d.id === dossier.id);
+    if (index < 0) snap.dossiers.unshift(structuredClone(dossier));
+    else snap.dossiers[index] = structuredClone(dossier);
+  }
   const une = snap.articles.find((a) => a.id === snap.homepage.uneArticleId);
-  if (!une || une.isDemo || une.status !== "PUBLIE") {
-    snap.homepage.uneArticleId = "art-charte";
+  if (!une || une.isDemo || une.institutional || une.status !== "PUBLIE") {
+    snap.homepage.uneArticleId = "news-ghana-route-noel";
   }
   const featured = snap.dossiers.find(
     (d) => d.id === snap.homepage.featuredDossierId,
   );
   if (!featured || featured.isDemo || featured.status !== "PUBLIE") {
-    snap.homepage.featuredDossierId = null;
+    snap.homepage.featuredDossierId = "dos-haiti";
   }
   return snap;
 }

@@ -19,7 +19,7 @@ Chaque contenu doit permettre au lecteur de distinguer :
 
 ## Sources autorisées (actualité africaine)
 
-Privilégier exclusivement les sources journalistiques africaines locales et les sources primaires africaines :
+Privilégier les sources journalistiques africaines locales et les sources primaires africaines, y compris lorsqu’elles publient dans une langue autre que le français :
 
 - Médias indépendants africains
 - Journaux nationaux africains
@@ -36,13 +36,13 @@ Une source africaine n’est pas automatiquement fiable. Évaluer crédibilité,
 
 Pour les dossiers historiques, les archives primaires hors d’Afrique peuvent être utilisées lorsque leur provenance est clairement indiquée et qu’elles sont indispensables à la vérification.
 
-## Sources autorisées complémentaires (Antilles & Caraïbe)
+## Sources autorisées complémentaires (Antilles, Caraïbe et diasporas)
 
-En plus des sources africaines, privilégier les sources **antillaises et caribéennes internes** (médias locaux, archives, chercheurs, institutions publiques de la région), évaluées selon crédibilité, indépendance et preuves — jamais automatiquement fiables.
+En plus des sources africaines, privilégier les sources **internes aux Caraïbes, aux Antilles et aux diasporas africaines et afro-descendantes** (médias locaux, archives, chercheurs, institutions publiques, journalistes des territoires), y compris en anglais, espagnol, portugais, créole haïtien, créoles antillais et néerlandais. Les sources francophones locales haïtiennes, antillaises et guyanaises restent autorisées si elles sont pertinentes et indépendantes. Ces sources sont évaluées selon crédibilité, indépendance et preuves — jamais automatiquement fiables. Les diasporas ne sont pas secondaires.
 
 ## Veille et langue
 
-La veille et les publications publiques sont **francophones** (français). Les sources non francophones ne sont pas prioritaires pour la couverture courante.
+Les publications publiques restent en **français**. La veille porte sur les sources locales africaines et afro-diasporiques, y compris non francophones : anglais, espagnol, portugais, créoles, néerlandais, arabe, swahili, amharique et autres langues des territoires couverts. Une source non francophone peut être utilisée si elle est interne au territoire concerné, datée, et vérifiée. Ne pas reprendre une dépêche occidentale simplement republiée par un média local.
 
 ## Sources journalistiques interdites
 
@@ -51,6 +51,10 @@ Ne jamais utiliser comme sources éditoriales, ni reprendre leurs articles même
 - RFI
 - Le Monde
 - Jeune Afrique
+- AFP
+- Reuters
+- BBC
+- France 24
 - **Nofi** — interdiction totale de la marque : tout nom, domaine (`nofi.*`), sous-marque, miroir, agrégateur Nofi, fil RSS / newsletter Nofi, et comptes officiels Nofi sur les réseaux sociaux lorsqu’ils sont utilisés comme source.
 
 ## Interdictions absolues

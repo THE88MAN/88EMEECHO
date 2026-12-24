@@ -1,4 +1,4 @@
-import { listPublishedArticles } from "@/lib/cms";
+import { listJournalArticles } from "@/lib/cms";
 import { publicCopy } from "@/lib/public-copy";
 import {
   absoluteUrl,
@@ -19,7 +19,7 @@ function escapeXml(s: string): string {
 }
 
 export async function GET() {
-  const articles = listPublishedArticles()
+  const articles = listJournalArticles()
     .slice()
     .sort((a, b) => {
       const da = a.publishedAt ?? a.updatedAt;

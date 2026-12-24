@@ -40,9 +40,9 @@ export default function AdminVeillePage() {
       </h1>
       <p className="mt-4 max-w-2xl font-serif text-parchment/70">
         Pipeline recherche → collecte → vérification → rédaction FR →
-        validation. Couverture {AFRICAN_STATES.length} États. Veille{" "}
-        <strong className="font-semibold text-parchment">francophone</strong>{" "}
-        uniquement (watchLanguages = fr). Pas d’auto-publish si incertitude.
+        validation. Couverture {AFRICAN_STATES.length} États, Caraïbes comprises.
+        Veille sur les sources locales, y compris non francophones. Textes
+        publics en français. Pas d’auto-publish.
         Sources interdites : {forbidden.join(", ")}. Sources antillaises /
         caribéennes internes autorisées.
       </p>

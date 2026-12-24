@@ -5,6 +5,7 @@ import {
   listPublishedArticles,
   listPublishedDossiers,
 } from "@/lib/cms";
+import { films, recommendedDocs } from "@/lib/cms/launch-av";
 import { SITE_URL } from "@/lib/distribution";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +17,8 @@ const STATIC_PATHS = [
   "/geopolitique",
   "/diasporas",
   "/documentaires",
+  "/cinema",
+  "/caraibes-antilles",
   "/archives",
   "/bibliotheque",
   "/a-propos",
@@ -62,6 +65,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]);
 
+  const filmEntries: MetadataRoute.Sitemap = [
+    ...films.map((film) => ({
+      url: `${SITE_URL}/cinema/${film.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.65,
+    })),
+    ...recommendedDocs.map((doc) => ({
+      url: `${SITE_URL}/documentaires/${doc.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.65,
+    })),
+  ];
+
   const docs: MetadataRoute.Sitemap = listDocumentaries().map((d) => ({
     url: `${SITE_URL}${documentaryHref(d.slug)}`,
     lastModified: new Date(d.updatedAt),
@@ -69,5 +87,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticEntries, ...articles, ...dossiers, ...docs];
+  return [...staticEntries, ...articles, ...dossiers, ...docs, ...filmEntries];
 }

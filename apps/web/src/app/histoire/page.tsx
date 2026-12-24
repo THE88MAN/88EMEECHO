@@ -7,6 +7,8 @@ import {
   listArticlesByRubric,
   listPublishedDossiers,
 } from "@/lib/cms";
+import { GeoFilter } from "@/components/journal/GeoFilter";
+import { isGeoRegion } from "@/lib/geo";
 import { histoireCategories } from "@/lib/nav";
 import { publicCopy } from "@/lib/public-copy";
 
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-type Props = { searchParams: Promise<{ categorie?: string }> };
+type Props = { searchParams: Promise<{ categorie?: string; region?: string }> };
 
 const CATEGORY_HINTS: Record<string, string[]> = {
   "memoires-collectives": ["mémoire", "memoire", "archive", "silence"],
@@ -28,17 +30,18 @@ const CATEGORY_HINTS: Record<string, string[]> = {
 };
 
 export default async function HistoirePage({ searchParams }: Props) {
-  const { categorie } = await searchParams;
+  const { categorie, region } = await searchParams;
   const articles = listArticlesByRubric("histoire");
   const hints = categorie ? CATEGORY_HINTS[categorie] : undefined;
-  const filtered = hints
+  const filtered = (hints
     ? articles.filter((a) =>
         hints.some(
           (h) =>
             a.title.toLowerCase().includes(h) || a.dek.toLowerCase().includes(h),
         ),
       )
-    : articles;
+    : articles
+  ).filter((a) => !isGeoRegion(region) || a.region === region);
   const dossiers = listPublishedDossiers();
   const timeline = dossiers.flatMap((d) =>
     d.timeline.map((ev) => ({ ...ev, dossier: d })),
@@ -76,6 +79,7 @@ export default async function HistoirePage({ searchParams }: Props) {
             </Link>
           ))}
         </nav>
+        <GeoFilter basePath="/histoire" region={region} extra={{ categorie }} />
 
         {current ? (
           <p className="mt-6 font-serif text-ink/65">

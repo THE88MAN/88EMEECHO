@@ -62,6 +62,29 @@ export default async function DocumentairePage({ params }: Props) {
           </div>
         )}
 
+        {doc.director ? (
+          <p className="mt-4 font-serif text-ink/70">
+            {doc.recommended ? "Réalisation" : "Production"} : {doc.director}
+            {doc.year ? ` · ${doc.year}` : ""}
+            {doc.country ? ` · ${doc.country}` : ""}
+          </p>
+        ) : null}
+        {doc.recommended ? (
+          <p className="mt-3 font-serif text-sm text-ink/60">
+            Ce documentaire n’est pas une production du 88ème Écho.
+            {doc.legalWatchUrl
+              ? ""
+              : " Aucun lien de visionnage légal n’a été vérifié."}
+          </p>
+        ) : null}
+        {doc.referenceUrl ? (
+          <p className="mt-3">
+            <a href={doc.referenceUrl} className="text-terra underline">
+              Référence vérifiée
+            </a>
+          </p>
+        ) : null}
+
         {doc.articleSlug ? (
           <p className="mt-8">
             <Link href={`/articles/${doc.articleSlug}`} className="text-gold hover:underline">

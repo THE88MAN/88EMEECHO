@@ -72,8 +72,12 @@ export function listPublishedArticles(): CmsArticle[] {
     .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
 }
 
+export function listJournalArticles(): CmsArticle[] {
+  return listPublishedArticles().filter((a) => !a.institutional);
+}
+
 export function listArticlesByRubric(rubric: RubricSlug): CmsArticle[] {
-  return listPublishedArticles().filter((a) => a.rubricSlug === rubric);
+  return listJournalArticles().filter((a) => a.rubricSlug === rubric);
 }
 
 export function getArticleBySlug(slug: string): CmsArticle | undefined {
@@ -199,7 +203,7 @@ export function documentaryHref(slug: string): string {
 
 export function getUneArticle(): CmsArticle | undefined {
   const { uneArticleId } = getHomepageConfig();
-  const published = listPublishedArticles();
+  const published = listJournalArticles();
   return published.find((a) => a.id === uneArticleId) ?? published[0];
 }
 

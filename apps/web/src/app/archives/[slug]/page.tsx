@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageMasthead } from "@/components/journal/PageMasthead";
@@ -80,6 +81,23 @@ export default async function ArchiveDossierPage({ params }: Props) {
                 <p className="mt-1 font-serif text-xs text-ink/45">
                   Origine : {publicCopy(asset.provenance)}
                 </p>
+                {asset.imageSrc ? (
+                  <div className="relative mt-3 h-52 overflow-hidden">
+                    <Image
+                      src={asset.imageSrc}
+                      alt={publicCopy(asset.title)}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 640px"
+                    />
+                  </div>
+                ) : null}
+                {asset.credit ? (
+                  <p className="mt-1 text-xs text-ink/55">
+                    Crédit : {asset.credit}
+                    {asset.license ? ` · ${asset.license}` : ""}
+                  </p>
+                ) : null}
                 {asset.isAiReconstitution ? (
                   <p className="mt-2 text-sm text-terra">
                     Reconstitution historique générée par intelligence
@@ -87,8 +105,9 @@ export default async function ArchiveDossierPage({ params }: Props) {
                   </p>
                 ) : (
                   <p className="mt-2 text-xs text-ink/40">
-                    Conditions de réutilisation : non renseignées dans le fonds
-                    actuel.
+                    Conditions de réutilisation :{" "}
+                    {asset.reuseTerms ??
+                      "non renseignées dans le fonds actuel."}
                   </p>
                 )}
               </li>

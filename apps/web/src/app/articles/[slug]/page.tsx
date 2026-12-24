@@ -92,7 +92,23 @@ export default async function ArticlePage({ params }: Props) {
 
       <div className="mx-auto max-w-3xl px-[4vw] py-12 md:py-16">
         <div className="mb-10">
-          <EditorialVisual label="Illustration · logo du média" tall />
+          <EditorialVisual
+            src={article.coverSrc}
+            alt={article.coverAlt ?? title}
+            credit={
+              article.coverCredit
+                ? `${article.coverCredit}${article.coverSourceUrl ? " · photographie de lieu ou d’archive visuelle" : ""}`
+                : null
+            }
+            label="Illustration éditoriale"
+            tall
+          />
+          {article.country || article.sourceDate ? (
+            <p className="mb-8 font-sans text-[11px] uppercase tracking-[0.14em] text-ink/50">
+              {article.country ? `Pays : ${article.country}` : ""}
+              {article.sourceDate ? ` · Date des sources : ${article.sourceDate}` : ""}
+            </p>
+          ) : null}
         </div>
 
         {headings.length > 1 ? (
