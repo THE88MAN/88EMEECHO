@@ -34,6 +34,18 @@ export default function HomePage() {
 
   return (
     <>
+      <section className="bg-ink">
+        <Image
+          src="/media/banniere-karamba.jpg"
+          alt="Bannière du journal : collage de visages, de paysages et de mémoire"
+          width={1024}
+          height={379}
+          className="h-auto w-full"
+          sizes="100vw"
+          priority
+        />
+      </section>
+
       <section className="relative overflow-hidden bg-ink">
         <div className="film-grain" />
         <div className="relative mx-auto grid max-w-salle items-center gap-8 px-[4vw] py-10 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">

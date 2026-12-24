@@ -18,6 +18,7 @@ function article(input: {
   contentLabel: ContentLabel;
   sourceIds: string[];
   photo?: CreditedPhoto | null;
+  illustration?: { src: string; alt: string; caption: string };
   illustrationNote?: string;
   country: string;
   region: GeoRegion;
@@ -41,12 +42,16 @@ function article(input: {
     updatedAt: PUBLISHED,
     une: input.une,
     coverKind: input.photo ? "archive" : "illustration",
-    coverSrc: input.photo?.src ?? null,
-    coverAlt: input.photo?.alt ?? null,
+    coverSrc: input.photo?.src ?? input.illustration?.src ?? null,
+    coverAlt: input.photo?.alt ?? input.illustration?.alt ?? null,
     coverCredit: input.photo
       ? `${input.photo.credit} · ${input.photo.license}`
       : null,
-    coverCaption: input.photo?.caption ?? input.illustrationNote ?? null,
+    coverCaption:
+      input.photo?.caption ??
+      input.illustration?.caption ??
+      input.illustrationNote ??
+      null,
     coverLicense: input.photo?.license ?? null,
     coverSourceUrl: input.photo?.sourceUrl ?? null,
     country: input.country,
@@ -142,8 +147,12 @@ Ce texte est une information contemporaine vérifiée à partir de la source cit
     rubricSlug: "actualites",
     contentLabel: "information_contemporaine_verifiee",
     sourceIds: ["src-graphic"],
-    illustrationNote:
-      "Aucune photographie licenciée d’Avenor n’a été trouvée. Illustration : aucun lieu représenté. Cette image ne montre ni Avenor ni les ventes de décembre 2026.",
+    illustration: {
+      src: "/media/avenor-betail-illustration.jpg",
+      alt: "Illustration éditoriale de chèvres et de moutons",
+      caption:
+        "Illustration éditoriale, pas une photographie du lieu ni de l’événement.",
+    },
     country: "Ghana",
     region: "afrique",
     sourceDate: "2026-12-23",
