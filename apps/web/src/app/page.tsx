@@ -15,22 +15,45 @@ import {
   listJournalArticles,
   listPublishedDossiers,
 } from "@/lib/cms";
+import { films } from "@/lib/cms/launch-av";
 import { homeCategories } from "@/lib/nav";
-import { publicCopy } from "@/lib/public-copy";
+import { formatDateFr, publicCopy } from "@/lib/public-copy";
+import { ULULE_BUTTON_HREF, ULULE_TRUST_LINE } from "@/lib/ulule";
 
 export const dynamic = "force-dynamic";
+
+function parisDay(iso: string | null | undefined): string {
+  if (!iso) return "";
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Paris",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date(iso));
+}
 
 export default function HomePage() {
   const une = getUneArticle();
   const published = listJournalArticles();
-  const latest = [
-    ...(une ? [une] : []),
-    ...published.filter((article) => article.id !== une?.id),
-  ].slice(0, 3);
+  const news = published.filter((article) =>
+    ["actualites", "geopolitique", "diasporas"].includes(article.rubricSlug),
+  );
+  const breaking = news.filter((article) => article.id !== une?.id).slice(0, 4);
+  const today = parisDay(new Date().toISOString());
+  const shown = new Set([une?.id, ...breaking.map((article) => article.id)]);
+  const todays = news.filter(
+    (article) =>
+      parisDay(article.publishedAt) === today && !shown.has(article.id),
+  );
+  const analyses = published.filter(
+    (article) => article.contentLabel === "analyse_geopolitique",
+  );
+  const portraits = listArticlesByRubric("histoire").slice(0, 4);
   const docs = listDocumentaries().slice(0, 3);
+  const cinema = films.filter((film) => film.region === "caraibes-antilles").slice(0, 3);
   const dossier = getFeaturedDossier();
   const archives = listPublishedDossiers();
-  const news = listArticlesByRubric("actualites");
+  const caribbean = published.filter((article) => article.region === "caraibes-antilles");
 
   return (
     <>
@@ -48,23 +71,23 @@ export default function HomePage() {
 
       <section className="relative overflow-hidden bg-ink">
         <div className="film-grain" />
-        <div className="relative mx-auto grid max-w-salle items-center gap-8 px-[4vw] py-10 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
+        <div className="relative mx-auto grid max-w-salle items-center gap-8 px-[4vw] py-8 lg:grid-cols-[1.05fr_0.95fr] lg:py-12">
           <div>
             <p className="font-sans text-[11px] uppercase tracking-[0.28em] text-gold">
               — Récits. Mémoires. Transmission.
             </p>
-            <h1 className="mt-5 font-condensed text-[18vw] uppercase leading-[0.82] tracking-wide text-ivory sm:text-7xl lg:text-8xl">
+            <h1 className="mt-4 font-condensed text-5xl uppercase leading-[0.88] tracking-wide text-ivory sm:text-6xl lg:text-7xl">
               L’histoire
               <br />
               ne s’efface pas.
               <br />
               <span className="text-gold">Elle résonne.</span>
             </h1>
-            <div className="mt-5 h-0.5 w-16 bg-terra" />
-            <p className="mt-5 max-w-md font-serif text-lg italic text-ivory/80">
+            <div className="mt-4 h-0.5 w-16 bg-terra" />
+            <p className="mt-4 max-w-md font-serif text-lg italic text-ivory/80">
               Les mémoires africaines et afro-diasporiques, autrement.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/documentaires" className="btn-gold">
                 Explorer les documentaires
               </Link>
@@ -77,10 +100,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <nav
-        aria-label="Catégories"
-        className="paper border-y border-ink/10"
-      >
+      <nav aria-label="Catégories" className="paper border-y border-ink/10">
         <div className="mx-auto flex max-w-salle flex-wrap items-center gap-x-5 gap-y-2 px-[4vw] py-3">
           <span className="bg-terra px-3 py-1 font-sans text-[10px] uppercase tracking-[0.16em] text-ivory">
             À la une
@@ -98,71 +118,91 @@ export default function HomePage() {
       </nav>
 
       <section className="paper">
-        <div className="mx-auto max-w-salle px-[4vw] py-14">
+        <div className="mx-auto max-w-salle px-[4vw] py-10">
           <p className="font-sans text-[11px] uppercase tracking-[0.24em] text-terra">
-            Le journal documentaire
+            À la une
           </p>
-          <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-condensed text-5xl uppercase text-ink md:text-6xl">
-              Les derniers articles
-            </h2>
-            <Link href="/histoire" className="btn-ink">
-              Tous les articles
-            </Link>
-          </div>
           {une ? (
+            <div className="mt-4 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+              <ArticleCard article={une} tone="paper" />
+              <div>
+                <h2 className="font-condensed text-4xl uppercase text-ink md:text-5xl">
+                  <Link href={articleHref(une)}>{publicCopy(une.title)}</Link>
+                </h2>
+                <p className="mt-4 font-serif text-ink/75">{publicCopy(une.dek)}</p>
+                <p className="mt-3 font-sans text-[11px] uppercase tracking-[0.14em] text-ink/50">
+                  {une.country}
+                  {une.publishedAt ? ` · ${formatDateFr(une.publishedAt)}` : ""}
+                </p>
+                <Link href={articleHref(une)} className="btn-ink mt-6">
+                  Lire l’article
+                </Link>
+              </div>
+            </div>
+          ) : (
             <p className="mt-4 font-serif text-ink/70">
-              Une :{" "}
-              <Link href={articleHref(une)} className="underline decoration-gold">
-                {publicCopy(une.title)}
-              </Link>
+              Aucun article n’est publié à la une pour le moment.
             </p>
-          ) : null}
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {latest.map((article) => (
-              <ArticleCard key={article.id} article={article} tone="paper" />
-            ))}
-            {latest.length === 0 ? (
-              <p className="font-serif text-ink/70">
-                Aucun article au corps réel n’est publié pour le moment.
-              </p>
-            ) : null}
-          </div>
+          )}
         </div>
       </section>
 
-      <section className="paper text-ink">
-        <div className="mx-auto max-w-salle px-[4vw] py-14">
-          <p className="section-kicker">Salle audiovisuelle</p>
-          <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-condensed text-5xl uppercase text-ink">
-              Dernières vidéos documentaires
-            </h2>
-            <Link href="/documentaires" className="btn-ink">
-              Bibliothèque
-            </Link>
-          </div>
-          {docs.length === 0 ? (
-            <p className="mt-8 max-w-2xl font-serif text-ink/70">
-              Aucun documentaire au synopsis réel n’est publié. Aucun lien
-              YouTube n’existe dans le projet.
+      <section className="bg-[#f7f0e2]">
+        <div className="mx-auto max-w-salle px-[4vw] py-10">
+          <p className="section-kicker">Dernière minute</p>
+          <h2 className="mt-2 font-condensed text-4xl uppercase text-ink">
+            Les dernières informations
+          </h2>
+          {breaking.length === 0 ? (
+            <p className="mt-4 font-serif text-ink/70">
+              Aucune autre information validée n’est publiée.
             </p>
           ) : (
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
-              {docs.map((doc) => (
-                <Link
-                  key={doc.id}
-                  href={documentaryHref(doc.slug)}
-                  className="card-lift border border-ink/15 bg-[#f7f0e2] p-4"
-                >
-                  <DocumentaryCover doc={doc} />
-                  <h3 className="font-display text-2xl text-ink">
-                    {publicCopy(doc.title)}
-                  </h3>
-                  <p className="mt-2 font-serif text-sm text-ink/60">
-                    {publicCopy(doc.synopsis)}
+            <ul className="mt-6 divide-y divide-ink/10 border-y border-ink/15">
+              {breaking.map((article) => (
+                <li key={article.id} className="py-4">
+                  <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-terra">
+                    {article.country}
+                    {article.publishedAt ? ` · ${formatDateFr(article.publishedAt)}` : ""}
                   </p>
-                </Link>
+                  <Link
+                    href={articleHref(article)}
+                    className="mt-1 block font-display text-2xl text-ink hover:text-terra"
+                  >
+                    {publicCopy(article.title)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+
+      <section className="paper">
+        <div className="mx-auto max-w-salle px-[4vw] py-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-sans text-[11px] uppercase tracking-[0.24em] text-terra">
+                Actualités du jour
+              </p>
+              <h2 className="mt-2 font-condensed text-4xl uppercase text-ink">
+                Le journal du {formatDateFr(new Date().toISOString())}
+              </h2>
+            </div>
+            <Link href="/actualites" className="btn-ink">
+              Toute la rédaction
+            </Link>
+          </div>
+          {todays.length === 0 ? (
+            <p className="mt-6 max-w-2xl font-serif text-ink/70">
+              {news.some((article) => parisDay(article.publishedAt) === today)
+                ? "Les informations du jour sont déjà présentées à la une et en dernière minute."
+                : "Aucune actualité datée d’aujourd’hui n’est publiée."}
+            </p>
+          ) : (
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              {todays.map((article) => (
+                <ArticleCard key={article.id} article={article} tone="paper" />
               ))}
             </div>
           )}
@@ -170,13 +210,13 @@ export default function HomePage() {
       </section>
 
       {dossier ? (
-        <section className="paper">
-          <div className="mx-auto grid max-w-salle gap-8 px-[4vw] py-14 md:grid-cols-2">
+        <section className="paper border-t border-ink/10">
+          <div className="mx-auto grid max-w-salle gap-8 px-[4vw] py-10 md:grid-cols-2">
             <div>
               <p className="font-sans text-[11px] uppercase tracking-[0.24em] text-terra">
-                Dossier à la une
+                Grands dossiers
               </p>
-              <h2 className="mt-2 font-condensed text-5xl uppercase text-ink">
+              <h2 className="mt-2 font-condensed text-4xl uppercase text-ink">
                 {publicCopy(dossier.title)}
               </h2>
               <p className="mt-4 font-serif text-ink/75">
@@ -186,7 +226,7 @@ export default function HomePage() {
                 Lire le dossier
               </Link>
             </div>
-            <div className="min-h-[220px] border border-ink/10 bg-ink/5 p-6">
+            <div className="border border-ink/10 bg-ink/5 p-6">
               {dossier.assets[0]?.imageSrc ? (
                 <div className="relative mb-4 h-48 overflow-hidden">
                   <Image
@@ -198,23 +238,9 @@ export default function HomePage() {
                   />
                 </div>
               ) : null}
-              {dossier.assets[0]?.caption ? (
-                <p className="mb-3 font-serif text-xs text-ink/60">
-                  {publicCopy(dossier.assets[0].caption)}
-                  {dossier.assets[0].credit ? ` · ${dossier.assets[0].credit}` : ""}
-                </p>
-              ) : null}
-              <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-ink/45">
-                Archives, cartes, chronologie
-              </p>
-              <ul className="mt-4 space-y-2 font-serif text-ink/75">
+              <ul className="space-y-2 font-serif text-ink/75">
                 {dossier.assets.slice(0, 4).map((asset) => (
-                  <li key={asset.id}>
-                    {publicCopy(asset.title)}
-                    {asset.isAiReconstitution
-                      ? " — Reconstitution historique générée par intelligence artificielle."
-                      : ""}
-                  </li>
+                  <li key={asset.id}>{publicCopy(asset.title)}</li>
                 ))}
               </ul>
             </div>
@@ -223,18 +249,159 @@ export default function HomePage() {
       ) : null}
 
       <section className="bg-[#f7f0e2]">
-        <div className="mx-auto max-w-salle px-[4vw] py-14">
-          <p className="section-kicker">Bibliothèque</p>
-          <h2 className="mt-2 font-condensed text-5xl uppercase text-ink">
-            Archives mises en avant
+        <div className="mx-auto max-w-salle px-[4vw] py-10">
+          <p className="section-kicker">Analyses</p>
+          <h2 className="mt-2 font-condensed text-4xl uppercase text-ink">
+            Lectures argumentées
           </h2>
-          {archives.length === 0 ? (
-            <p className="mt-8 max-w-2xl font-serif text-ink/70">
-              Aucun fonds d’archives réel n’est encore publié. Les pièces
-              sans provenance vérifiable restent hors de la bibliothèque publique.
+          {analyses.length === 0 ? (
+            <p className="mt-4 font-serif text-ink/70">
+              Aucune analyse validée n’est publiée pour le moment.
             </p>
           ) : (
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <div className="mt-6 space-y-4">
+              {analyses.map((article) => (
+                <article key={article.id} className="border-l-2 border-terra pl-4">
+                  <Link
+                    href={articleHref(article)}
+                    className="font-display text-2xl text-ink hover:text-terra"
+                  >
+                    {publicCopy(article.title)}
+                  </Link>
+                  <p className="mt-2 font-serif text-ink/70">{publicCopy(article.dek)}</p>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="paper">
+        <div className="mx-auto max-w-salle px-[4vw] py-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-sans text-[11px] uppercase tracking-[0.24em] text-terra">
+                Portraits historiques
+              </p>
+              <h2 className="mt-2 font-condensed text-4xl uppercase text-ink">
+                Lieux, mémoires, patrimoines
+              </h2>
+            </div>
+            <Link href="/histoire" className="btn-ink">
+              Le magazine historique
+            </Link>
+          </div>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {portraits.map((article) => (
+              <ArticleCard key={article.id} article={article} tone="paper" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="paper text-ink">
+        <div className="mx-auto max-w-salle px-[4vw] py-10">
+          <p className="section-kicker">Documentaires</p>
+          <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-condensed text-4xl uppercase text-ink">
+              La salle audiovisuelle
+            </h2>
+            <Link href="/documentaires" className="btn-ink">
+              Bibliothèque
+            </Link>
+          </div>
+          {docs.length === 0 ? (
+            <p className="mt-6 max-w-2xl font-serif text-ink/70">
+              Aucun documentaire n’est publié pour le moment.
+            </p>
+          ) : (
+            <div className="mt-6 grid gap-5 md:grid-cols-3">
+              {docs.map((doc) => (
+                <Link
+                  key={doc.id}
+                  href={documentaryHref(doc.slug)}
+                  className="card-lift border border-ink/15 bg-[#f7f0e2] p-4"
+                >
+                  <DocumentaryCover doc={doc} />
+                  <h3 className="font-display text-2xl text-ink">
+                    {publicCopy(doc.title)}
+                  </h3>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="bg-ink text-ivory">
+        <div className="mx-auto max-w-salle px-[4vw] py-10">
+          <p className="section-kicker">Cinéma</p>
+          <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-condensed text-4xl uppercase text-ivory">
+              Films des Caraïbes
+            </h2>
+            <Link href="/cinema" className="btn-ghost">
+              La cinémathèque
+            </Link>
+          </div>
+          <ul className="mt-6 divide-y divide-ivory/15 border-y border-ivory/15">
+            {cinema.map((film) => (
+              <li key={film.slug} className="grid gap-2 py-4 md:grid-cols-[5rem_1fr]">
+                <p className="font-condensed text-3xl text-gold">{film.year}</p>
+                <div>
+                  <Link
+                    href={`/cinema/${film.slug}`}
+                    className="font-display text-2xl text-ivory hover:text-gold"
+                  >
+                    {film.originalTitle}
+                  </Link>
+                  <p className="mt-1 font-serif text-sm text-ivory/70">
+                    {film.director} · {film.country}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="paper">
+        <div className="mx-auto max-w-salle px-[4vw] py-10">
+          <p className="font-sans text-[11px] uppercase tracking-[0.24em] text-terra">
+            Caraïbes, Antilles et diasporas
+          </p>
+          <h2 className="mt-2 font-condensed text-4xl uppercase text-ink">
+            Haïti, Jamaïque et les territoires déjà documentés
+          </h2>
+          {caribbean.length === 0 ? (
+            <p className="mt-4 font-serif text-ink/70">
+              Aucun article caribéen vérifié n’est publié pour le moment.
+            </p>
+          ) : (
+            <div className="mt-6 grid gap-5 md:grid-cols-3">
+              {caribbean.map((article) => (
+                <ArticleCard key={article.id} article={article} tone="paper" />
+              ))}
+            </div>
+          )}
+          <Link href="/caraibes-antilles" className="btn-ink mt-6">
+            La couverture caribéenne
+          </Link>
+        </div>
+      </section>
+
+      <section className="bg-[#f7f0e2]">
+        <div className="mx-auto max-w-salle px-[4vw] py-10">
+          <p className="section-kicker">Archives</p>
+          <h2 className="mt-2 font-condensed text-4xl uppercase text-ink">
+            Fonds mis en avant
+          </h2>
+          {archives.length === 0 ? (
+            <p className="mt-6 max-w-2xl font-serif text-ink/70">
+              Aucun fonds d’archives n’est encore publié.
+            </p>
+          ) : (
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
               {archives.map((d) => (
                 <Link
                   key={d.id}
@@ -255,46 +422,34 @@ export default function HomePage() {
       </section>
 
       <section className="paper">
-        <div className="mx-auto max-w-salle px-[4vw] py-14">
+        <div className="mx-auto max-w-salle px-[4vw] py-10">
           <p className="font-sans text-[11px] uppercase tracking-[0.24em] text-terra">
-            Rédaction
+            Campagne Ulule
           </p>
-          <h2 className="mt-2 font-condensed text-5xl uppercase text-ink">
-            Actualités africaines et caribéennes
+          <h2 className="mt-2 font-condensed text-4xl uppercase text-ink">
+            Soutenir le journal
           </h2>
-          {news.length === 0 ? (
-            <p className="mt-6 max-w-2xl font-serif text-ink/70">
-              Aucune actualité nouvellement validée n’est publiée. La rédaction
-              ne publie pas d’événement non vérifié.
-            </p>
-          ) : (
-            <div className="mt-8 grid gap-5 md:grid-cols-2">
-              {news.map((article) => (
-                <ArticleCard key={article.id} article={article} tone="paper" />
-              ))}
-            </div>
-          )}
-          <Link href="/actualites" className="btn-ink mt-8">
-            Toute la rédaction
-          </Link>
+          <p className="mt-4 max-w-2xl font-serif text-ink/75">{ULULE_TRUST_LINE}</p>
+          <a href={ULULE_BUTTON_HREF} className="btn-gold mt-6 inline-flex" rel="noreferrer">
+            Voir la campagne
+          </a>
         </div>
       </section>
 
       <section className="border-t border-gold/20 bg-ink">
-        <div className="mx-auto max-w-salle px-[4vw] py-16 text-center">
+        <div className="mx-auto max-w-salle px-[4vw] py-12 text-center">
           <p className="section-kicker">Rester dans l’écho</p>
-          <h2 className="mt-3 font-condensed text-5xl uppercase text-ivory">
+          <h2 className="mt-3 font-condensed text-4xl uppercase text-ivory">
             Newsletter
           </h2>
           <p className="mx-auto mt-4 max-w-xl font-serif text-ivory/70">
-            Recevoir les publications du journal. L’inscription est enregistrée
-            localement ; aucun message n’est envoyé tant que la messagerie n’est
-            pas configurée.
+            Recevoir les publications du journal. L’inscription est enregistrée.
+            Aucun message n’est encore envoyé.
           </p>
           <div className="mx-auto mt-6 max-w-md text-left">
             <NewsletterForm source="accueil" />
           </div>
-          <p className="mt-12 font-serif text-lg italic text-gold">
+          <p className="mt-10 font-serif text-lg italic text-gold">
             Parce que la mémoire aussi, ça se libère.
           </p>
         </div>

@@ -335,7 +335,7 @@ function original(
     slug: youtubeId.toLowerCase(),
     title,
     youtubeId,
-    synopsis: `Production publiée par la chaîne officielle « Le 88 ème écho ». Le titre public vérifié est : « ${title} ». La durée n’a pas pu être lue automatiquement lors de la vérification.`,
+    synopsis: `Documentaire publié par la chaîne officielle du 88ème Écho.`,
     region,
     country,
     theme: "Productions du 88ème Écho",

@@ -37,6 +37,11 @@ export function SiteFooter() {
                 Rejoindre
               </Link>
             </li>
+            <li>
+              <a href="https://fr.ulule.com/88emeecho/" className="hover:text-gold" rel="noreferrer">
+                Campagne Ulule
+              </a>
+            </li>
           </ul>
         </div>
         <div>
@@ -77,8 +82,7 @@ export function SiteFooter() {
         <div>
           <p className="section-kicker">Newsletter</p>
           <p className="mt-3 font-serif text-sm leading-relaxed text-ivory/65">
-            Inscription gratuite. Aucun e-mail n’est envoyé tant que la
-            messagerie n’est pas branchée.
+            Inscription gratuite. Aucun e-mail n’est encore envoyé.
           </p>
           <NewsletterForm source="footer" compact />
         </div>

@@ -29,9 +29,9 @@ export function buildOpenGraph(opts: {
     images: [
       {
         url: absoluteUrl(DEFAULT_OG_IMAGE),
-        width: 512,
-        height: 512,
-        alt: SITE_NAME,
+        width: 1024,
+        height: 379,
+        alt: "Le 88ème Écho — Afrique, Caraïbes, Histoire et Diasporas",
       },
     ],
     ...(opts.type === "article"

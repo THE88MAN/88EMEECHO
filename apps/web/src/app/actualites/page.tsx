@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageMasthead } from "@/components/journal/PageMasthead";
 import { EditorialVisual } from "@/components/journal/EditorialVisual";
-import { ArticleCard } from "@/components/cms/ArticleCard";
 import { GeoFilter } from "@/components/journal/GeoFilter";
 import { getUneArticle, listArticlesByRubric, listJournalArticles } from "@/lib/cms";
 import { isGeoRegion } from "@/lib/geo";
@@ -59,37 +58,42 @@ export default async function ActualitesPage({ searchParams }: Props) {
     items = items.filter((a) => a.region === sp.region);
   }
 
+  const filtered = Boolean(sp.categorie || sp.date || sp.pays || sp.region);
+  const lead = filtered
+    ? items.find((article) => article.id === une?.id) ?? items[0]
+    : une;
+
   return (
     <div className="paper text-ink">
       <PageMasthead
         kicker="Rédaction numérique"
         title="Actualités"
-        dek="Sources africaines et caribéennes internes, y compris non francophones. Textes en français. Validation humaine avant publication."
+        dek="Informations contemporaines d’Afrique, des Caraïbes et des diasporas."
       />
       <div className="mx-auto max-w-salle px-[4vw] py-12">
-        {une ? (
-          <section className="border border-gold/30 bg-[#f7f0e2] p-6 md:p-10">
+        {lead ? (
+          <section className="border border-gold/30 bg-[#f7f0e2] p-5 md:p-8">
             <p className="section-kicker">La une</p>
             <div className="mt-4">
               <EditorialVisual
-                src={une.coverSrc}
-                alt={une.coverAlt ?? une.title}
-                credit={une.coverCredit}
+                src={lead.coverSrc}
+                alt={lead.coverAlt ?? lead.title}
+                credit={lead.coverCredit}
                 caption={
-                  une.coverCaption
-                    ? `${une.coverCaption}${une.coverCredit ? ` · ${une.coverCredit}` : ""}`
-                    : une.coverCredit
+                  lead.coverCaption
+                    ? `${lead.coverCaption}${lead.coverCredit ? ` · ${lead.coverCredit}` : ""}`
+                    : lead.coverCredit
                 }
                 label="Illustration éditoriale — aucun lieu représenté"
                 tall
                 tone="paper"
               />
             </div>
-            <h2 className="mt-3 font-condensed text-4xl uppercase text-ink md:text-6xl">
-              <Link href={`/articles/${une.slug}`}>{publicCopy(une.title)}</Link>
+            <h2 className="mt-3 font-condensed text-2xl uppercase leading-tight text-ink md:text-4xl">
+              <Link href={`/articles/${lead.slug}`}>{publicCopy(lead.title)}</Link>
             </h2>
             <p className="mt-4 max-w-2xl font-serif text-ink/70">
-              {publicCopy(une.dek)}
+              {publicCopy(lead.dek)}
             </p>
           </section>
         ) : (
@@ -160,11 +164,26 @@ export default async function ActualitesPage({ searchParams }: Props) {
               Aucune information publiée ne correspond à ces filtres.
             </p>
           ) : (
-            <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <ul className="mt-6 divide-y divide-ink/10 border-y border-ink/15">
               {items.map((article) => (
-                <ArticleCard key={article.id} article={article} />
+                <li key={article.id} className="grid gap-3 py-5 md:grid-cols-[8rem_1fr]">
+                  <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-terra">
+                    {article.country}
+                  </p>
+                  <div>
+                    <Link
+                      href={`/articles/${article.slug}`}
+                      className="font-display text-2xl text-ink hover:text-terra"
+                    >
+                      {publicCopy(article.title)}
+                    </Link>
+                    <p className="mt-2 font-serif text-sm text-ink/70">
+                      {publicCopy(article.dek)}
+                    </p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </section>
       </div>

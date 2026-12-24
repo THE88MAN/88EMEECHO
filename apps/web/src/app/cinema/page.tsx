@@ -20,14 +20,14 @@ export default async function CinemaPage({ searchParams }: Props) {
     if (categorie && film.category !== categorie) return false;
     if (isGeoRegion(region) && film.region !== region) return false;
     return true;
-  });
+  }).sort((a, b) => b.year - a.year);
 
   return (
     <div className="paper text-ink">
       <PageMasthead
         kicker="Cinémathèque"
         title="Le cinéma comme mémoire"
-        dek="Fiches vérifiées. Aucune affiche n’est publiée sans licence d’usage. Aucun lien pirate."
+        dek="Films africains, caribéens et des diasporas. Les fiches indiquent le réalisateur, le pays et l’année."
       />
       <div className="mx-auto max-w-salle px-[4vw] py-12">
         <nav className="flex flex-wrap gap-2" aria-label="Catégories de cinéma">
@@ -47,21 +47,24 @@ export default async function CinemaPage({ searchParams }: Props) {
           ))}
         </nav>
         <GeoFilter basePath="/cinema" region={region} extra={{ categorie }} />
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <ol className="mt-8 divide-y divide-ink/10 border-y border-ink/15">
           {items.map((film) => (
-            <Link
-              key={film.slug}
-              href={`/cinema/${film.slug}`}
-              className="card-lift border border-ink/15 bg-[#f7f0e2] p-5"
-            >
-              <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-terra">
-                {film.year} · {film.director}
-              </p>
-              <h2 className="mt-2 font-display text-2xl text-ink">{film.originalTitle}</h2>
-              <p className="mt-2 font-serif text-sm text-ink/70">{film.synopsis}</p>
-            </Link>
+            <li key={film.slug} className="grid gap-3 py-5 md:grid-cols-[5.5rem_1fr]">
+              <p className="font-condensed text-4xl text-terra">{film.year}</p>
+              <div>
+                <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-ink/50">
+                  {film.director} · {film.country}
+                </p>
+                <h2 className="mt-1 font-display text-2xl text-ink">
+                  <Link href={`/cinema/${film.slug}`} className="hover:text-terra">
+                    {film.originalTitle}
+                  </Link>
+                </h2>
+                <p className="mt-2 max-w-3xl font-serif text-sm text-ink/70">{film.synopsis}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
         {items.length === 0 ? (
           <p className="mt-8 font-serif text-ink/65">Aucun film vérifié dans ce filtre.</p>
         ) : null}

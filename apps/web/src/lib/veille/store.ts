@@ -141,10 +141,13 @@ export async function startVeilleRun(label?: string): Promise<PipelineActionResu
   store().runs.unshift(run);
   await persist();
   await log("info", `Veille lancée : ${run.label}`, run.id);
-  void ingestDrafts(run.id);
+  const created = await ingestDrafts(run.id);
+  run.status = "termine";
+  run.finishedAt = new Date().toISOString();
+  await persist();
   return {
     ok: true,
-    message: `Run « ${run.label} » démarré. Les brouillons seront soumis à validation.`,
+    message: `Run « ${run.label} » terminé. ${created} brouillon(s) en attente de validation.`,
   };
 }
 

@@ -1,5 +1,6 @@
 import { rubricsMeta } from "@/lib/demo/content";
 import { listDocumentaries } from "./documentaries";
+import { films } from "./launch-av";
 import { adminRoles } from "./seed";
 import {
   getHomepageConfig,
@@ -217,20 +218,29 @@ export type SearchHit =
   | { type: "article"; id: string; title: string; dek: string; href: string; meta: string }
   | { type: "dossier"; id: string; title: string; dek: string; href: string; meta: string }
   | { type: "documentaire"; id: string; title: string; dek: string; href: string; meta: string }
-  | { type: "source"; id: string; title: string; dek: string; href: string; meta: string };
+  | { type: "source"; id: string; title: string; dek: string; href: string; meta: string }
+  | { type: "film"; id: string; title: string; dek: string; href: string; meta: string };
+
+function fold(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase();
+}
 
 export function searchIndex(query: string): SearchHit[] {
-  const needle = query.trim().toLowerCase();
+  const needle = fold(query.trim());
   if (!needle) return [];
 
   const hits: SearchHit[] = [];
 
   for (const a of listPublishedArticles()) {
     if (
-      a.title.toLowerCase().includes(needle) ||
-      a.dek.toLowerCase().includes(needle) ||
-      a.body.toLowerCase().includes(needle) ||
-      rubricTitle(a.rubricSlug).toLowerCase().includes(needle)
+      fold(a.title).includes(needle) ||
+      fold(a.dek).includes(needle) ||
+      fold(a.body).includes(needle) ||
+      fold(rubricTitle(a.rubricSlug)).includes(needle) ||
+      fold(a.country ?? "").includes(needle)
     ) {
       hits.push({
         type: "article",
@@ -245,8 +255,8 @@ export function searchIndex(query: string): SearchHit[] {
 
   for (const d of listPublishedDossiers()) {
     if (
-      d.title.toLowerCase().includes(needle) ||
-      d.summary.toLowerCase().includes(needle)
+      fold(d.title).includes(needle) ||
+      fold(d.summary).includes(needle)
     ) {
       hits.push({
         type: "dossier",
@@ -264,8 +274,9 @@ export function searchIndex(query: string): SearchHit[] {
       continue;
     }
     if (
-      doc.title.toLowerCase().includes(needle) ||
-      doc.synopsis.toLowerCase().includes(needle)
+      fold(doc.title).includes(needle) ||
+      fold(doc.synopsis).includes(needle) ||
+      fold(doc.country ?? "").includes(needle)
     ) {
       hits.push({
         type: "documentaire",
@@ -280,9 +291,9 @@ export function searchIndex(query: string): SearchHit[] {
 
   for (const s of listPublicSources()) {
     if (
-      s.name.toLowerCase().includes(needle) ||
-      s.description.toLowerCase().includes(needle) ||
-      s.category.toLowerCase().includes(needle)
+      fold(s.name).includes(needle) ||
+      fold(s.description).includes(needle) ||
+      fold(s.category).includes(needle)
     ) {
       hits.push({
         type: "source",
@@ -291,6 +302,24 @@ export function searchIndex(query: string): SearchHit[] {
         dek: s.description,
         href: "/sources",
         meta: "Source",
+      });
+    }
+  }
+
+  for (const film of films) {
+    if (
+      fold(film.originalTitle).includes(needle) ||
+      fold(film.director).includes(needle) ||
+      fold(film.country).includes(needle) ||
+      fold(film.synopsis).includes(needle)
+    ) {
+      hits.push({
+        type: "film",
+        id: film.slug,
+        title: film.originalTitle,
+        dek: film.synopsis,
+        href: `/cinema/${film.slug}`,
+        meta: "Cinéma",
       });
     }
   }

@@ -10,13 +10,9 @@ export const ULULE_COMING_SOON_URL = "https://fr.ulule.com/88emeecho/coming-soon
  */
 export const ULULE_CAMPAIGN_OPEN = false;
 
-export const ULULE_BUTTON_LABEL = ULULE_CAMPAIGN_OPEN
-  ? "SOUTENIR LE 88ÈME ÉCHO"
-  : "ÊTRE INFORMÉ DU LANCEMENT";
+export const ULULE_BUTTON_LABEL = "VOIR LA CAMPAGNE ULULE";
 
-export const ULULE_BUTTON_HREF = ULULE_CAMPAIGN_OPEN
-  ? ULULE_CAMPAIGN_URL
-  : ULULE_COMING_SOON_URL;
+export const ULULE_BUTTON_HREF = ULULE_CAMPAIGN_URL;
 
 export const ULULE_TRUST_LINE =
   "Un geste de confiance qui donne du sens et de la force au combat.";

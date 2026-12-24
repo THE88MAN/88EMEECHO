@@ -24,8 +24,8 @@ export default async function FilmPage({ params }: Props) {
         <p>Réalisation : {film.director}</p>
         <p>Pays : {film.country}</p>
         <p>Année : {film.year}</p>
-        <p>Durée : {film.runtimeMin ? `${film.runtimeMin} minutes` : "non vérifiée"}</p>
-        <p>Langue : {film.language}</p>
+        <p>Durée : {film.runtimeMin ? `${film.runtimeMin} minutes` : "non indiquée"}</p>
+        {film.language.startsWith("Langues non") ? null : <p>Langue : {film.language}</p>}
         <p>Genre : {film.genre}</p>
         <p>{film.context}</p>
         {film.distinction ? <p>Distinction vérifiée : {film.distinction}</p> : null}

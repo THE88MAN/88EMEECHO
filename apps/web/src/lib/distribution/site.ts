@@ -11,15 +11,16 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
   `https://${SITE_DOMAIN}`;
 
-export const SITE_TAGLINE = "Histoire, mémoire et actualités africaines";
+export const SITE_TAGLINE = "Afrique, Caraïbes, Histoire et Diasporas";
 
 export const SITE_DESCRIPTION =
-  "Média documentaire indépendant — histoire africaine, diasporas, mémoires oubliées, géopolitique.";
+  "Le 88ème Écho — Afrique, Caraïbes, Histoire et Diasporas. Média documentaire indépendant.";
 
 /** Titre HTML / OG officiel (accueil). */
-export const SITE_TITLE_FULL = `${SITE_NAME} — ${SITE_TAGLINE}`;
+export const SITE_TITLE_FULL =
+  "Le 88ème Écho — Afrique, Caraïbes, Histoire et Diasporas";
 
-export const DEFAULT_OG_IMAGE = "/logo-88eme-echo.png";
+export const DEFAULT_OG_IMAGE = "/media/banniere-karamba.jpg";
 
 export function absoluteUrl(path: string): string {
   if (path.startsWith("http")) return path;
