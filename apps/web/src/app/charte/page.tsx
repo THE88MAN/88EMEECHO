@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Charte éditoriale" };
 
 export default function ChartePage() {
   const text = readFileSync(
-    join(process.cwd(), "../../content/editorial-charter.md"),
+    join(process.cwd(), "src/lib/editorial/editorial-charter.md"),
     "utf8",
   );
 
