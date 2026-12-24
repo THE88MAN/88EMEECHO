@@ -4,7 +4,11 @@ import {
   subscribeNewsletter,
   unsubscribeByEmail,
 } from "@/lib/distribution";
-import { enforceRateLimit, readJsonLimited } from "@/lib/security/api-guard";
+import {
+  enforceRateLimit,
+  readJsonLimited,
+  requireApiViewer,
+} from "@/lib/security/api-guard";
 
 export async function POST(request: NextRequest) {
   const limited = enforceRateLimit(request, { key: "newsletter", limit: 20 });
@@ -28,6 +32,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       subscribeNewsletter(body.email, body.source ?? "api"),
     );
+  }
+  if (action === "confirm" || action === "unsubscribe") {
+    const auth = await requireApiViewer(request);
+    if (auth instanceof Response) return auth;
   }
   if (action === "confirm") {
     if (!body.id) {
