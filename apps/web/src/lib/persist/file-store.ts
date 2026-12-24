@@ -15,6 +15,11 @@ function documents(): Map<string, unknown> {
 export async function hydrateDocuments(): Promise<void> {
   if (!state.echoHydrate) {
     state.echoHydrate = (async () => {
+      await sql(`create table if not exists app_documents (
+        name text primary key,
+        payload jsonb not null,
+        updated_at timestamptz not null default now()
+      )`);
       const rows = await sql<DocumentRow>(
         "select name, payload from app_documents",
       );
