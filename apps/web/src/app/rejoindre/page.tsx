@@ -100,9 +100,8 @@ export default function RejoindrePage() {
           </p>
           <p className="mt-3 font-serif text-xl italic text-ink">{ULULE_TRUST_LINE}</p>
           <p className="mt-3 font-serif text-sm text-ink/70">
-            La page officielle invite aujourd’hui à être prévenu du lancement.
-            Aucun montant, objectif, compteur ni date de campagne n’est affiché
-            ici, faute d’information publique vérifiée.
+            La campagne officielle est ouverte sur Ulule. Aucun montant,
+            objectif ou compteur n’est repris ici.
           </p>
           <a href={ULULE_BUTTON_HREF} className="btn-gold mt-5 inline-flex" rel="noreferrer">
             {ULULE_BUTTON_LABEL}
@@ -112,8 +111,7 @@ export default function RejoindrePage() {
         <section id="communaute">
           <h2 className="font-display text-2xl text-ink">Rejoindre la communauté</h2>
           <p className="mt-2 font-serif text-ink/70">
-            L’adresse est enregistrée. Aucun e-mail n’est envoyé tant que la
-            messagerie n’est pas branchée.
+            L’adresse est enregistrée. Aucun e-mail n’est encore envoyé.
           </p>
           <NewsletterForm source="rejoindre" />
         </section>

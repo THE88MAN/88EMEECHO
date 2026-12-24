@@ -18,7 +18,7 @@ export default function SourcesPage() {
       <PageMasthead
         kicker="Transparence"
         title="Sources"
-        dek="Sources africaines et antillaises / caribéennes internes, évaluées. Les sources interdites restent exclues."
+        dek="Sources consultées par la rédaction, et sources journalistiques exclues."
       />
       <div className="mx-auto max-w-salle px-[4vw] py-12">
         <ul className="divide-y divide-ink/10 border-y border-ink/15">

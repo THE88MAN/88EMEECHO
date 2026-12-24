@@ -23,7 +23,7 @@ const FEEDS: { name: string; url: string; language: string; country: string }[] 
   { name: "Jamaica Gleaner", url: "https://jamaica-gleaner.com/feed/news.xml", language: "en", country: "Jamaïque" },
   { name: "Graphic Online", url: "https://www.graphic.com.gh/news.feed?type=rss", language: "en", country: "Ghana" },
   { name: "Daily Maverick", url: "https://www.dailymaverick.co.za/dmrss/", language: "en", country: "Afrique du Sud" },
-  { name: "Agência Brasil", url: "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml", language: "pt", country: "Brésil" },
+  { name: "Le Nouvelliste", url: "https://lenouvelliste.com/feed", language: "fr", country: "Haïti" },
 ];
 
 function decode(value: string): string {

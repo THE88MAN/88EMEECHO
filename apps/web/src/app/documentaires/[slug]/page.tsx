@@ -44,9 +44,11 @@ export default async function DocumentairePage({ params }: Props) {
           {doc.episode ? ` · ${doc.episode}` : ""}
         </p>
 
-        <div className="mt-8">
-          <DocumentaryCover doc={doc} priority />
-        </div>
+        {doc.youtubeId ? null : (
+          <div className="mt-8">
+            <DocumentaryCover doc={doc} priority />
+          </div>
+        )}
 
         {doc.youtubeId ? (
           <div className="mt-8 aspect-video overflow-hidden border border-ink/15">
@@ -61,8 +63,8 @@ export default async function DocumentairePage({ params }: Props) {
         ) : (
           <div className="mt-8 border border-ivory/15 bg-[#f7f0e2] p-6">
             <p className="font-serif text-ink/75">
-              Aucun lien vidéo public n’est associé à cette production dans le
-              projet. Le lecteur n’est pas affiché.
+              Aucun lien vidéo public n’est associé à cette production. Le
+              lecteur n’est pas affiché.
             </p>
           </div>
         )}
@@ -85,7 +87,7 @@ export default async function DocumentairePage({ params }: Props) {
         {doc.referenceUrl ? (
           <p className="mt-3">
             <a href={doc.referenceUrl} className="text-terra underline">
-              Référence vérifiée
+              Voir la vidéo sur la chaîne
             </a>
           </p>
         ) : null}

@@ -46,7 +46,6 @@ export function DocumentaryCover({
       </div>
       <figcaption className={`mt-2 font-serif text-xs ${caption}`}>
         {doc.coverCredit ?? "Miniature officielle"}
-        {doc.coverSourceUrl ? ` · ${doc.coverSourceUrl}` : ""}
       </figcaption>
     </figure>
   );

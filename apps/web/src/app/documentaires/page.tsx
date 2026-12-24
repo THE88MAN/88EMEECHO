@@ -42,7 +42,7 @@ export default async function DocumentairesPage({ searchParams }: Props) {
       <PageMasthead
         kicker="Bibliothèque audiovisuelle"
         title="Documentaires"
-        dek="Affiches, synopsis et pages permanentes. Un lecteur YouTube n’apparaît que lorsqu’un lien existe déjà dans le projet."
+        dek="Productions du journal et documentaires recommandés, avec synopsis et page permanente."
       />
       <div className="mx-auto max-w-salle px-[4vw] py-12">
         {featured ? (
@@ -63,7 +63,7 @@ export default async function DocumentairesPage({ searchParams }: Props) {
           </Link>
         ) : (
           <p className="font-serif text-ink/60">
-            Aucun documentaire au synopsis réel n’est publié. Aucun lien YouTube n’existe dans le projet.
+            Aucun documentaire n’est publié pour le moment.
           </p>
         )}
 

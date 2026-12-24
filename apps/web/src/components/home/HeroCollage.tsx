@@ -10,7 +10,7 @@ const shots = [
 
 export function HeroCollage() {
   return (
-    <div className="relative min-h-[420px] overflow-hidden md:min-h-[560px]">
+    <div className="relative min-h-[320px] overflow-hidden md:min-h-[420px]">
       <div className="paper absolute inset-3 rotate-[-2deg] shadow-2xl md:inset-6" />
       {shots.map(({ photo, place, className }) => (
         <figure

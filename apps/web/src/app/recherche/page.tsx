@@ -62,7 +62,7 @@ export default async function RecherchePage({ searchParams }: Props) {
             {results.map((r) => (
               <li key={`${r.type}-${r.id}`} className="py-5">
                 <p className="font-sans text-[11px] uppercase tracking-widest text-gold/70">
-                  {r.meta} · {r.type}
+                  {r.meta}
                 </p>
                 <Link
                   href={r.href}
