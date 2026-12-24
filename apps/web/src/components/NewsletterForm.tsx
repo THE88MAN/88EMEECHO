@@ -40,20 +40,14 @@ export function NewsletterForm({
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="votre@adresse.email"
-          className="w-full border border-anthracite-light bg-ink px-3 py-2 font-serif text-sm text-parchment placeholder:text-parchment/35 focus:border-gold focus:outline-none"
+          className="w-full border border-ivory/20 bg-ink px-3 py-2 font-serif text-sm text-ivory placeholder:text-ivory/35 focus:border-gold focus:outline-none"
         />
       </label>
-      <button
-        type="submit"
-        disabled={pending}
-        className="bg-gold px-4 py-2 font-sans text-[11px] uppercase tracking-[0.16em] text-ink disabled:opacity-50"
-      >
-        {pending ? "Envoi…" : "S’inscrire"}
+      <button type="submit" disabled={pending} className="btn-gold disabled:opacity-50">
+        {pending ? "Enregistrement…" : "S’abonner gratuitement"}
       </button>
       {msg && (
-        <p
-          className={`font-serif text-xs ${ok ? "text-parchment/60" : "text-crimson"}`}
-        >
+        <p className={`font-serif text-xs ${ok ? "text-ivory/70" : "text-terra"}`}>
           {msg}
         </p>
       )}

@@ -21,7 +21,7 @@ export default function AdminBibliothequePage() {
       </p>
 
       <ul className="mt-10 divide-y divide-anthracite-light border-y border-anthracite-light">
-        {libraryDossiers.map((d) => (
+        {libraryDossiers().map((d) => (
           <li
             key={d.id}
             className="flex flex-wrap items-center justify-between gap-4 py-5"

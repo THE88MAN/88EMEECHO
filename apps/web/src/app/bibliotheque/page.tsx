@@ -8,6 +8,7 @@ import {
   listFacetsByKind,
 } from "@/lib/cms";
 import type { LibraryFacetKind } from "@/lib/cms/types";
+import { publicCopy } from "@/lib/public-copy";
 
 export const metadata: Metadata = {
   title: "Bibliothèque historique",
@@ -50,7 +51,7 @@ export default async function BibliothequePage({ searchParams }: Props) {
         </h1>
         <p className="mt-4 max-w-2xl font-serif text-base text-parchment/70 md:text-lg">
           Classement multi-axes — pays, région, siècle, période, personnalité,
-          événement, thématique, type de document. Contenu démo fictif.
+          événement, thématique, type de document.
         </p>
 
         <form
@@ -89,9 +90,9 @@ export default async function BibliothequePage({ searchParams }: Props) {
               className="border border-anthracite-light bg-ink px-3 py-2 font-sans text-sm text-parchment outline-none focus:border-gold"
             >
               <option value="">Toutes</option>
-              {(kind ? listFacetsByKind(kind) : libraryFacets).map((f) => (
+              {(kind ? listFacetsByKind(kind) : libraryFacets()).map((f) => (
                 <option key={f.id} value={f.slug}>
-                  {FACET_KIND_FR[f.kind]} · {f.label}
+                  {FACET_KIND_FR[f.kind]} · {publicCopy(f.label)}
                 </option>
               ))}
             </select>
@@ -124,18 +125,18 @@ export default async function BibliothequePage({ searchParams }: Props) {
                 className="border border-anthracite-light bg-ink-soft p-6 transition hover:border-gold/40"
               >
                 <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-gold/70">
-                  Dossier · démo
+                  Dossier
                 </p>
                 <h2 className="mt-2 font-display text-2xl text-parchment">
                   <Link
                     href={dossierHref(d)}
                     className="hover:text-gold"
                   >
-                    {d.title}
+                    {publicCopy(d.title)}
                   </Link>
                 </h2>
                 <p className="mt-3 font-serif text-sm text-parchment/65">
-                  {d.summary}
+                  {publicCopy(d.summary)}
                 </p>
               </li>
             ))

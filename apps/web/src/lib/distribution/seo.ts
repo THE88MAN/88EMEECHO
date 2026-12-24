@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CmsArticle } from "@/lib/cms/types";
 import type { LibraryDossier } from "@/lib/cms/types";
+import { publicCopy } from "@/lib/public-copy";
 import {
   absoluteUrl,
   DEFAULT_OG_IMAGE,
@@ -58,21 +59,21 @@ export function buildTwitter(opts: {
 export function articleMetadata(article: CmsArticle): Metadata {
   const path = `/articles/${article.slug}`;
   return {
-    title: article.title,
-    description: article.dek,
+    title: publicCopy(article.title),
+    description: publicCopy(article.dek),
     alternates: { canonical: absoluteUrl(path) },
     openGraph: buildOpenGraph({
-      title: article.title,
-      description: article.dek,
+      title: publicCopy(article.title),
+      description: publicCopy(article.dek),
       path,
       type: "article",
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt,
-      authors: [article.authorName],
+      authors: [publicCopy(article.authorName)],
     }),
     twitter: buildTwitter({
-      title: article.title,
-      description: article.dek,
+      title: publicCopy(article.title),
+      description: publicCopy(article.dek),
     }),
   };
 }
@@ -80,17 +81,17 @@ export function articleMetadata(article: CmsArticle): Metadata {
 export function dossierMetadata(dossier: LibraryDossier): Metadata {
   const path = `/bibliotheque/${dossier.slug}`;
   return {
-    title: dossier.title,
-    description: dossier.summary,
+    title: publicCopy(dossier.title),
+    description: publicCopy(dossier.summary),
     alternates: { canonical: absoluteUrl(path) },
     openGraph: buildOpenGraph({
-      title: dossier.title,
-      description: dossier.summary,
+      title: publicCopy(dossier.title),
+      description: publicCopy(dossier.summary),
       path,
     }),
     twitter: buildTwitter({
-      title: dossier.title,
-      description: dossier.summary,
+      title: publicCopy(dossier.title),
+      description: publicCopy(dossier.summary),
     }),
   };
 }
@@ -113,13 +114,13 @@ export function articleJsonLd(article: CmsArticle) {
   return {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    headline: article.title,
-    description: article.dek,
+    headline: publicCopy(article.title),
+    description: publicCopy(article.dek),
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
     author: {
       "@type": "Person",
-      name: article.authorName,
+      name: publicCopy(article.authorName),
     },
     publisher: {
       "@type": "NewsMediaOrganization",

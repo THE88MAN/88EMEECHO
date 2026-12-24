@@ -1,0 +1,160 @@
+/**
+ * CMS persistant (fichier JSON local). Seed initial conservé.
+ * Pas de suppression silencieuse des contenus existants.
+ */
+
+import { readJsonFile, writeJsonFile } from "@/lib/persist/file-store";
+import {
+  cmsArticles as seedArticles,
+  cmsCorrections as seedCorrections,
+  cmsSources as seedSources,
+  libraryDossiers as seedDossiers,
+  libraryFacets as seedFacets,
+} from "./seed";
+import type {
+  CmsArticle,
+  CmsCorrection,
+  CmsSource,
+  LibraryDossier,
+  LibraryFacet,
+  PublicationStatus,
+} from "./types";
+
+export type CmsSnapshot = {
+  articles: CmsArticle[];
+  dossiers: LibraryDossier[];
+  sources: CmsSource[];
+  corrections: CmsCorrection[];
+  facets: LibraryFacet[];
+  homepage: {
+    uneArticleId: string | null;
+    featuredDossierId: string | null;
+  };
+};
+
+const FILE = "cms.json";
+
+const g = globalThis as unknown as { __echoCms?: CmsSnapshot };
+
+function seedSnapshot(): CmsSnapshot {
+  return {
+    articles: structuredClone(seedArticles),
+    dossiers: structuredClone(seedDossiers),
+    sources: structuredClone(seedSources),
+    corrections: structuredClone(seedCorrections),
+    facets: structuredClone(seedFacets),
+    homepage: {
+      uneArticleId: "art-une",
+      featuredDossierId: "dos-1",
+    },
+  };
+}
+
+function load(): CmsSnapshot {
+  if (g.__echoCms) return g.__echoCms;
+  const fallback = seedSnapshot();
+  const stored = readJsonFile<CmsSnapshot | null>(FILE, null);
+  g.__echoCms = stored?.articles?.length ? stored : fallback;
+  if (!stored?.articles?.length) writeJsonFile(FILE, g.__echoCms);
+  return g.__echoCms;
+}
+
+function save(): void {
+  writeJsonFile(FILE, load());
+}
+
+export function getCmsSnapshot(): CmsSnapshot {
+  return load();
+}
+
+export function listStoreArticles(): CmsArticle[] {
+  return load().articles;
+}
+
+export function listStoreDossiers(): LibraryDossier[] {
+  return load().dossiers;
+}
+
+export function listStoreSources(): CmsSource[] {
+  return load().sources;
+}
+
+export function listStoreCorrections(): CmsCorrection[] {
+  return load().corrections;
+}
+
+export function listStoreFacets(): LibraryFacet[] {
+  return load().facets;
+}
+
+export function getHomepageConfig() {
+  return load().homepage;
+}
+
+export function setHomepageConfig(next: Partial<CmsSnapshot["homepage"]>) {
+  const snap = load();
+  snap.homepage = { ...snap.homepage, ...next };
+  save();
+  return snap.homepage;
+}
+
+export function upsertArticle(article: CmsArticle): CmsArticle {
+  const snap = load();
+  const i = snap.articles.findIndex((a) => a.id === article.id);
+  if (i >= 0) snap.articles[i] = article;
+  else snap.articles.unshift(article);
+  save();
+  return article;
+}
+
+export function deleteArticle(id: string): boolean {
+  const snap = load();
+  const before = snap.articles.length;
+  snap.articles = snap.articles.filter((a) => a.id !== id);
+  if (snap.homepage.uneArticleId === id) snap.homepage.uneArticleId = null;
+  save();
+  return snap.articles.length < before;
+}
+
+export function changeArticleStatus(
+  id: string,
+  status: PublicationStatus,
+): CmsArticle | null {
+  const snap = load();
+  const article = snap.articles.find((a) => a.id === id);
+  if (!article) return null;
+  article.status = status;
+  article.updatedAt = new Date().toISOString();
+  if (status === "PUBLIE" && !article.publishedAt) {
+    article.publishedAt = new Date().toISOString();
+  }
+  save();
+  return article;
+}
+
+export function upsertSource(source: CmsSource): CmsSource {
+  const snap = load();
+  if (source.isForbidden) {
+    throw new Error("Une source interdite ne peut pas être réécrite ici.");
+  }
+  const i = snap.sources.findIndex((s) => s.id === source.id);
+  if (i >= 0) {
+    if (snap.sources[i].isForbidden) {
+      throw new Error("Source interdite verrouillée.");
+    }
+    snap.sources[i] = source;
+  } else {
+    snap.sources.push(source);
+  }
+  save();
+  return source;
+}
+
+export function upsertDossier(dossier: LibraryDossier): LibraryDossier {
+  const snap = load();
+  const i = snap.dossiers.findIndex((d) => d.id === dossier.id);
+  if (i >= 0) snap.dossiers[i] = dossier;
+  else snap.dossiers.unshift(dossier);
+  save();
+  return dossier;
+}

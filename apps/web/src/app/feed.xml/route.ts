@@ -1,4 +1,5 @@
 import { listPublishedArticles } from "@/lib/cms";
+import { publicCopy } from "@/lib/public-copy";
 import {
   absoluteUrl,
   SITE_DESCRIPTION,
@@ -6,7 +7,7 @@ import {
   SITE_URL,
 } from "@/lib/distribution";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 function escapeXml(s: string): string {
   return s
@@ -31,11 +32,11 @@ export async function GET() {
       const link = absoluteUrl(`/articles/${a.slug}`);
       const pub = a.publishedAt ?? a.updatedAt;
       return `    <item>
-      <title>${escapeXml(a.title)}</title>
+      <title>${escapeXml(publicCopy(a.title))}</title>
       <link>${link}</link>
       <guid isPermaLink="true">${link}</guid>
       <pubDate>${new Date(pub).toUTCString()}</pubDate>
-      <description>${escapeXml(a.dek)}</description>
+      <description>${escapeXml(publicCopy(a.dek))}</description>
       <category>${escapeXml(a.rubricSlug)}</category>
     </item>`;
     })

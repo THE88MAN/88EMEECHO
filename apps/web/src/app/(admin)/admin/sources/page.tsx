@@ -19,7 +19,7 @@ export default function AdminSourcesPage() {
       </p>
 
       <ul className="mt-10 divide-y divide-anthracite-light border-y border-anthracite-light">
-        {cmsSources.map((s) => (
+        {cmsSources().map((s) => (
           <li key={s.id} className="flex flex-wrap items-start justify-between gap-4 py-5">
             <div>
               <h2 className="font-display text-lg text-parchment">{s.name}</h2>

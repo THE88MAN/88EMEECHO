@@ -61,7 +61,11 @@ export type CmsArticle = {
   sourceIds: string[];
   publishedAt: string | null;
   updatedAt: string;
-  isDemo: true;
+  scheduledAt?: string | null;
+  une?: boolean;
+  youtubeId?: string | null;
+  coverKind?: "archive" | "illustration" | "reconstitution";
+  isDemo: boolean;
 };
 
 export type CmsSource = {
@@ -130,7 +134,7 @@ export type LibraryDossier = {
   sourceIds: string[];
   videoTitles: string[];
   publishedAt: string | null;
-  isDemo: true;
+  isDemo: boolean;
 };
 
 export type AdminRoleStub = {

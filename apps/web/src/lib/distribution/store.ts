@@ -2,6 +2,7 @@
  * Store distribution — newsletter, abonnements, stats (stubs in-memory).
  */
 
+import { readJsonFile, writeJsonFile } from "@/lib/persist/file-store";
 import {
   initialPageStats,
   initialShareEvents,
@@ -27,13 +28,17 @@ const g = globalThis as unknown as { __echoDistributionStore?: Store };
 
 function store(): Store {
   if (!g.__echoDistributionStore) {
-    g.__echoDistributionStore = {
+    g.__echoDistributionStore = readJsonFile<Store>("distribution.json", {
       subscribers: structuredClone(initialSubscribers),
       pageStats: structuredClone(initialPageStats),
       shares: structuredClone(initialShareEvents),
-    };
+    });
   }
   return g.__echoDistributionStore;
+}
+
+function persist() {
+  writeJsonFile("distribution.json", store());
 }
 
 export type DistributionActionResult = {
@@ -95,25 +100,29 @@ export function subscribeNewsletter(
     if (existing.status === "unsubscribed") {
       existing.status = "pending";
       existing.confirmedAt = null;
+      persist();
       return {
         ok: true,
-        message: "Réinscription enregistrée (confirmation stub).",
+        message:
+          "Réinscription enregistrée. Aucun e-mail n’est envoyé tant que la messagerie n’est pas branchée.",
       };
     }
-    return { ok: true, message: "Cette adresse est déjà inscrite (stub)." };
+    return { ok: true, message: "Cette adresse est déjà inscrite." };
   }
   store().subscribers.unshift({
     id: `ns-${Date.now()}`,
     email,
     status: "pending",
     source,
-    isDemo: true,
+    isDemo: false,
     createdAt: new Date().toISOString(),
     confirmedAt: null,
   });
+  persist();
   return {
     ok: true,
-    message: "Inscription enregistrée — confirmation e-mail stub (pas d’envoi réel).",
+    message:
+      "Inscription enregistrée. Aucun e-mail n’est envoyé tant que la messagerie n’est pas branchée.",
   };
 }
 
@@ -122,7 +131,8 @@ export function confirmSubscriber(id: string): DistributionActionResult {
   if (!sub) return { ok: false, message: "Abonné introuvable." };
   sub.status = "confirmed";
   sub.confirmedAt = new Date().toISOString();
-  return { ok: true, message: "Abonné confirmé (stub)." };
+  persist();
+  return { ok: true, message: "Abonné confirmé." };
 }
 
 export function unsubscribeByEmail(emailRaw: string): DistributionActionResult {
@@ -130,7 +140,8 @@ export function unsubscribeByEmail(emailRaw: string): DistributionActionResult {
   const sub = store().subscribers.find((s) => s.email === email);
   if (!sub) return { ok: false, message: "Adresse introuvable." };
   sub.status = "unsubscribed";
-  return { ok: true, message: "Désinscription enregistrée (stub)." };
+  persist();
+  return { ok: true, message: "Désinscription enregistrée." };
 }
 
 export function recordShare(input: {
@@ -159,7 +170,8 @@ export function recordShare(input: {
       isDemo: true,
     });
   }
-  return { ok: true, message: `Partage ${input.channel} enregistré (stub).` };
+  persist();
+  return { ok: true, message: `Partage ${input.channel} enregistré.` };
 }
 
 export function recordPageView(
@@ -178,5 +190,6 @@ export function recordPageView(
       isDemo: true,
     });
   }
-  return { ok: true, message: "Vue enregistrée (stub)." };
+  persist();
+  return { ok: true, message: "Vue enregistrée." };
 }
