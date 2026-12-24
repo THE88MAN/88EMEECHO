@@ -30,13 +30,15 @@ export function listInquiries(): Inquiry[] {
   return load();
 }
 
-export function addInquiry(input: Omit<Inquiry, "id" | "createdAt">): Inquiry {
+export async function addInquiry(
+  input: Omit<Inquiry, "id" | "createdAt">,
+): Promise<Inquiry> {
   const item: Inquiry = {
     ...input,
     id: `inq-${Date.now()}`,
     createdAt: new Date().toISOString(),
   };
   load().unshift(item);
-  writeJsonFile(FILE, load());
+  await writeJsonFile(FILE, load());
   return item;
 }

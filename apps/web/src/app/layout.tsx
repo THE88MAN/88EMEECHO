@@ -105,11 +105,13 @@ export const metadata: Metadata = {
     : {}),
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { hydrateDocuments } = await import("@/lib/persist/file-store");
+  await hydrateDocuments();
   return (
     <html lang="fr">
       <body

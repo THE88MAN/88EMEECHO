@@ -9,14 +9,17 @@ import {
 } from "@/lib/cms";
 import type { CmsArticle, ContentLabel, PublicationStatus, RubricSlug } from "@/lib/cms/types";
 import { requireApiViewer, readJsonLimited } from "@/lib/security/api-guard";
+import { hydrateDocuments } from "@/lib/persist/file-store";
 
 export async function GET(request: NextRequest) {
   const auth = await requireApiViewer(request);
   if (auth instanceof Response) return auth;
+  await hydrateDocuments();
   return NextResponse.json({ articles: listAllArticlesForAdmin() });
 }
 
 export async function POST(request: NextRequest) {
+  await hydrateDocuments();
   const auth = await requireApiViewer(request);
   if (auth instanceof Response) return auth;
   const parsed = await readJsonLimited<{
@@ -30,14 +33,14 @@ export async function POST(request: NextRequest) {
   const body = parsed.body;
 
   if (body.action === "delete" && body.id) {
-    return NextResponse.json({ ok: deleteArticle(body.id) });
+    return NextResponse.json({ ok: await deleteArticle(body.id) });
   }
   if (body.action === "status" && body.id && body.status) {
-    const article = changeArticleStatus(body.id, body.status);
+    const article = await changeArticleStatus(body.id, body.status);
     return NextResponse.json({ ok: Boolean(article), article });
   }
   if (body.action === "une" && body.uneArticleId) {
-    setHomepageConfig({ uneArticleId: body.uneArticleId });
+    await setHomepageConfig({ uneArticleId: body.uneArticleId });
     return NextResponse.json({ ok: true });
   }
 
@@ -69,6 +72,6 @@ export async function POST(request: NextRequest) {
     youtubeId: incoming.youtubeId ?? null,
     isDemo: false,
   };
-  upsertArticle(article);
+  await upsertArticle(article);
   return NextResponse.json({ ok: true, article });
 }

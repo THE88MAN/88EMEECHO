@@ -66,8 +66,8 @@ function store(): Store {
   return g.__echoVeilleStore;
 }
 
-function persist(): void {
-  writeJsonFile(FILE, store());
+async function persist(): Promise<void> {
+  await writeJsonFile(FILE, store());
 }
 
 function parisDay(date = new Date()): string {
@@ -79,7 +79,7 @@ function parisDay(date = new Date()): string {
   }).format(date);
 }
 
-function log(
+async function log(
   level: VeilleJournalEntry["level"],
   message: string,
   runId: string | null = null,
@@ -93,7 +93,7 @@ function log(
     message,
     createdAt: new Date().toISOString(),
   });
-  persist();
+  await persist();
 }
 
 export function listVeilleRuns(): VeilleRun[] {
@@ -124,7 +124,7 @@ export function countItemsByStage(): Record<string, number> {
   return c;
 }
 
-export function startVeilleRun(label?: string): PipelineActionResult {
+export async function startVeilleRun(label?: string): Promise<PipelineActionResult> {
   const run: VeilleRun = {
     id: `run-${Date.now()}`,
     label: label ?? `Run manuel ${new Date().toISOString().slice(0, 16)}`,
@@ -139,8 +139,8 @@ export function startVeilleRun(label?: string): PipelineActionResult {
       "Collecte des flux autorisés. Textes publics en français. Aucune publication automatique.",
   };
   store().runs.unshift(run);
-  persist();
-  log("info", `Veille lancée : ${run.label}`, run.id);
+  await persist();
+  await log("info", `Veille lancée : ${run.label}`, run.id);
   void ingestDrafts(run.id);
   return {
     ok: true,
@@ -157,7 +157,7 @@ async function ingestDrafts(runId: string): Promise<number> {
     );
     if (duplicate) continue;
     const id = `veille-${Date.now()}-${created}`;
-    const article = saveCollectDraft(item, id);
+    const article = await saveCollectDraft(item, id);
     const queue: VeilleQueueItem = {
       id,
       runId,
@@ -188,8 +188,8 @@ async function ingestDrafts(runId: string): Promise<number> {
     store().items.unshift(queue);
     created += 1;
   }
-  persist();
-  log(
+  await persist();
+  await log(
     "info",
     created
       ? `${created} brouillon(s) créés, en attente de validation.`
@@ -207,44 +207,44 @@ export async function runScheduledVeille(opts: { weekly: boolean }): Promise<voi
   }
   if (snap.lastDailyRunDay !== day) {
     snap.lastDailyRunDay = day;
-    persist();
-    const run = startVeilleRun(`Veille quotidienne ${day} · 8 h Paris`);
-    log("info", run.message, null);
+    await persist();
+    const run = await startVeilleRun(`Veille quotidienne ${day} · 8 h Paris`);
+    await log("info", run.message, null);
   }
   if (opts.weekly && snap.lastWeeklyRunDay !== day) {
     snap.lastWeeklyRunDay = day;
-    persist();
-    log(
+    await persist();
+    await log(
       "info",
       "Propositions hebdomadaires : documentaires, films, dossiers et personnalité restent à rédiger et à valider. Rien n’est publié automatiquement.",
     );
   }
 }
 
-export function suspendVeilleRun(runId: string): PipelineActionResult {
+export async function suspendVeilleRun(runId: string): Promise<PipelineActionResult> {
   const run = store().runs.find((r) => r.id === runId);
   if (!run) return { ok: false, message: "Run introuvable." };
   if (run.status !== "en_cours" && run.status !== "planifie") {
     return { ok: false, message: `Impossible de suspendre un run « ${run.status} ».` };
   }
   run.status = "suspendu";
-  persist();
-  log("info", `Run suspendu : ${run.label}`, run.id);
+  await persist();
+  await log("info", `Run suspendu : ${run.label}`, run.id);
   return { ok: true, message: `Stub : run « ${run.label} » suspendu.` };
 }
 
-export function resumeVeilleRun(runId: string): PipelineActionResult {
+export async function resumeVeilleRun(runId: string): Promise<PipelineActionResult> {
   const run = store().runs.find((r) => r.id === runId);
   if (!run) return { ok: false, message: "Run introuvable." };
   if (run.status !== "suspendu") {
     return { ok: false, message: "Seuls les runs suspendus peuvent reprendre." };
   }
   run.status = "en_cours";
-  log("info", `Run repris : ${run.label}`, run.id);
+  await log("info", `Run repris : ${run.label}`, run.id);
   return { ok: true, message: `Stub : run « ${run.label} » repris.` };
 }
 
-export function advanceItemStage(itemId: string): PipelineActionResult {
+export async function advanceItemStage(itemId: string): Promise<PipelineActionResult> {
   const item = store().items.find((i) => i.id === itemId);
   if (!item) return { ok: false, message: "Item introuvable." };
   if (item.stage === "rejete" || item.stage === "publie") {
@@ -256,7 +256,7 @@ export function advanceItemStage(itemId: string): PipelineActionResult {
     item.stage = "rejete";
     item.autoPublishBlocked = true;
     item.blockReason = gate.reason;
-    log("warn", gate.reason, item.runId, item.id);
+    await log("warn", gate.reason, item.runId, item.id);
     return { ok: false, message: gate.reason, item };
   }
 
@@ -278,7 +278,7 @@ export function advanceItemStage(itemId: string): PipelineActionResult {
   const block = shouldBlockAutoPublish(item);
   item.autoPublishBlocked = block.blocked;
   item.blockReason = block.reason;
-  log("info", `Item avancé → ${nxt}`, item.runId, item.id);
+  await log("info", `Item avancé → ${nxt}`, item.runId, item.id);
   return {
     ok: true,
     message: `Stub : item passé à « ${nxt} » (statut ${item.publicationStatus}).`,
@@ -286,7 +286,7 @@ export function advanceItemStage(itemId: string): PipelineActionResult {
   };
 }
 
-export function humanValidateItem(itemId: string): PipelineActionResult {
+export async function humanValidateItem(itemId: string): Promise<PipelineActionResult> {
   const item = store().items.find((i) => i.id === itemId);
   if (!item) return { ok: false, message: "Item introuvable." };
   if (!canHumanValidate(item)) {
@@ -309,7 +309,7 @@ export function humanValidateItem(itemId: string): PipelineActionResult {
   item.autoPublishBlocked = false;
   item.blockReason = null;
   item.updatedAt = new Date().toISOString();
-  log("info", "Validation humaine (stub) — statut VALIDE", item.runId, item.id);
+  await log("info", "Validation humaine (stub) — statut VALIDE", item.runId, item.id);
   return {
     ok: true,
     message: "Stub : item validé. Publication manuelle encore requise.",
@@ -317,7 +317,7 @@ export function humanValidateItem(itemId: string): PipelineActionResult {
   };
 }
 
-export function humanPublishItem(itemId: string): PipelineActionResult {
+export async function humanPublishItem(itemId: string): Promise<PipelineActionResult> {
   const item = store().items.find((i) => i.id === itemId);
   if (!item) return { ok: false, message: "Item introuvable." };
   if (item.publicationStatus !== "VALIDE" && item.publicationStatus !== "A_VERIFIER") {
@@ -330,7 +330,7 @@ export function humanPublishItem(itemId: string): PipelineActionResult {
     };
   }
   if (item.publicationStatus === "A_VERIFIER") {
-    const v = humanValidateItem(itemId);
+    const v = await humanValidateItem(itemId);
     if (!v.ok) return v;
   }
   item.stage = "publie";
@@ -338,7 +338,7 @@ export function humanPublishItem(itemId: string): PipelineActionResult {
   item.autoPublishBlocked = false;
   item.blockReason = null;
   item.updatedAt = new Date().toISOString();
-  log("info", "Publication humaine (stub) — PUBLIÉ", item.runId, item.id);
+  await log("info", "Publication humaine (stub) — PUBLIÉ", item.runId, item.id);
   return {
     ok: true,
     message:
@@ -347,13 +347,13 @@ export function humanPublishItem(itemId: string): PipelineActionResult {
   };
 }
 
-export function markCorrectionNeeded(itemId: string): PipelineActionResult {
+export async function markCorrectionNeeded(itemId: string): Promise<PipelineActionResult> {
   const item = store().items.find((i) => i.id === itemId);
   if (!item) return { ok: false, message: "Item introuvable." };
   item.publicationStatus = "CORRECTION_NECESSAIRE";
   item.autoPublishBlocked = true;
   item.blockReason = "Correction nécessaire — republier interdit tant que non traité.";
   item.updatedAt = new Date().toISOString();
-  log("warn", "Statut CORRECTION NÉCESSAIRE", item.runId, item.id);
+  await log("warn", "Statut CORRECTION NÉCESSAIRE", item.runId, item.id);
   return { ok: true, message: "Stub : correction nécessaire signalée.", item };
 }

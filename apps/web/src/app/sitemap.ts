@@ -7,6 +7,7 @@ import {
 } from "@/lib/cms";
 import { films, recommendedDocs } from "@/lib/cms/launch-av";
 import { SITE_URL } from "@/lib/distribution";
+import { hydrateDocuments } from "@/lib/persist/file-store";
 
 export const dynamic = "force-dynamic";
 
@@ -34,7 +35,8 @@ const STATIC_PATHS = [
   "/feed.xml",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await hydrateDocuments();
   const now = new Date();
   const staticEntries: MetadataRoute.Sitemap = STATIC_PATHS.map((path) => ({
     url: `${SITE_URL}${path === "/" ? "" : path}`,

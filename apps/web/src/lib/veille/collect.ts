@@ -120,6 +120,9 @@ Rédiger un texte original en français, vérifier les faits, créditer l’imag
   };
 }
 
-export function saveCollectDraft(item: CollectedDraft, id: string): CmsArticle {
-  return upsertArticle(draftArticleFromCollect(item, id));
+export async function saveCollectDraft(
+  item: CollectedDraft,
+  id: string,
+): Promise<CmsArticle> {
+  return await upsertArticle(draftArticleFromCollect(item, id));
 }

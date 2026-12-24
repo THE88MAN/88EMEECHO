@@ -118,12 +118,11 @@ function load(): CmsSnapshot {
   const fallback = seedSnapshot();
   const stored = readJsonFile<CmsSnapshot | null>(FILE, null);
   g.__echoCms = reconcile(stored?.articles?.length ? stored : fallback);
-  writeJsonFile(FILE, g.__echoCms);
   return g.__echoCms;
 }
 
-function save(): void {
-  writeJsonFile(FILE, load());
+async function save(): Promise<void> {
+  await writeJsonFile(FILE, load());
 }
 
 export function getCmsSnapshot(): CmsSnapshot {
@@ -154,35 +153,35 @@ export function getHomepageConfig() {
   return load().homepage;
 }
 
-export function setHomepageConfig(next: Partial<CmsSnapshot["homepage"]>) {
+export async function setHomepageConfig(next: Partial<CmsSnapshot["homepage"]>) {
   const snap = load();
   snap.homepage = { ...snap.homepage, ...next };
-  save();
+  await save();
   return snap.homepage;
 }
 
-export function upsertArticle(article: CmsArticle): CmsArticle {
+export async function upsertArticle(article: CmsArticle): Promise<CmsArticle> {
   const snap = load();
   const i = snap.articles.findIndex((a) => a.id === article.id);
   if (i >= 0) snap.articles[i] = article;
   else snap.articles.unshift(article);
-  save();
+  await save();
   return article;
 }
 
-export function deleteArticle(id: string): boolean {
+export async function deleteArticle(id: string): Promise<boolean> {
   const snap = load();
   const before = snap.articles.length;
   snap.articles = snap.articles.filter((a) => a.id !== id);
   if (snap.homepage.uneArticleId === id) snap.homepage.uneArticleId = null;
-  save();
+  await save();
   return snap.articles.length < before;
 }
 
-export function changeArticleStatus(
+export async function changeArticleStatus(
   id: string,
   status: PublicationStatus,
-): CmsArticle | null {
+): Promise<CmsArticle | null> {
   const snap = load();
   const article = snap.articles.find((a) => a.id === id);
   if (!article) return null;
@@ -191,11 +190,11 @@ export function changeArticleStatus(
   if (status === "PUBLIE" && !article.publishedAt) {
     article.publishedAt = new Date().toISOString();
   }
-  save();
+  await save();
   return article;
 }
 
-export function upsertSource(source: CmsSource): CmsSource {
+export async function upsertSource(source: CmsSource): Promise<CmsSource> {
   const snap = load();
   if (source.isForbidden) {
     throw new Error("Une source interdite ne peut pas être réécrite ici.");
@@ -209,15 +208,15 @@ export function upsertSource(source: CmsSource): CmsSource {
   } else {
     snap.sources.push(source);
   }
-  save();
+  await save();
   return source;
 }
 
-export function upsertDossier(dossier: LibraryDossier): LibraryDossier {
+export async function upsertDossier(dossier: LibraryDossier): Promise<LibraryDossier> {
   const snap = load();
   const i = snap.dossiers.findIndex((d) => d.id === dossier.id);
   if (i >= 0) snap.dossiers[i] = dossier;
   else snap.dossiers.unshift(dossier);
-  save();
+  await save();
   return dossier;
 }

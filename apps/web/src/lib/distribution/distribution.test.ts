@@ -4,6 +4,8 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "./site";
+import { hydrateDocuments } from "../persist/file-store";
+import { closeLocalDb } from "../persist/sql";
 import {
   subscribeNewsletter,
   listSubscriptionPlans,
@@ -25,16 +27,27 @@ assert(
 const plans = listSubscriptionPlans();
 assert(plans.length >= 2, "plans abonnement");
 
-const bad = subscribeNewsletter("pas-un-email", "test");
-assert(!bad.ok, "email invalide rejeté");
+async function main() {
+  await hydrateDocuments();
 
-const nofi = subscribeNewsletter("lecteur@nofi.media", "test");
-assert(!nofi.ok, "email nofi rejeté");
+  const bad = await subscribeNewsletter("pas-un-email", "test");
+  assert(!bad.ok, "email invalide rejeté");
 
-const ok = subscribeNewsletter("phase6.demo@example.invalid", "phase6-test");
-assert(ok.ok, "inscription stub OK");
+  const nofi = await subscribeNewsletter("lecteur@nofi.media", "test");
+  assert(!nofi.ok, "email nofi rejeté");
 
-const snap = getDistributionSnapshot();
-assert(snap.subscribersTotal >= 1, "snapshot abonnés");
+  const ok = await subscribeNewsletter("phase6.demo@example.invalid", "phase6-test");
+  assert(ok.ok, "inscription stub OK");
 
-console.log("distribution.test.ts: OK");
+  const snap = getDistributionSnapshot();
+  assert(snap.subscribersTotal >= 1, "snapshot abonnés");
+
+  console.log("distribution.test.ts: OK");
+  await closeLocalDb();
+}
+
+main().catch(async (error) => {
+  console.error(error);
+  await closeLocalDb();
+  process.exit(1);
+});
