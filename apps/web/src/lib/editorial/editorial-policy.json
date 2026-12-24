@@ -43,20 +43,65 @@
     "media_caraibe_interne",
     "archive_antillaise_caraibe",
     "chercheur_historien_antillais_caraibe",
-    "institution_publique_antillaise_caraibe"
+    "institution_publique_antillaise_caraibe",
+    "media_diaspora_interne",
+    "chercheur_diaspora",
+    "institution_caraibe_amerique_latine"
   ],
   "forbiddenEditorialSources": [
     {
       "name": "RFI",
-      "match": ["rfi.fr", "rfi.com", "Radio France Internationale"]
+      "match": [
+        "rfi.fr",
+        "rfi.com",
+        "Radio France Internationale"
+      ]
     },
     {
       "name": "Le Monde",
-      "match": ["lemonde.fr", "Le Monde"]
+      "match": [
+        "lemonde.fr",
+        "Le Monde"
+      ]
     },
     {
       "name": "Jeune Afrique",
-      "match": ["jeuneafrique.com", "Jeune Afrique"]
+      "match": [
+        "jeuneafrique.com",
+        "Jeune Afrique"
+      ]
+    },
+    {
+      "name": "AFP",
+      "match": [
+        "afp.com",
+        "Agence France-Presse",
+        "AFP"
+      ]
+    },
+    {
+      "name": "Reuters",
+      "match": [
+        "reuters.com",
+        "Reuters"
+      ]
+    },
+    {
+      "name": "BBC",
+      "match": [
+        "bbc.com",
+        "bbc.co.uk",
+        "BBC News",
+        "BBC"
+      ]
+    },
+    {
+      "name": "France 24",
+      "match": [
+        "france24.com",
+        "France 24",
+        "France24"
+      ]
     },
     {
       "name": "Nofi",
@@ -96,9 +141,21 @@
   ],
   "watchPolicy": {
     "publicOutputLanguage": "fr",
-    "francophoneOnly": true,
-    "watchLanguages": ["fr"],
-    "preferFrancophoneAfricanAndCaribbeanSources": true
+    "francophoneOnly": false,
+    "watchLanguages": [
+      "fr",
+      "en",
+      "es",
+      "pt",
+      "ht",
+      "nl",
+      "ar",
+      "sw",
+      "am"
+    ],
+    "preferLocalAfricanCaribbeanAndDiasporaSources": true,
+    "publishedTextsRemainFrench": true,
+    "diasporasAreNotSecondary": true
   },
   "absoluteProhibitions": [
     "invent_information",
@@ -116,7 +173,12 @@
     "mandatoryLabel": "Reconstitution historique générée par intelligence artificielle.",
     "neverPresentAsArchivePhoto": true,
     "requireProvenanceSheet": true,
-    "formats": ["16:9", "9:16", "1:1", "4:5"]
+    "formats": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:5"
+    ]
   },
   "agents": {
     "mustRespectCharter": true,
@@ -129,7 +191,17 @@
       "admin_permissions"
     ]
   },
-  "watchLanguages": ["fr"],
+  "watchLanguages": [
+    "fr",
+    "en",
+    "es",
+    "pt",
+    "ht",
+    "nl",
+    "ar",
+    "sw",
+    "am"
+  ],
   "publicOutputLanguage": "fr",
   "africanStatesCoverage": 54,
   "caribbeanAntillesCoverage": true

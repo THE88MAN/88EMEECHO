@@ -8,11 +8,12 @@ import {
   getFacetsByIds,
   getPublishedDossierBySlug,
   getSourcesByIds,
+  listPublishedArticles,
   listPublishedDossiers,
   FACET_KIND_FR,
 } from "@/lib/cms";
-import { cmsArticles } from "@/lib/cms/seed";
 import type { CmsArticle } from "@/lib/cms/types";
+import { publicCopy } from "@/lib/public-copy";
 import {
   breadcrumbJsonLd,
   dossierMetadata,
@@ -21,8 +22,9 @@ import {
 type Props = { params: Promise<{ slug: string }> };
 
 function articlesForDossier(ids: string[]): CmsArticle[] {
+  const published = listPublishedArticles();
   return ids
-    .map((id) => cmsArticles.find((a) => a.id === id && a.status === "PUBLIE"))
+    .map((id) => published.find((a) => a.id === id))
     .filter((a): a is CmsArticle => Boolean(a));
 }
 
@@ -48,7 +50,7 @@ export default async function DossierPage({ params }: Props) {
   const path = `/bibliotheque/${dossier.slug}`;
 
   return (
-    <div className="bg-ink">
+    <div className="paper text-ink">
       <SeoJsonLd
         data={breadcrumbJsonLd([
           { name: "Accueil", path: "/" },
@@ -58,21 +60,21 @@ export default async function DossierPage({ params }: Props) {
       />
       <header className="border-b border-anthracite-light">
         <div className="mx-auto max-w-salle px-[4vw] py-14 md:py-20">
-          <p className="section-kicker">Dossier bibliothèque · démo</p>
+          <p className="section-kicker">Dossier bibliothèque</p>
           <h1 className="mt-3 max-w-4xl font-display text-3xl text-parchment md:text-5xl text-balance">
-            {dossier.title}
+            {publicCopy(dossier.title)}
           </h1>
           <p className="mt-5 max-w-2xl font-serif text-lg text-parchment/75">
-            {dossier.summary}
+            {publicCopy(dossier.summary)}
           </p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {facets.map((f) => (
               <li key={f.id}>
                 <Link
                   href={`/bibliotheque?kind=${f.kind}&facet=${f.slug}`}
-                  className="border border-anthracite-light px-2.5 py-1 font-sans text-[10px] uppercase tracking-[0.14em] text-parchment/70 hover:border-gold hover:text-gold"
+                  className="border border-anthracite-light px-2.5 py-1 font-sans text-[10px] uppercase tracking-[0.14em] text-parchment/70 hover:border-gold hover:text-terra"
                 >
-                  {FACET_KIND_FR[f.kind]} · {f.label}
+                  {FACET_KIND_FR[f.kind]} · {publicCopy(f.label)}
                 </Link>
               </li>
             ))}
@@ -85,7 +87,7 @@ export default async function DossierPage({ params }: Props) {
           <section>
             <h2 className="font-display text-2xl text-parchment">Présentation</h2>
             <div className="mt-4 space-y-4 whitespace-pre-line font-serif text-base leading-relaxed text-parchment/80">
-              {dossier.presentation}
+              {publicCopy(dossier.presentation)}
             </div>
           </section>
 
@@ -97,13 +99,13 @@ export default async function DossierPage({ params }: Props) {
                   <li key={ev.id} className="relative">
                     <span className="absolute -left-[1.65rem] top-1.5 h-2.5 w-2.5 rounded-full bg-gold" />
                     <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-gold/80">
-                      {ev.eventDate}
+                      {publicCopy(ev.eventDate)}
                     </p>
                     <h3 className="mt-1 font-display text-lg text-parchment">
-                      {ev.title}
+                      {publicCopy(ev.title)}
                     </h3>
                     <p className="mt-1 font-serif text-sm text-parchment/65">
-                      {ev.body}
+                      {publicCopy(ev.body)}
                     </p>
                   </li>
                 ))}
@@ -122,8 +124,8 @@ export default async function DossierPage({ params }: Props) {
                     key={a.id}
                     className={`border p-4 ${
                       a.isAiReconstitution
-                        ? "border-crimson bg-ink-soft"
-                        : "border-anthracite-light bg-ink-soft"
+                        ? "border-crimson bg-[#f7f0e2]"
+                        : "border-anthracite-light bg-[#f7f0e2]"
                     }`}
                   >
                     <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-gold/70">
@@ -131,13 +133,13 @@ export default async function DossierPage({ params }: Props) {
                       {a.isAiReconstitution ? " · reconstitution IA" : ""}
                     </p>
                     <h3 className="mt-2 font-display text-base text-parchment">
-                      {a.title}
+                      {publicCopy(a.title)}
                     </h3>
                     <p className="mt-2 font-serif text-sm text-parchment/60">
-                      {a.caption}
+                      {publicCopy(a.caption)}
                     </p>
                     <p className="mt-2 font-sans text-[10px] text-parchment/40">
-                      Provenance : {a.provenance}
+                      Provenance : {publicCopy(a.provenance)}
                     </p>
                   </li>
                 ))}
@@ -156,7 +158,7 @@ export default async function DossierPage({ params }: Props) {
                     key={b.id}
                     className="font-serif text-sm text-parchment/70"
                   >
-                    {b.citation}
+                    {publicCopy(b.citation)}
                   </li>
                 ))}
               </ul>
@@ -173,12 +175,12 @@ export default async function DossierPage({ params }: Props) {
                   <li key={a.id} className="py-4">
                     <Link
                       href={articleHref(a)}
-                      className="font-display text-lg text-parchment hover:text-gold"
+                      className="font-display text-lg text-parchment hover:text-terra"
                     >
-                      {a.title}
+                      {publicCopy(a.title)}
                     </Link>
                     <p className="mt-1 font-serif text-sm text-parchment/55">
-                      {a.dek}
+                      {publicCopy(a.dek)}
                     </p>
                   </li>
                 ))}
@@ -194,9 +196,9 @@ export default async function DossierPage({ params }: Props) {
                   <li key={t}>
                     <Link
                       href="/documentaires"
-                      className="font-serif text-parchment/80 hover:text-gold"
+                      className="font-serif text-parchment/80 hover:text-terra"
                     >
-                      {t}
+                      {publicCopy(t)}
                     </Link>
                   </li>
                 ))}
@@ -213,18 +215,18 @@ export default async function DossierPage({ params }: Props) {
             <ul className="mt-3 space-y-3">
               {sources.map((s) => (
                 <li key={s.id} className="font-serif text-sm text-parchment/70">
-                  {s.name}
+                  {publicCopy(s.name)}
                 </li>
               ))}
             </ul>
             <Link
               href="/sources"
-              className="mt-4 inline-block font-sans text-[10px] uppercase tracking-[0.16em] text-parchment/45 hover:text-gold"
+              className="mt-4 inline-block font-sans text-[10px] uppercase tracking-[0.16em] text-parchment/45 hover:text-terra"
             >
               Catalogue →
             </Link>
           </div>
-          <ShareButtons path={path} title={dossier.title} />
+          <ShareButtons path={path} title={publicCopy(dossier.title)} />
           <Link
             href="/bibliotheque"
             className="inline-block font-sans text-[11px] uppercase tracking-[0.2em] text-gold"

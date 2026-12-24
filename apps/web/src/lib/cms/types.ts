@@ -29,6 +29,15 @@ export type RubricSlug =
   | "documentaires"
   | "archives";
 
+export type GeoRegion =
+  | "afrique"
+  | "caraibes-antilles"
+  | "amerique-latine"
+  | "amerique-nord"
+  | "europe"
+  | "asie-moyen-orient"
+  | "oceanie";
+
 export type LibraryFacetKind =
   | "pays"
   | "region"
@@ -61,7 +70,21 @@ export type CmsArticle = {
   sourceIds: string[];
   publishedAt: string | null;
   updatedAt: string;
-  isDemo: true;
+  scheduledAt?: string | null;
+  une?: boolean;
+  youtubeId?: string | null;
+  coverKind?: "archive" | "illustration" | "reconstitution";
+  coverSrc?: string | null;
+  coverAlt?: string | null;
+  coverCredit?: string | null;
+  coverCaption?: string | null;
+  coverLicense?: string | null;
+  coverSourceUrl?: string | null;
+  country?: string | null;
+  region?: GeoRegion | null;
+  sourceDate?: string | null;
+  institutional?: boolean;
+  isDemo: boolean;
 };
 
 export type CmsSource = {
@@ -107,6 +130,13 @@ export type LibraryAsset = {
   caption: string;
   provenance: string;
   isAiReconstitution: boolean;
+  imageSrc?: string | null;
+  credit?: string | null;
+  license?: string | null;
+  sourceUrl?: string | null;
+  reuseTerms?: string | null;
+  dateLabel?: string | null;
+  place?: string | null;
 };
 
 export type LibraryBiblio = {
@@ -130,7 +160,9 @@ export type LibraryDossier = {
   sourceIds: string[];
   videoTitles: string[];
   publishedAt: string | null;
-  isDemo: true;
+  country?: string | null;
+  region?: GeoRegion | null;
+  isDemo: boolean;
 };
 
 export type AdminRoleStub = {

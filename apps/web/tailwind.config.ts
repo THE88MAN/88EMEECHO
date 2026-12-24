@@ -10,43 +10,54 @@ const config: Config = {
     extend: {
       colors: {
         ink: {
-          DEFAULT: "#0c0b0a",
-          soft: "#161412",
-          mid: "#1c1a17",
+          DEFAULT: "#0B0907",
+          soft: "#16120E",
+          mid: "#1C1611",
+        },
+        ivory: {
+          DEFAULT: "#F2E8D5",
+          muted: "#E4D6BE",
         },
         anthracite: {
-          DEFAULT: "#2a2a2a",
-          light: "#3a3732",
+          DEFAULT: "#2A241C",
+          light: "#3A3228",
         },
         gold: {
-          DEFAULT: "#b8974a",
-          soft: "#d4b87a",
-          deep: "#8a7035",
-          vif: "#d4a84b",
+          DEFAULT: "#C8922A",
+          soft: "#D4A84B",
+          deep: "#8A6418",
+          vif: "#E0B04A",
         },
         parchment: {
-          DEFAULT: "#ebe4d6",
-          muted: "#d9d0c3",
+          DEFAULT: "#F2E8D5",
+          muted: "#E4D6BE",
         },
         crimson: {
-          DEFAULT: "#5c1a1a",
-          soft: "#7a1f1f",
+          DEFAULT: "#B23A1E",
+          soft: "#C85A3A",
+        },
+        terra: {
+          DEFAULT: "#B23A1E",
+        },
+        indigo: {
+          DEFAULT: "#1F2A6B",
         },
         terre: {
-          DEFAULT: "#2c241c",
+          DEFAULT: "#2C241C",
         },
         ambre: {
-          DEFAULT: "#c9a227",
+          DEFAULT: "#C8922A",
         },
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],
+        condensed: ["var(--font-condensed)", "Impact", "sans-serif"],
         carton: ["var(--font-carton)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "ui-sans-serif", "sans-serif"],
         serif: ["var(--font-serif)", "Georgia", "serif"],
       },
       maxWidth: {
-        salle: "72rem",
+        salle: "78rem",
       },
       keyframes: {
         "fade-up": {
@@ -57,17 +68,16 @@ const config: Config = {
           "0%": { opacity: "0" },
           "100%": { opacity: "1" },
         },
-        "gold-line": {
-          "0%": { transform: "scaleX(0)" },
-          "100%": { transform: "scaleX(1)" },
+        "echo-wave": {
+          "0%": { transform: "scale(0.92)", opacity: "0.35" },
+          "70%": { transform: "scale(1.08)", opacity: "0.08" },
+          "100%": { transform: "scale(1.16)", opacity: "0" },
         },
       },
       animation: {
         "fade-up": "fade-up 0.9s ease-out both",
-        "fade-up-delay": "fade-up 0.9s ease-out 0.2s both",
-        "fade-up-late": "fade-up 0.9s ease-out 0.4s both",
         "fade-in": "fade-in 1.2s ease-out both",
-        "gold-line": "gold-line 1s ease-out 0.5s both",
+        "echo-wave": "echo-wave 8s ease-out infinite",
       },
     },
   },

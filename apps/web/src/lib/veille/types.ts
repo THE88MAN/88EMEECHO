@@ -42,7 +42,8 @@ export type VeilleQueueItem = {
   candidateSourceName: string;
   candidateSourceUrl: string | null;
   sourceIds: string[];
-  isDemo: true;
+  isDemo: boolean;
+  cmsArticleId?: string | null;
   createdAt: string;
   updatedAt: string;
 };

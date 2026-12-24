@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import {
+  Bebas_Neue,
   Cinzel,
-  Fraunces,
-  Instrument_Sans,
+  Oswald,
+  Source_Sans_3,
   Source_Serif_4,
 } from "next/font/google";
-import { DemoBanner } from "@/components/DemoBanner";
+import { PublicChrome } from "@/components/PublicChrome";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -15,16 +16,23 @@ import {
   buildTwitter,
   organizationJsonLd,
   SITE_DESCRIPTION,
-  SITE_DOMAIN,
   SITE_NAME,
+  SITE_TITLE_FULL,
   SITE_URL,
 } from "@/lib/distribution";
 import "./globals.css";
 
-const display = Fraunces({
+const display = Source_Serif_4({
   variable: "--font-display",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const condensed = Bebas_Neue({
+  variable: "--font-condensed",
+  subsets: ["latin"],
+  weight: ["400"],
   display: "swap",
 });
 
@@ -35,7 +43,7 @@ const carton = Cinzel({
   display: "swap",
 });
 
-const sans = Instrument_Sans({
+const sans = Source_Sans_3({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -49,13 +57,22 @@ const serif = Source_Serif_4({
   display: "swap",
 });
 
+const oswald = Oswald({
+  variable: "--font-oswald",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
+
+const verification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: SITE_NAME,
+    default: SITE_TITLE_FULL,
     template: `%s · ${SITE_NAME}`,
   },
-  description: `${SITE_DESCRIPTION} Domaine : ${SITE_DOMAIN}.`,
+  description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
@@ -67,12 +84,12 @@ export const metadata: Metadata = {
     },
   },
   openGraph: buildOpenGraph({
-    title: SITE_NAME,
+    title: SITE_TITLE_FULL,
     description: SITE_DESCRIPTION,
     path: "/",
   }),
   twitter: buildTwitter({
-    title: SITE_NAME,
+    title: SITE_TITLE_FULL,
     description: SITE_DESCRIPTION,
   }),
   robots: {
@@ -83,6 +100,9 @@ export const metadata: Metadata = {
       follow: true,
     },
   },
+  ...(verification
+    ? { verification: { google: verification } }
+    : {}),
 };
 
 export default function RootLayout({
@@ -93,13 +113,12 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body
-        className={`${display.variable} ${carton.variable} ${sans.variable} ${serif.variable} min-h-screen bg-ink text-parchment antialiased`}
+        className={`${display.variable} ${condensed.variable} ${carton.variable} ${sans.variable} ${serif.variable} ${oswald.variable} min-h-screen bg-ivory text-ink antialiased`}
       >
         <SeoJsonLd data={organizationJsonLd()} />
-        <DemoBanner />
-        <SiteHeader />
-        <main>{children}</main>
-        <SiteFooter />
+        <PublicChrome header={<SiteHeader />} footer={<SiteFooter />}>
+          {children}
+        </PublicChrome>
       </body>
     </html>
   );

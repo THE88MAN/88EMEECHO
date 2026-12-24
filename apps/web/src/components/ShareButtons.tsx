@@ -98,7 +98,7 @@ export function ShareButtons({
               try {
                 await navigator.clipboard.writeText(url);
                 await postShare({ channel: "copy", path, title });
-                setMsg("Lien copié (stub).");
+                setMsg("Lien copié.");
               } catch {
                 setMsg("Copie impossible dans ce navigateur.");
               }

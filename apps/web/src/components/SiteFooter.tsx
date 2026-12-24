@@ -1,72 +1,70 @@
 import Image from "next/image";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/NewsletterForm";
-import { SITE_DOMAIN } from "@/lib/distribution";
-import { listForbiddenSourceNames } from "@/lib/editorial";
+import { mainNav } from "@/lib/nav";
 
 export function SiteFooter() {
-  const forbidden = listForbiddenSourceNames().join(", ");
-
   return (
-    <footer className="border-t border-anthracite-light bg-ink-soft">
-      <div className="mx-auto grid max-w-salle gap-8 px-[4vw] py-12 md:grid-cols-4">
+    <footer className="border-t border-gold/20 bg-ink">
+      <div className="mx-auto grid max-w-salle gap-10 px-[4vw] py-14 md:grid-cols-4">
         <div>
           <Link href="/" aria-label="LE 88ÈME ÉCHO — Accueil">
             <Image
-              src="/logo-88-mark.png"
-              alt=""
-              width={120}
-              height={88}
-              className="h-12 w-auto object-contain"
-              aria-hidden
+              src="/logo-88eme-echo.png"
+              alt="Logo LE 88ÈME ÉCHO"
+              width={72}
+              height={72}
+              className="h-16 w-16 object-cover"
             />
           </Link>
-          <p className="mt-4 max-w-sm font-serif text-sm leading-relaxed text-parchment/70">
-            Média documentaire indépendant — mémoire vivante. Domaine cible :{" "}
-            {SITE_DOMAIN}.
+          <p className="mt-4 max-w-sm font-serif text-sm leading-relaxed text-ivory/70">
+            Média indépendant. Histoires africaines, caribéennes et
+            afro-diasporiques.
           </p>
         </div>
         <div>
-          <p className="section-kicker">Gouvernance</p>
-          <ul className="mt-3 space-y-2 font-sans text-sm text-parchment/75">
+          <p className="section-kicker">Rubriques</p>
+          <ul className="mt-3 space-y-2 font-sans text-sm text-ivory/75">
+            {mainNav.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="hover:text-gold">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
             <li>
-              <Link href="/bibliotheque" className="hover:text-gold">
-                Bibliothèque historique
-              </Link>
-            </li>
-            <li>
-              <Link href="/sources" className="hover:text-gold">
-                Sources consultables
-              </Link>
-            </li>
-            <li>
-              <Link href="/corrections" className="hover:text-gold">
-                Historique des corrections
-              </Link>
-            </li>
-            <li>
-              <Link href="/a-propos" className="hover:text-gold">
-                À propos & charte
-              </Link>
-            </li>
-            <li>
-              <Link href="/admin" className="hover:text-gold">
-                Espace admin (CMS)
+              <Link href="/rejoindre" className="hover:text-gold">
+                Rejoindre
               </Link>
             </li>
           </ul>
         </div>
         <div>
-          <p className="section-kicker">Distribution</p>
-          <ul className="mt-3 space-y-2 font-sans text-sm text-parchment/75">
+          <p className="section-kicker">Transparence</p>
+          <ul className="mt-3 space-y-2 font-sans text-sm text-ivory/75">
             <li>
-              <Link href="/newsletter" className="hover:text-gold">
-                Newsletter
+              <Link href="/charte" className="hover:text-gold">
+                Charte éditoriale
               </Link>
             </li>
             <li>
-              <Link href="/abonnement" className="hover:text-gold">
-                Abonnements
+              <Link href="/corrections" className="hover:text-gold">
+                Politique de correction
+              </Link>
+            </li>
+            <li>
+              <Link href="/sources" className="hover:text-gold">
+                Sources
+              </Link>
+            </li>
+            <li>
+              <Link href="/mentions-legales" className="hover:text-gold">
+                Mentions légales
+              </Link>
+            </li>
+            <li>
+              <Link href="/confidentialite" className="hover:text-gold">
+                Confidentialité
               </Link>
             </li>
             <li>
@@ -74,24 +72,19 @@ export function SiteFooter() {
                 Flux RSS
               </Link>
             </li>
-            <li>
-              <Link href="/sitemap.xml" className="hover:text-gold">
-                Sitemap
-              </Link>
-            </li>
           </ul>
         </div>
         <div>
           <p className="section-kicker">Newsletter</p>
-          <p className="mt-3 font-serif text-sm leading-relaxed text-parchment/65">
-            Stub — pas d’envoi réel. Sources interdites : {forbidden}.
+          <p className="mt-3 font-serif text-sm leading-relaxed text-ivory/65">
+            Inscription gratuite. Aucun e-mail n’est envoyé tant que la
+            messagerie n’est pas branchée.
           </p>
           <NewsletterForm source="footer" compact />
         </div>
       </div>
-      <div className="border-t border-white/5 px-[4vw] py-4 text-center font-sans text-[11px] tracking-wide text-parchment/45">
-        © {new Date().getFullYear()} — Mémoire vivante (A+B+C). Pas de
-        production sans autorisation.
+      <div className="border-t border-white/5 px-[4vw] py-5 text-center font-serif text-sm italic text-ivory/55">
+        Parce que la mémoire aussi, ça se libère.
       </div>
     </footer>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cmsSources } from "@/lib/cms";
+import { publicCopy } from "@/lib/public-copy";
 
 export const metadata: Metadata = {
   title: "Admin · Sources",
@@ -19,15 +20,15 @@ export default function AdminSourcesPage() {
       </p>
 
       <ul className="mt-10 divide-y divide-anthracite-light border-y border-anthracite-light">
-        {cmsSources.map((s) => (
+        {cmsSources().map((s) => (
           <li key={s.id} className="flex flex-wrap items-start justify-between gap-4 py-5">
             <div>
-              <h2 className="font-display text-lg text-parchment">{s.name}</h2>
+              <h2 className="font-display text-lg text-parchment">{publicCopy(s.name)}</h2>
               <p className="mt-1 font-sans text-[10px] uppercase tracking-wider text-parchment/45">
                 {s.category}
               </p>
               <p className="mt-2 max-w-xl font-serif text-sm text-parchment/60">
-                {s.description}
+                {publicCopy(s.description)}
               </p>
             </div>
             <span

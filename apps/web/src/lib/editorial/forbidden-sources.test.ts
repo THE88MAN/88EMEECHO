@@ -14,6 +14,14 @@ assert(
   "Jeune Afrique manquant",
 );
 assert(listForbiddenSourceNames().includes("Nofi"), "Nofi manquant");
+assert(listForbiddenSourceNames().includes("AFP"), "AFP manquant");
+assert(listForbiddenSourceNames().includes("Reuters"), "Reuters manquant");
+assert(listForbiddenSourceNames().includes("BBC"), "BBC manquant");
+assert(listForbiddenSourceNames().includes("France 24"), "France 24 manquant");
+assert(isForbiddenEditorialSource("https://www.reuters.com/world"), "reuters");
+assert(isForbiddenEditorialSource("BBC News Afrique"), "bbc");
+assert(isForbiddenEditorialSource("https://www.france24.com/fr/afrique"), "france24");
+assert(!isForbiddenEditorialSource("Daily Nation Kenya"), "source africaine OK");
 
 assert(isForbiddenEditorialSource("https://www.rfi.fr/fr/afrique"), "rfi.fr");
 assert(isForbiddenEditorialSource("rfi"), "nom court RFI");

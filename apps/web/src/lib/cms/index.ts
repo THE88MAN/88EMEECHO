@@ -1,12 +1,14 @@
 import { rubricsMeta } from "@/lib/demo/content";
+import { listDocumentaries } from "./documentaries";
+import { adminRoles } from "./seed";
 import {
-  adminRoles,
-  cmsArticles,
-  cmsCorrections,
-  cmsSources,
-  libraryDossiers,
-  libraryFacets,
-} from "./seed";
+  getHomepageConfig,
+  listStoreArticles,
+  listStoreCorrections,
+  listStoreDossiers,
+  listStoreFacets,
+  listStoreSources,
+} from "./store";
 import type {
   CmsArticle,
   CmsCorrection,
@@ -20,30 +22,75 @@ import type {
 
 export * from "./types";
 export * from "./labels";
-export { adminRoles, cmsArticles, cmsCorrections, cmsSources, libraryDossiers, libraryFacets };
+export { adminRoles };
+export {
+  changeArticleStatus,
+  deleteArticle,
+  getHomepageConfig,
+  setHomepageConfig,
+  upsertArticle,
+  upsertDossier,
+  upsertSource,
+} from "./store";
+export {
+  filterDocumentaries,
+  getDocumentaryBySlug,
+  listDocumentaries,
+} from "./documentaries";
 
-/** Articles publiés (front public) */
+export function cmsArticles(): CmsArticle[] {
+  return listStoreArticles();
+}
+
+export function cmsSources(): CmsSource[] {
+  return listStoreSources();
+}
+
+export function libraryDossiers(): LibraryDossier[] {
+  return listStoreDossiers();
+}
+
+export function libraryFacets(): LibraryFacet[] {
+  return listStoreFacets();
+}
+
+function isPubliclyVisible(article: CmsArticle, now = Date.now()): boolean {
+  if (article.isDemo) return false;
+  if (article.status !== "PUBLIE") return false;
+  if (article.scheduledAt && new Date(article.scheduledAt).getTime() > now) {
+    return false;
+  }
+  if (article.publishedAt && new Date(article.publishedAt).getTime() > now) {
+    return false;
+  }
+  return true;
+}
+
 export function listPublishedArticles(): CmsArticle[] {
-  return cmsArticles
-    .filter((a) => a.status === "PUBLIE")
+  return listStoreArticles()
+    .filter((a) => isPubliclyVisible(a))
     .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
 }
 
+export function listJournalArticles(): CmsArticle[] {
+  return listPublishedArticles().filter((a) => !a.institutional);
+}
+
 export function listArticlesByRubric(rubric: RubricSlug): CmsArticle[] {
-  return listPublishedArticles().filter((a) => a.rubricSlug === rubric);
+  return listJournalArticles().filter((a) => a.rubricSlug === rubric);
 }
 
 export function getArticleBySlug(slug: string): CmsArticle | undefined {
-  return cmsArticles.find((a) => a.slug === slug);
+  return listStoreArticles().find((a) => a.slug === slug);
 }
 
 export function getPublishedArticleBySlug(slug: string): CmsArticle | undefined {
   const a = getArticleBySlug(slug);
-  return a?.status === "PUBLIE" ? a : undefined;
+  return a && isPubliclyVisible(a) ? a : undefined;
 }
 
 export function listAllArticlesForAdmin(): CmsArticle[] {
-  return [...cmsArticles].sort((a, b) =>
+  return [...listStoreArticles()].sort((a, b) =>
     b.updatedAt.localeCompare(a.updatedAt),
   );
 }
@@ -56,52 +103,59 @@ export function countArticlesByStatus(): Record<PublicationStatus, number> {
     PUBLIE: 0,
     CORRECTION_NECESSAIRE: 0,
   };
-  for (const a of cmsArticles) base[a.status] += 1;
+  for (const a of listStoreArticles()) base[a.status] += 1;
   return base;
 }
 
 export function listPublicSources(): CmsSource[] {
-  return cmsSources.filter((s) => s.isPublic && !s.isForbidden);
+  return listStoreSources().filter(
+    (s) =>
+      s.isPublic &&
+      !s.isForbidden &&
+      !/\b(démo|demo|placeholder|fictif|fictive)\b/i.test(
+        `${s.name} ${s.description} ${s.country ?? ""}`,
+      ),
+  );
 }
 
 export function listForbiddenSources(): CmsSource[] {
-  return cmsSources.filter((s) => s.isForbidden);
+  return listStoreSources().filter((s) => s.isForbidden);
 }
 
 export function getSourcesByIds(ids: string[]): CmsSource[] {
   return ids
-    .map((id) => cmsSources.find((s) => s.id === id))
+    .map((id) => listStoreSources().find((s) => s.id === id))
     .filter((s): s is CmsSource => Boolean(s));
 }
 
 export function listPublicCorrections(): CmsCorrection[] {
-  return cmsCorrections
+  return listStoreCorrections()
     .filter((c) => c.isPublic)
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
 export function listPublishedDossiers(): LibraryDossier[] {
-  return libraryDossiers.filter((d) => d.status === "PUBLIE");
+  return listStoreDossiers().filter((d) => d.status === "PUBLIE" && !d.isDemo);
 }
 
 export function getDossierBySlug(slug: string): LibraryDossier | undefined {
-  return libraryDossiers.find((d) => d.slug === slug);
+  return listStoreDossiers().find((d) => d.slug === slug);
 }
 
 export function getPublishedDossierBySlug(
   slug: string,
 ): LibraryDossier | undefined {
   const d = getDossierBySlug(slug);
-  return d?.status === "PUBLIE" ? d : undefined;
+  return d?.status === "PUBLIE" && !d.isDemo ? d : undefined;
 }
 
 export function listFacetsByKind(kind: LibraryFacetKind): LibraryFacet[] {
-  return libraryFacets.filter((f) => f.kind === kind);
+  return listStoreFacets().filter((f) => f.kind === kind);
 }
 
 export function getFacetsByIds(ids: string[]): LibraryFacet[] {
   return ids
-    .map((id) => libraryFacets.find((f) => f.id === id))
+    .map((id) => listStoreFacets().find((f) => f.id === id))
     .filter((f): f is LibraryFacet => Boolean(f));
 }
 
@@ -121,10 +175,9 @@ export function filterDossiers(opts: {
     );
   }
   if (opts.facetSlug) {
-    const facet = libraryFacets.find(
+    const facet = listStoreFacets().find(
       (f) =>
-        f.slug === opts.facetSlug &&
-        (!opts.kind || f.kind === opts.kind),
+        f.slug === opts.facetSlug && (!opts.kind || f.kind === opts.kind),
     );
     if (!facet) return [];
     list = list.filter((d) => d.facetIds.includes(facet.id));
@@ -144,9 +197,26 @@ export function dossierHref(dossier: Pick<LibraryDossier, "slug">): string {
   return `/bibliotheque/${dossier.slug}`;
 }
 
+export function documentaryHref(slug: string): string {
+  return `/documentaires/${slug}`;
+}
+
+export function getUneArticle(): CmsArticle | undefined {
+  const { uneArticleId } = getHomepageConfig();
+  const published = listJournalArticles();
+  return published.find((a) => a.id === uneArticleId) ?? published[0];
+}
+
+export function getFeaturedDossier(): LibraryDossier | undefined {
+  const { featuredDossierId } = getHomepageConfig();
+  const published = listPublishedDossiers();
+  return published.find((d) => d.id === featuredDossierId) ?? published[0];
+}
+
 export type SearchHit =
   | { type: "article"; id: string; title: string; dek: string; href: string; meta: string }
   | { type: "dossier"; id: string; title: string; dek: string; href: string; meta: string }
+  | { type: "documentaire"; id: string; title: string; dek: string; href: string; meta: string }
   | { type: "source"; id: string; title: string; dek: string; href: string; meta: string };
 
 export function searchIndex(query: string): SearchHit[] {
@@ -184,7 +254,26 @@ export function searchIndex(query: string): SearchHit[] {
         title: d.title,
         dek: d.summary,
         href: dossierHref(d),
-        meta: "Bibliothèque",
+        meta: "Archives",
+      });
+    }
+  }
+
+  for (const doc of listDocumentaries()) {
+    if (doc.articleSlug && hits.some((h) => h.type === "article" && h.href === `/articles/${doc.articleSlug}`)) {
+      continue;
+    }
+    if (
+      doc.title.toLowerCase().includes(needle) ||
+      doc.synopsis.toLowerCase().includes(needle)
+    ) {
+      hits.push({
+        type: "documentaire",
+        id: doc.id,
+        title: doc.title,
+        dek: doc.synopsis,
+        href: documentaryHref(doc.slug),
+        meta: "Documentaires",
       });
     }
   }

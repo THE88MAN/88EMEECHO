@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { StatusBadge } from "@/components/cms/StatusBadge";
 import { dossierHref, libraryDossiers } from "@/lib/cms";
+import { publicCopy } from "@/lib/public-copy";
 
 export const metadata: Metadata = {
   title: "Admin · Bibliothèque",
@@ -21,15 +22,15 @@ export default function AdminBibliothequePage() {
       </p>
 
       <ul className="mt-10 divide-y divide-anthracite-light border-y border-anthracite-light">
-        {libraryDossiers.map((d) => (
+        {libraryDossiers().map((d) => (
           <li
             key={d.id}
             className="flex flex-wrap items-center justify-between gap-4 py-5"
           >
             <div>
-              <h2 className="font-display text-xl text-parchment">{d.title}</h2>
+              <h2 className="font-display text-xl text-parchment">{publicCopy(d.title)}</h2>
               <p className="mt-1 font-serif text-sm text-parchment/55">
-                {d.summary}
+                {publicCopy(d.summary)}
               </p>
               {d.status === "PUBLIE" && (
                 <Link

@@ -17,9 +17,9 @@ export default function VeilleEtatsPage() {
         Couverture — {AFRICAN_STATES.length} États
       </h1>
       <p className="mt-4 max-w-2xl font-serif text-parchment/70">
-        Veille courante <strong className="text-parchment">francophone</strong>{" "}
-        uniquement (watchLanguages = fr). Sortie publique en français. Les
-        langues non-FR ne sont pas prioritaires pour la couverture courante.
+        Veille sur les sources locales, y compris non francophones. Sortie
+        publique en français. Les Caraïbes et les diasporas font partie de la
+        couverture permanente.
       </p>
 
       <div className="mt-12 space-y-10">

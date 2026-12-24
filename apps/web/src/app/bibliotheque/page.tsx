@@ -8,6 +8,7 @@ import {
   listFacetsByKind,
 } from "@/lib/cms";
 import type { LibraryFacetKind } from "@/lib/cms/types";
+import { publicCopy } from "@/lib/public-copy";
 
 export const metadata: Metadata = {
   title: "Bibliothèque historique",
@@ -42,7 +43,7 @@ export default async function BibliothequePage({ searchParams }: Props) {
   });
 
   return (
-    <div className="bg-ink">
+    <div className="paper text-ink">
       <div className="mx-auto max-w-salle px-[4vw] py-14 md:py-20">
         <p className="section-kicker">Mémoire vivante</p>
         <h1 className="mt-3 font-display text-4xl text-parchment md:text-5xl">
@@ -50,12 +51,12 @@ export default async function BibliothequePage({ searchParams }: Props) {
         </h1>
         <p className="mt-4 max-w-2xl font-serif text-base text-parchment/70 md:text-lg">
           Classement multi-axes — pays, région, siècle, période, personnalité,
-          événement, thématique, type de document. Contenu démo fictif.
+          événement, thématique, type de document.
         </p>
 
         <form
           method="get"
-          className="mt-8 flex flex-wrap items-end gap-3 border border-anthracite-light bg-ink-soft p-4"
+          className="mt-8 flex flex-wrap items-end gap-3 border border-anthracite-light bg-ink p-4"
         >
           <label className="flex flex-col gap-1 font-sans text-[10px] uppercase tracking-[0.16em] text-parchment/50">
             Recherche
@@ -89,9 +90,9 @@ export default async function BibliothequePage({ searchParams }: Props) {
               className="border border-anthracite-light bg-ink px-3 py-2 font-sans text-sm text-parchment outline-none focus:border-gold"
             >
               <option value="">Toutes</option>
-              {(kind ? listFacetsByKind(kind) : libraryFacets).map((f) => (
+              {(kind ? listFacetsByKind(kind) : libraryFacets()).map((f) => (
                 <option key={f.id} value={f.slug}>
-                  {FACET_KIND_FR[f.kind]} · {f.label}
+                  {FACET_KIND_FR[f.kind]} · {publicCopy(f.label)}
                 </option>
               ))}
             </select>
@@ -105,7 +106,7 @@ export default async function BibliothequePage({ searchParams }: Props) {
           {(sp.q || sp.facet || sp.kind) && (
             <Link
               href="/bibliotheque"
-              className="px-3 py-2 font-sans text-[11px] uppercase tracking-[0.16em] text-parchment/50 hover:text-gold"
+              className="px-3 py-2 font-sans text-[11px] uppercase tracking-[0.16em] text-parchment/50 hover:text-terra"
             >
               Réinitialiser
             </Link>
@@ -121,21 +122,21 @@ export default async function BibliothequePage({ searchParams }: Props) {
             dossiers.map((d) => (
               <li
                 key={d.id}
-                className="border border-anthracite-light bg-ink-soft p-6 transition hover:border-gold/40"
+                className="border border-anthracite-light bg-ink p-6 transition hover:border-gold/40"
               >
                 <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-gold/70">
-                  Dossier · démo
+                  Dossier
                 </p>
                 <h2 className="mt-2 font-display text-2xl text-parchment">
                   <Link
                     href={dossierHref(d)}
-                    className="hover:text-gold"
+                    className="hover:text-terra"
                   >
-                    {d.title}
+                    {publicCopy(d.title)}
                   </Link>
                 </h2>
                 <p className="mt-3 font-serif text-sm text-parchment/65">
-                  {d.summary}
+                  {publicCopy(d.summary)}
                 </p>
               </li>
             ))

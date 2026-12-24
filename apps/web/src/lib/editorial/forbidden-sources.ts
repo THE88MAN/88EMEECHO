@@ -13,7 +13,7 @@ export const forbiddenEditorialSources: ForbiddenSource[] =
 /**
  * Indique si une chaîne (URL, nom de média, citation) correspond
  * à une source journalistique interdite comme source éditoriale.
- * Sources : RFI, Le Monde, Jeune Afrique, Nofi (marque entière).
+ * Sources : RFI, Le Monde, Jeune Afrique, AFP, Reuters, BBC, France 24, Nofi (marque entière).
  */
 export function isForbiddenEditorialSource(input: string): boolean {
   const haystack = input.trim().toLowerCase();
