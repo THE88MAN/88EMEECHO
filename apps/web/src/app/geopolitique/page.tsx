@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export default function GeopolitiquePage() {
   const articles = listArticlesByRubric("geopolitique");
   return (
-    <div className="bg-ink">
+    <div className="paper text-ink">
       <PageMasthead
         kicker="Analyses"
         title="Géopolitique"

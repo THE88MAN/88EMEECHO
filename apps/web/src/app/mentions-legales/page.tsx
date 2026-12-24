@@ -6,9 +6,9 @@ export const metadata: Metadata = { title: "Mentions légales" };
 
 export default function MentionsLegalesPage() {
   return (
-    <div className="bg-ink">
+    <div className="paper text-ink">
       <PageMasthead kicker="Informations légales" title="Mentions légales" />
-      <div className="mx-auto max-w-3xl space-y-4 px-[4vw] py-12 font-serif text-ivory/75">
+      <div className="mx-auto max-w-3xl space-y-4 px-[4vw] py-12 font-serif text-ink/75">
         <p>
           Éditeur : {SITE_NAME}. Directeur de la publication : Karamba Gassama.
         </p>

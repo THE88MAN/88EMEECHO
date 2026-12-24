@@ -4,6 +4,7 @@
  */
 
 import { readJsonFile, writeJsonFile } from "@/lib/persist/file-store";
+import { editorialArticles } from "./editorial-articles";
 import {
   cmsArticles as seedArticles,
   cmsCorrections as seedCorrections,
@@ -37,25 +38,66 @@ const FILE = "cms.json";
 const g = globalThis as unknown as { __echoCms?: CmsSnapshot };
 
 function seedSnapshot(): CmsSnapshot {
-  return {
-    articles: structuredClone(seedArticles),
+  return reconcile({
+    articles: [...structuredClone(editorialArticles), ...structuredClone(seedArticles)],
     dossiers: structuredClone(seedDossiers),
     sources: structuredClone(seedSources),
     corrections: structuredClone(seedCorrections),
     facets: structuredClone(seedFacets),
     homepage: {
-      uneArticleId: "art-une",
-      featuredDossierId: "dos-1",
+      uneArticleId: "art-charte",
+      featuredDossierId: null,
     },
-  };
+  });
+}
+
+/** Les contenus sans corps réel restent en base, hors de la une publique. */
+function reconcile(snap: CmsSnapshot): CmsSnapshot {
+  for (const article of snap.articles) {
+    if (article.isDemo && article.status === "PUBLIE") {
+      article.status = "BROUILLON";
+    }
+  }
+  for (const dossier of snap.dossiers) {
+    if (dossier.isDemo && dossier.status === "PUBLIE") {
+      dossier.status = "BROUILLON";
+    }
+  }
+  for (const correction of snap.corrections) {
+    const article = snap.articles.find((a) => a.id === correction.articleId);
+    if (article?.isDemo) correction.isPublic = false;
+  }
+  for (const article of editorialArticles) {
+    const existing = snap.articles.find((a) => a.id === article.id);
+    if (!existing) {
+      snap.articles.unshift(structuredClone(article));
+    } else if (
+      existing.publishedAt &&
+      new Date(existing.publishedAt).getTime() > Date.now()
+    ) {
+      existing.publishedAt = article.publishedAt;
+      existing.updatedAt = article.updatedAt;
+    }
+  }
+  const une = snap.articles.find((a) => a.id === snap.homepage.uneArticleId);
+  if (!une || une.isDemo || une.status !== "PUBLIE") {
+    snap.homepage.uneArticleId = "art-charte";
+  }
+  const featured = snap.dossiers.find(
+    (d) => d.id === snap.homepage.featuredDossierId,
+  );
+  if (!featured || featured.isDemo || featured.status !== "PUBLIE") {
+    snap.homepage.featuredDossierId = null;
+  }
+  return snap;
 }
 
 function load(): CmsSnapshot {
   if (g.__echoCms) return g.__echoCms;
   const fallback = seedSnapshot();
   const stored = readJsonFile<CmsSnapshot | null>(FILE, null);
-  g.__echoCms = stored?.articles?.length ? stored : fallback;
-  if (!stored?.articles?.length) writeJsonFile(FILE, g.__echoCms);
+  g.__echoCms = reconcile(stored?.articles?.length ? stored : fallback);
+  writeJsonFile(FILE, g.__echoCms);
   return g.__echoCms;
 }
 

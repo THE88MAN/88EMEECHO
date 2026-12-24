@@ -166,7 +166,7 @@ Ce texte est **fictif**. Il sert à valider la maquette article Phase 2.
 
 Paragraphes de démonstration pour la lecture mobile et desktop. Aucune source réelle n’est citée comme vérité historique.`,
     rubricSlug: "histoire",
-    status: "PUBLIE",
+    status: "BROUILLON",
     contentLabel: "interpretation_historique",
     readingTimeMin: 8,
     authorName: "Rédaction démo",
@@ -186,7 +186,7 @@ Cartographie fictive des échanges. Aucun fait historique affirmé.
 
 Les hypothèses documentaires restent marquées comme telles.`,
     rubricSlug: "histoire",
-    status: "PUBLIE",
+    status: "BROUILLON",
     contentLabel: "hypothese_documentaire",
     readingTimeMin: 6,
     authorName: "Rédaction démo",
@@ -204,7 +204,7 @@ Les hypothèses documentaires restent marquées comme telles.`,
 
 Mémoires en circulation — structure de page article. Contenu fictif.`,
     rubricSlug: "diasporas",
-    status: "PUBLIE",
+    status: "BROUILLON",
     contentLabel: "interpretation_historique",
     readingTimeMin: 5,
     authorName: "Rédaction démo",
@@ -224,7 +224,7 @@ Mémoires en circulation — structure de page article. Contenu fictif.`,
 2. Déclaration (placeholder)
 3. Analyse étiquetée — jamais une intention inventée.`,
     rubricSlug: "geopolitique",
-    status: "PUBLIE",
+    status: "BROUILLON",
     contentLabel: "analyse_geopolitique",
     readingTimeMin: 7,
     authorName: "Rédaction démo",
@@ -242,7 +242,7 @@ Mémoires en circulation — structure de page article. Contenu fictif.`,
 
 Fonds A, B, C — lacunes notées. Provenance indiquée.`,
     rubricSlug: "archives",
-    status: "PUBLIE",
+    status: "BROUILLON",
     contentLabel: "fait_historique_etabli",
     readingTimeMin: 4,
     authorName: "Rédaction démo",
@@ -260,7 +260,7 @@ Fonds A, B, C — lacunes notées. Provenance indiquée.`,
 
 Structure Actualités. Validation humaine requise avant toute pub réelle.`,
     rubricSlug: "actualites",
-    status: "PUBLIE",
+    status: "BROUILLON",
     contentLabel: "information_contemporaine_verifiee",
     readingTimeMin: 3,
     authorName: "Desk veille démo",
@@ -278,7 +278,7 @@ Structure Actualités. Validation humaine requise avant toute pub réelle.`,
 
 Chapô et corps fictifs pour le player / page documentaire.`,
     rubricSlug: "documentaires",
-    status: "PUBLIE",
+    status: "BROUILLON",
     contentLabel: "interpretation_historique",
     readingTimeMin: 12,
     authorName: "Studio démo",
@@ -371,7 +371,7 @@ export const libraryDossiers: LibraryDossier[] = [
 - vidéos.
 
 Tout le contenu est **placeholder**.`,
-    status: "PUBLIE",
+    status: "BROUILLON",
     facetIds: ["f-ao", "f-sn", "f-20", "f-mem", "f-arch", "f-fonds"],
     timeline: [
       {
@@ -453,7 +453,7 @@ Tout le contenu est **placeholder**.`,
       "Second dossier fictif — thématique mémoires / personnalités.",
     presentation:
       "Présentation courte pour tester filtres pays / thématique / personnalité.",
-    status: "PUBLIE",
+    status: "BROUILLON",
     facetIds: ["f-gh", "f-ao", "f-fig", "f-mem", "f-ind"],
     timeline: [
       {
@@ -514,7 +514,7 @@ export const cmsCorrections: CmsCorrection[] = [
     summary: "Précision de libellé sur une formulation ambiguë (démo).",
     body: "Correction publique fictive : le passage X a été reformulé pour distinguer fait et analyse. Aucun contenu réel modifié.",
     publishedAt: "2026-11-21T21:00:00Z",
-    isPublic: true,
+    isPublic: false,
   },
   {
     id: "corr-2",
@@ -524,7 +524,7 @@ export const cmsCorrections: CmsCorrection[] = [
     summary: "Ajout d’un étiquetage « analyse » manquant (démo).",
     body: "Historique public — démonstration de transparence éditoriale.",
     publishedAt: "2026-11-16T09:30:00Z",
-    isPublic: true,
+    isPublic: false,
   },
 ];
 

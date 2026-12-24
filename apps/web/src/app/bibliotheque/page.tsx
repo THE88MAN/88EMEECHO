@@ -43,7 +43,7 @@ export default async function BibliothequePage({ searchParams }: Props) {
   });
 
   return (
-    <div className="bg-ink">
+    <div className="paper text-ink">
       <div className="mx-auto max-w-salle px-[4vw] py-14 md:py-20">
         <p className="section-kicker">Mémoire vivante</p>
         <h1 className="mt-3 font-display text-4xl text-parchment md:text-5xl">
@@ -56,7 +56,7 @@ export default async function BibliothequePage({ searchParams }: Props) {
 
         <form
           method="get"
-          className="mt-8 flex flex-wrap items-end gap-3 border border-anthracite-light bg-ink-soft p-4"
+          className="mt-8 flex flex-wrap items-end gap-3 border border-anthracite-light bg-ink p-4"
         >
           <label className="flex flex-col gap-1 font-sans text-[10px] uppercase tracking-[0.16em] text-parchment/50">
             Recherche
@@ -106,7 +106,7 @@ export default async function BibliothequePage({ searchParams }: Props) {
           {(sp.q || sp.facet || sp.kind) && (
             <Link
               href="/bibliotheque"
-              className="px-3 py-2 font-sans text-[11px] uppercase tracking-[0.16em] text-parchment/50 hover:text-gold"
+              className="px-3 py-2 font-sans text-[11px] uppercase tracking-[0.16em] text-parchment/50 hover:text-terra"
             >
               Réinitialiser
             </Link>
@@ -122,7 +122,7 @@ export default async function BibliothequePage({ searchParams }: Props) {
             dossiers.map((d) => (
               <li
                 key={d.id}
-                className="border border-anthracite-light bg-ink-soft p-6 transition hover:border-gold/40"
+                className="border border-anthracite-light bg-ink p-6 transition hover:border-gold/40"
               >
                 <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-gold/70">
                   Dossier
@@ -130,7 +130,7 @@ export default async function BibliothequePage({ searchParams }: Props) {
                 <h2 className="mt-2 font-display text-2xl text-parchment">
                   <Link
                     href={dossierHref(d)}
-                    className="hover:text-gold"
+                    className="hover:text-terra"
                   >
                     {publicCopy(d.title)}
                   </Link>

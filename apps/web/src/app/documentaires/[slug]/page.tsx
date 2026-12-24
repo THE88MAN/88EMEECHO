@@ -29,14 +29,14 @@ export default async function DocumentairePage({ params }: Props) {
   const related = listDocumentaries().filter((d) => d.slug !== doc.slug).slice(0, 3);
 
   return (
-    <article className="bg-ink">
+    <article className="paper text-ink">
       <PageMasthead
         kicker="Documentaire"
         title={publicCopy(doc.title)}
         dek={publicCopy(doc.synopsis)}
       />
       <div className="mx-auto max-w-3xl px-[4vw] py-12">
-        <p className="font-sans text-[11px] uppercase tracking-[0.16em] text-ivory/50">
+        <p className="font-sans text-[11px] uppercase tracking-[0.16em] text-ink/50">
           {doc.theme}
           {doc.publishedAt ? ` · ${formatDateFr(doc.publishedAt)}` : ""}
           {doc.season ? ` · ${doc.season}` : ""}
@@ -44,7 +44,7 @@ export default async function DocumentairePage({ params }: Props) {
         </p>
 
         {doc.youtubeId ? (
-          <div className="mt-8 aspect-video overflow-hidden border border-ivory/10">
+          <div className="mt-8 aspect-video overflow-hidden border border-ink/15">
             <iframe
               title={publicCopy(doc.title)}
               src={`https://www.youtube-nocookie.com/embed/${doc.youtubeId}`}
@@ -54,8 +54,8 @@ export default async function DocumentairePage({ params }: Props) {
             />
           </div>
         ) : (
-          <div className="mt-8 border border-ivory/15 bg-ink-soft p-6">
-            <p className="font-serif text-ivory/75">
+          <div className="mt-8 border border-ivory/15 bg-[#f7f0e2] p-6">
+            <p className="font-serif text-ink/75">
               Aucun lien vidéo public n’est associé à cette production dans le
               projet. Le lecteur n’est pas affiché.
             </p>
@@ -71,9 +71,9 @@ export default async function DocumentairePage({ params }: Props) {
         ) : null}
 
         {sources.length > 0 && (
-          <section className="mt-10 border-t border-ivory/10 pt-6">
+          <section className="mt-10 border-t border-ink/15 pt-6">
             <h2 className="section-kicker">Sources</h2>
-            <ul className="mt-3 space-y-2 font-serif text-sm text-ivory/70">
+            <ul className="mt-3 space-y-2 font-serif text-sm text-ink/70">
               {sources.map((s) => (
                 <li key={s.id}>{publicCopy(s.name)}</li>
               ))}
@@ -87,7 +87,7 @@ export default async function DocumentairePage({ params }: Props) {
             <ul className="mt-3 space-y-2">
               {related.map((d) => (
                 <li key={d.id}>
-                  <Link href={documentaryHref(d.slug)} className="text-ivory hover:text-gold">
+                  <Link href={documentaryHref(d.slug)} className="text-ink hover:text-terra">
                     {publicCopy(d.title)}
                   </Link>
                 </li>

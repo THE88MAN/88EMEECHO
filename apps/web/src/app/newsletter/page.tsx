@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Newsletter" };
 
 export default function NewsletterPage() {
   return (
-    <div className="bg-ink">
+    <div className="paper text-ink">
       <PageMasthead
         kicker="S’abonner"
         title="Newsletter"
@@ -15,7 +15,7 @@ export default function NewsletterPage() {
       />
       <div className="mx-auto max-w-3xl px-[4vw] py-12">
         <NewsletterForm source="newsletter-page" />
-        <p className="mt-8 font-serif text-sm text-ivory/55">
+        <p className="mt-8 font-serif text-sm text-ink/55">
           <Link href="/feed.xml" className="text-gold hover:underline">
             Flux RSS
           </Link>

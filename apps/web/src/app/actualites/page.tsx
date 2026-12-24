@@ -45,7 +45,7 @@ export default async function ActualitesPage({ searchParams }: Props) {
   }
 
   return (
-    <div className="bg-ink">
+    <div className="paper text-ink">
       <PageMasthead
         kicker="Rédaction numérique"
         title="Actualités"
@@ -53,29 +53,29 @@ export default async function ActualitesPage({ searchParams }: Props) {
       />
       <div className="mx-auto max-w-salle px-[4vw] py-12">
         {une ? (
-          <section className="border border-gold/30 bg-ink-soft p-6 md:p-10">
+          <section className="border border-gold/30 bg-[#f7f0e2] p-6 md:p-10">
             <p className="section-kicker">La une</p>
-            <h2 className="mt-3 font-condensed text-4xl uppercase text-ivory md:text-6xl">
+            <h2 className="mt-3 font-condensed text-4xl uppercase text-ink md:text-6xl">
               <Link href={`/articles/${une.slug}`}>{publicCopy(une.title)}</Link>
             </h2>
-            <p className="mt-4 max-w-2xl font-serif text-ivory/70">
+            <p className="mt-4 max-w-2xl font-serif text-ink/70">
               {publicCopy(une.dek)}
             </p>
           </section>
         ) : (
-          <p className="font-serif text-ivory/65">
+          <p className="font-serif text-ink/65">
             Aucune actualité validée n’est publiée. La rédaction n’invente pas
             d’événement pour remplir la une.
           </p>
         )}
 
         <form className="mt-10 flex flex-wrap gap-3" method="get">
-          <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ivory/55">
+          <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ink/55">
             Catégorie
             <select
               name="categorie"
               defaultValue={sp.categorie ?? ""}
-              className="mt-1 block border border-ivory/20 bg-ink-soft px-3 py-2 text-sm text-ivory"
+              className="mt-1 block border border-ink/20 bg-[#f7f0e2] px-3 py-2 text-sm text-ink"
             >
               <option value="">Toutes</option>
               {actualiteCategories.map((c) => (
@@ -85,29 +85,29 @@ export default async function ActualitesPage({ searchParams }: Props) {
               ))}
             </select>
           </label>
-          <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ivory/55">
+          <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ink/55">
             Pays
             <input
               name="pays"
               defaultValue={sp.pays ?? ""}
-              className="mt-1 block border border-ivory/20 bg-ink-soft px-3 py-2 text-sm text-ivory"
+              className="mt-1 block border border-ink/20 bg-[#f7f0e2] px-3 py-2 text-sm text-ink"
             />
           </label>
-          <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ivory/55">
+          <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ink/55">
             Région
             <input
               name="region"
               defaultValue={sp.region ?? ""}
-              className="mt-1 block border border-ivory/20 bg-ink-soft px-3 py-2 text-sm text-ivory"
+              className="mt-1 block border border-ink/20 bg-[#f7f0e2] px-3 py-2 text-sm text-ink"
             />
           </label>
-          <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ivory/55">
+          <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ink/55">
             Date
             <input
               type="date"
               name="date"
               defaultValue={sp.date ?? ""}
-              className="mt-1 block border border-ivory/20 bg-ink-soft px-3 py-2 text-sm text-ivory"
+              className="mt-1 block border border-ink/20 bg-[#f7f0e2] px-3 py-2 text-sm text-ink"
             />
           </label>
           <button type="submit" className="btn-gold self-end">
@@ -116,11 +116,11 @@ export default async function ActualitesPage({ searchParams }: Props) {
         </form>
 
         <section className="mt-12">
-          <h2 className="font-condensed text-4xl uppercase text-ivory">
+          <h2 className="font-condensed text-4xl uppercase text-ink">
             Dernières informations
           </h2>
           {items.length === 0 ? (
-            <p className="mt-6 font-serif text-ivory/60">
+            <p className="mt-6 font-serif text-ink/60">
               Aucune information publiée ne correspond à ces filtres.
             </p>
           ) : (

@@ -5,9 +5,9 @@ export const metadata: Metadata = { title: "Confidentialité" };
 
 export default function ConfidentialitePage() {
   return (
-    <div className="bg-ink">
+    <div className="paper text-ink">
       <PageMasthead kicker="Données" title="Confidentialité" />
-      <div className="mx-auto max-w-3xl space-y-4 px-[4vw] py-12 font-serif text-ivory/75">
+      <div className="mx-auto max-w-3xl space-y-4 px-[4vw] py-12 font-serif text-ink/75">
         <p>
           Les adresses de newsletter et les messages envoyés via Rejoindre sont
           enregistrés pour la rédaction. Ils ne sont pas revendus.

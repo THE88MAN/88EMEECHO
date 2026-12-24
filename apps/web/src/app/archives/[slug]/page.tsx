@@ -29,14 +29,14 @@ export default async function ArchiveDossierPage({ params }: Props) {
   );
 
   return (
-    <article className="bg-ink">
+    <article className="paper text-ink">
       <PageMasthead
         kicker="Dossier d’archives"
         title={publicCopy(dossier.title)}
         dek={publicCopy(dossier.summary)}
       />
       <div className="mx-auto max-w-3xl px-[4vw] py-12">
-        <div className="space-y-4 font-serif text-ivory/80">
+        <div className="space-y-4 font-serif text-ink/80">
           {publicCopy(dossier.presentation)
             .split(/\n\n+/)
             .map((p) => (
@@ -52,10 +52,10 @@ export default async function ArchiveDossierPage({ params }: Props) {
                 <p className="font-sans text-[11px] uppercase tracking-[0.16em] text-gold">
                   {publicCopy(ev.eventDate)}
                 </p>
-                <p className="font-display text-xl text-ivory">
+                <p className="font-display text-xl text-ink">
                   {publicCopy(ev.title)}
                 </p>
-                <p className="font-serif text-sm text-ivory/65">
+                <p className="font-serif text-sm text-ink/65">
                   {publicCopy(ev.body)}
                 </p>
               </li>
@@ -67,17 +67,17 @@ export default async function ArchiveDossierPage({ params }: Props) {
           <h2 className="section-kicker">Pièces</h2>
           <ul className="mt-4 space-y-4">
             {dossier.assets.map((asset) => (
-              <li key={asset.id} className="border border-ivory/10 p-4">
+              <li key={asset.id} className="border border-ink/15 p-4">
                 <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-gold">
                   {asset.kind}
                 </p>
-                <h3 className="mt-1 font-display text-xl text-ivory">
+                <h3 className="mt-1 font-display text-xl text-ink">
                   {publicCopy(asset.title)}
                 </h3>
-                <p className="mt-2 font-serif text-sm text-ivory/65">
+                <p className="mt-2 font-serif text-sm text-ink/65">
                   {publicCopy(asset.caption)}
                 </p>
-                <p className="mt-1 font-serif text-xs text-ivory/45">
+                <p className="mt-1 font-serif text-xs text-ink/45">
                   Origine : {publicCopy(asset.provenance)}
                 </p>
                 {asset.isAiReconstitution ? (
@@ -86,7 +86,7 @@ export default async function ArchiveDossierPage({ params }: Props) {
                     artificielle.
                   </p>
                 ) : (
-                  <p className="mt-2 text-xs text-ivory/40">
+                  <p className="mt-2 text-xs text-ink/40">
                     Conditions de réutilisation : non renseignées dans le fonds
                     actuel.
                   </p>
@@ -98,7 +98,7 @@ export default async function ArchiveDossierPage({ params }: Props) {
 
         <section className="mt-12">
           <h2 className="section-kicker">Bibliographie</h2>
-          <ul className="mt-3 space-y-2 font-serif text-sm text-ivory/70">
+          <ul className="mt-3 space-y-2 font-serif text-sm text-ink/70">
             {dossier.biblio.map((b) => (
               <li key={b.id}>{publicCopy(b.citation)}</li>
             ))}
@@ -108,7 +108,7 @@ export default async function ArchiveDossierPage({ params }: Props) {
         {sources.length > 0 && (
           <section className="mt-10">
             <h2 className="section-kicker">Sources</h2>
-            <ul className="mt-3 space-y-2 font-serif text-sm text-ivory/70">
+            <ul className="mt-3 space-y-2 font-serif text-sm text-ink/70">
               {sources.map((s) => (
                 <li key={s.id}>{publicCopy(s.name)}</li>
               ))}

@@ -12,9 +12,9 @@ export default function ChartePage() {
   );
 
   return (
-    <div className="bg-ink">
+    <div className="paper text-ink">
       <PageMasthead kicker="Document fondateur" title="Charte éditoriale" />
-      <div className="mx-auto max-w-3xl whitespace-pre-wrap px-[4vw] py-12 font-serif text-sm leading-relaxed text-ivory/80">
+      <div className="mx-auto max-w-3xl whitespace-pre-wrap px-[4vw] py-12 font-serif text-sm leading-relaxed text-ink/80">
         {text}
       </div>
     </div>

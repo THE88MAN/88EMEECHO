@@ -50,7 +50,7 @@ export default async function DossierPage({ params }: Props) {
   const path = `/bibliotheque/${dossier.slug}`;
 
   return (
-    <div className="bg-ink">
+    <div className="paper text-ink">
       <SeoJsonLd
         data={breadcrumbJsonLd([
           { name: "Accueil", path: "/" },
@@ -72,7 +72,7 @@ export default async function DossierPage({ params }: Props) {
               <li key={f.id}>
                 <Link
                   href={`/bibliotheque?kind=${f.kind}&facet=${f.slug}`}
-                  className="border border-anthracite-light px-2.5 py-1 font-sans text-[10px] uppercase tracking-[0.14em] text-parchment/70 hover:border-gold hover:text-gold"
+                  className="border border-anthracite-light px-2.5 py-1 font-sans text-[10px] uppercase tracking-[0.14em] text-parchment/70 hover:border-gold hover:text-terra"
                 >
                   {FACET_KIND_FR[f.kind]} · {publicCopy(f.label)}
                 </Link>
@@ -124,8 +124,8 @@ export default async function DossierPage({ params }: Props) {
                     key={a.id}
                     className={`border p-4 ${
                       a.isAiReconstitution
-                        ? "border-crimson bg-ink-soft"
-                        : "border-anthracite-light bg-ink-soft"
+                        ? "border-crimson bg-[#f7f0e2]"
+                        : "border-anthracite-light bg-[#f7f0e2]"
                     }`}
                   >
                     <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-gold/70">
@@ -175,7 +175,7 @@ export default async function DossierPage({ params }: Props) {
                   <li key={a.id} className="py-4">
                     <Link
                       href={articleHref(a)}
-                      className="font-display text-lg text-parchment hover:text-gold"
+                      className="font-display text-lg text-parchment hover:text-terra"
                     >
                       {publicCopy(a.title)}
                     </Link>
@@ -196,7 +196,7 @@ export default async function DossierPage({ params }: Props) {
                   <li key={t}>
                     <Link
                       href="/documentaires"
-                      className="font-serif text-parchment/80 hover:text-gold"
+                      className="font-serif text-parchment/80 hover:text-terra"
                     >
                       {publicCopy(t)}
                     </Link>
@@ -221,7 +221,7 @@ export default async function DossierPage({ params }: Props) {
             </ul>
             <Link
               href="/sources"
-              className="mt-4 inline-block font-sans text-[10px] uppercase tracking-[0.16em] text-parchment/45 hover:text-gold"
+              className="mt-4 inline-block font-sans text-[10px] uppercase tracking-[0.16em] text-parchment/45 hover:text-terra"
             >
               Catalogue →
             </Link>

@@ -56,12 +56,17 @@ function fromArticle(article: CmsArticle): Documentary {
 
 export function listDocumentaries(): Documentary[] {
   const fromCms = listStoreArticles()
-    .filter((a) => a.rubricSlug === "documentaires" && a.status === "PUBLIE")
+    .filter(
+      (a) =>
+        a.rubricSlug === "documentaires" &&
+        a.status === "PUBLIE" &&
+        !a.isDemo,
+    )
     .map(fromArticle);
 
   const extras: Documentary[] = [];
   for (const dossier of listStoreDossiers()) {
-    if (dossier.status !== "PUBLIE") continue;
+    if (dossier.status !== "PUBLIE" || dossier.isDemo) continue;
     for (const title of dossier.videoTitles) {
       const slug = slugify(title);
       if (fromCms.some((d) => d.slug === slug) || extras.some((d) => d.slug === slug)) {

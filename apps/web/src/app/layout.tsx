@@ -114,7 +114,7 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body
-        className={`${display.variable} ${condensed.variable} ${carton.variable} ${sans.variable} ${serif.variable} ${oswald.variable} min-h-screen bg-ink text-ivory antialiased`}
+        className={`${display.variable} ${condensed.variable} ${carton.variable} ${sans.variable} ${serif.variable} ${oswald.variable} min-h-screen bg-ivory text-ink antialiased`}
       >
         <SeoJsonLd data={organizationJsonLd()} />
         <PublicChrome header={<SiteHeader />} footer={<SiteFooter />}>

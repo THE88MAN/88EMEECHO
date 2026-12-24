@@ -47,7 +47,7 @@ export function NewsletterForm({
         {pending ? "Enregistrement…" : "S’abonner gratuitement"}
       </button>
       {msg && (
-        <p className={`font-serif text-xs ${ok ? "text-ivory/70" : "text-terra"}`}>
+        <p className={`font-serif text-xs ${ok ? "text-gold" : "text-terra"}`}>
           {msg}
         </p>
       )}

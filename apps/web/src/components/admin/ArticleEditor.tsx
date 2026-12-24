@@ -17,7 +17,7 @@ export function ArticleEditor({ article }: { article?: CmsArticle }) {
   const router = useRouter();
   const [msg, setMsg] = useState<string | null>(null);
   const [form, setForm] = useState({
-    title: article?.title ?? "",
+    title: article?.title ? article.title.replace(/\s*\((?:démo|demo|placeholder|fictif|fictive)\)/gi, "").trim() : "",
     slug: article?.slug ?? "",
     dek: article?.dek ?? "",
     body: article?.body ?? "",

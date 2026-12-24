@@ -27,7 +27,7 @@ export default async function DocumentairesPage({ searchParams }: Props) {
   const themes = [...new Set(docs.map((d) => d.theme))];
 
   return (
-    <div className="bg-ink">
+    <div className="paper text-ink">
       <PageMasthead
         kicker="Bibliothèque audiovisuelle"
         title="Documentaires"
@@ -35,12 +35,12 @@ export default async function DocumentairesPage({ searchParams }: Props) {
       />
       <div className="mx-auto max-w-salle px-[4vw] py-12">
         <form className="flex flex-wrap gap-3" method="get">
-          <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ivory/60">
+          <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ink/60">
             Thématique
             <select
               name="theme"
               defaultValue={sp.theme ?? ""}
-              className="mt-1 block border border-ivory/20 bg-ink-soft px-3 py-2 text-sm text-ivory"
+              className="mt-1 block border border-ink/20 bg-[#f7f0e2] px-3 py-2 text-sm text-ink"
             >
               <option value="">Toutes</option>
               {themes.map((t) => (
@@ -50,20 +50,20 @@ export default async function DocumentairesPage({ searchParams }: Props) {
               ))}
             </select>
           </label>
-          <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ivory/60">
+          <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ink/60">
             Pays
             <input
               name="pays"
               defaultValue={sp.pays ?? ""}
-              className="mt-1 block border border-ivory/20 bg-ink-soft px-3 py-2 text-sm text-ivory"
+              className="mt-1 block border border-ink/20 bg-[#f7f0e2] px-3 py-2 text-sm text-ink"
             />
           </label>
-          <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ivory/60">
+          <label className="font-sans text-[11px] uppercase tracking-[0.14em] text-ink/60">
             Période
             <input
               name="periode"
               defaultValue={sp.periode ?? ""}
-              className="mt-1 block border border-ivory/20 bg-ink-soft px-3 py-2 text-sm text-ivory"
+              className="mt-1 block border border-ink/20 bg-[#f7f0e2] px-3 py-2 text-sm text-ink"
             />
           </label>
           <button type="submit" className="btn-gold self-end">
@@ -74,7 +74,7 @@ export default async function DocumentairesPage({ searchParams }: Props) {
         {featured ? (
           <Link
             href={documentaryHref(featured.slug)}
-            className="card-lift mt-10 block border border-gold/30 bg-ink-soft p-6 md:p-10"
+            className="card-lift mt-10 block border border-gold/30 bg-ink p-6 md:p-10"
           >
             <p className="section-kicker">Documentaire à la une</p>
             <h2 className="mt-3 font-condensed text-4xl uppercase text-ivory md:text-6xl">
@@ -85,8 +85,8 @@ export default async function DocumentairesPage({ searchParams }: Props) {
             </p>
           </Link>
         ) : (
-          <p className="mt-10 font-serif text-ivory/60">
-            Aucun documentaire publié pour ces filtres.
+          <p className="mt-10 font-serif text-ink/60">
+            Aucun documentaire au synopsis réel n’est publié. Aucun lien YouTube n’existe dans le projet.
           </p>
         )}
 
@@ -95,17 +95,17 @@ export default async function DocumentairesPage({ searchParams }: Props) {
             <Link
               key={doc.id}
               href={documentaryHref(doc.slug)}
-              className="card-lift border border-ivory/10 p-4"
+              className="card-lift border border-ink/15 p-4"
             >
               <div className="mb-4 h-36 bg-gradient-to-br from-indigo/40 to-terra/30" />
               <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-gold">
                 {doc.theme}
                 {doc.season ? ` · ${doc.season}` : ""}
               </p>
-              <h3 className="mt-2 font-display text-2xl text-ivory">
+              <h3 className="mt-2 font-display text-2xl text-ink">
                 {publicCopy(doc.title)}
               </h3>
-              <p className="mt-2 font-serif text-sm text-ivory/60">
+              <p className="mt-2 font-serif text-sm text-ink/60">
                 {publicCopy(doc.synopsis)}
               </p>
             </Link>

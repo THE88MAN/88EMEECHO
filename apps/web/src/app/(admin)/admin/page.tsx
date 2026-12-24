@@ -10,6 +10,7 @@ import {
 } from "@/lib/cms";
 import { listSubscribers } from "@/lib/distribution";
 import { listForbiddenSourceNames } from "@/lib/editorial";
+import { publicCopy } from "@/lib/public-copy";
 import { listInquiries } from "@/lib/inquiries/store";
 import type { PublicationStatus } from "@/lib/cms/types";
 
@@ -85,7 +86,7 @@ export default function AdminDashboardPage() {
           {articles.slice(0, 8).map((a) => (
             <li key={a.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
               <Link href={`/admin/articles/${a.id}`} className="font-display text-lg text-ivory hover:text-gold">
-                {a.title}
+                {publicCopy(a.title)}
               </Link>
               <StatusBadge status={a.status} />
             </li>

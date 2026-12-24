@@ -55,6 +55,7 @@ export function libraryFacets(): LibraryFacet[] {
 }
 
 function isPubliclyVisible(article: CmsArticle, now = Date.now()): boolean {
+  if (article.isDemo) return false;
   if (article.status !== "PUBLIE") return false;
   if (article.scheduledAt && new Date(article.scheduledAt).getTime() > now) {
     return false;
@@ -103,7 +104,14 @@ export function countArticlesByStatus(): Record<PublicationStatus, number> {
 }
 
 export function listPublicSources(): CmsSource[] {
-  return listStoreSources().filter((s) => s.isPublic && !s.isForbidden);
+  return listStoreSources().filter(
+    (s) =>
+      s.isPublic &&
+      !s.isForbidden &&
+      !/\b(démo|demo|placeholder|fictif|fictive)\b/i.test(
+        `${s.name} ${s.description} ${s.country ?? ""}`,
+      ),
+  );
 }
 
 export function listForbiddenSources(): CmsSource[] {
@@ -123,7 +131,7 @@ export function listPublicCorrections(): CmsCorrection[] {
 }
 
 export function listPublishedDossiers(): LibraryDossier[] {
-  return listStoreDossiers().filter((d) => d.status === "PUBLIE");
+  return listStoreDossiers().filter((d) => d.status === "PUBLIE" && !d.isDemo);
 }
 
 export function getDossierBySlug(slug: string): LibraryDossier | undefined {
@@ -134,7 +142,7 @@ export function getPublishedDossierBySlug(
   slug: string,
 ): LibraryDossier | undefined {
   const d = getDossierBySlug(slug);
-  return d?.status === "PUBLIE" ? d : undefined;
+  return d?.status === "PUBLIE" && !d.isDemo ? d : undefined;
 }
 
 export function listFacetsByKind(kind: LibraryFacetKind): LibraryFacet[] {

@@ -66,7 +66,7 @@ export function InquiryForm({
         {pending ? "Enregistrement…" : submitLabel}
       </button>
       {msg ? (
-        <p className={`font-serif text-xs ${ok ? "text-ivory/70" : "text-terra"}`}>
+        <p className={`font-serif text-xs ${ok ? "text-ink/70" : "text-terra"}`}>
           {msg}
         </p>
       ) : null}

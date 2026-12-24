@@ -17,8 +17,8 @@ html {
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
+  color: #0b0907;
+  background: #f2e8d5;
   font-family: var(--font-serif), Georgia, serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -54,6 +54,11 @@ body {
 
   .section-kicker {
     @apply font-sans text-[11px] uppercase tracking-[0.28em] text-gold;
+  }
+
+  .paper .section-kicker,
+  .paper .text-gold {
+    color: #8a3a12;
   }
 
   .salle-pad {

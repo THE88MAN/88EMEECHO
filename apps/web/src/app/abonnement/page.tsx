@@ -6,14 +6,14 @@ export const metadata: Metadata = { title: "Soutenir" };
 
 export default function AbonnementPage() {
   return (
-    <div className="bg-ink">
+    <div className="paper text-ink">
       <PageMasthead
         kicker="Soutien"
         title="Soutenir le média"
         dek="Aucun paiement n’est ouvert. Le parcours reste honnête."
       />
       <div className="mx-auto max-w-3xl px-[4vw] py-12">
-        <p className="font-serif text-ivory/75">
+        <p className="font-serif text-ink/75">
           La lecture du journal est libre. Pour signaler une intention de
           soutien, utilisez le formulaire Rejoindre — aucun prélèvement n’est
           effectué.

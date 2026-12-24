@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ContentLabelBadge } from "@/components/cms/ContentLabelBadge";
 import { StatusBadge } from "@/components/cms/StatusBadge";
 import { listAllArticlesForAdmin, rubricTitle } from "@/lib/cms";
+import { publicCopy } from "@/lib/public-copy";
 
 export const metadata: Metadata = {
   title: "Admin · Articles",
@@ -26,10 +27,10 @@ export default function AdminArticlesPage() {
           <li key={a.id} className="py-6">
             <ContentLabelBadge label={a.contentLabel} />
             <h2 className="mt-2 font-display text-xl text-ivory">
-              <Link href={`/admin/articles/${a.id}`}>{a.title}</Link>
+              <Link href={`/admin/articles/${a.id}`}>{publicCopy(a.title)}</Link>
             </h2>
             <p className="mt-1 font-sans text-[10px] uppercase tracking-wider text-ivory/40">
-              {rubricTitle(a.rubricSlug)} · /articles/{a.slug}
+              {rubricTitle(a.rubricSlug)} · /articles/{publicCopy(a.slug.replace(/-/g, " ")).replace(/ /g, "-")}
             </p>
             <div className="mt-2">
               <StatusBadge status={a.status} />

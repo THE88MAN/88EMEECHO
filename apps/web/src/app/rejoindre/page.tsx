@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function RejoindrePage() {
   return (
-    <div className="bg-ink">
+    <div className="paper text-ink">
       <PageMasthead
         kicker="Communauté"
         title="Rejoindre l’Écho"
@@ -19,8 +19,8 @@ export default function RejoindrePage() {
       />
       <div className="mx-auto max-w-3xl space-y-14 px-[4vw] py-12">
         <section>
-          <h2 className="font-display text-2xl text-ivory">Newsletter gratuite</h2>
-          <p className="mt-2 font-serif text-ivory/70">
+          <h2 className="font-display text-2xl text-ink">Newsletter gratuite</h2>
+          <p className="mt-2 font-serif text-ink/70">
             L’adresse est enregistrée. Aucun e-mail n’est envoyé tant que la
             messagerie n’est pas branchée.
           </p>
@@ -28,8 +28,8 @@ export default function RejoindrePage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl text-ivory">Soutenir le média</h2>
-          <p className="mt-2 font-serif text-ivory/70">
+          <h2 className="font-display text-2xl text-ink">Soutenir le média</h2>
+          <p className="mt-2 font-serif text-ink/70">
             Aucun paiement n’est ouvert. Vous pouvez laisser une intention de
             soutien ; elle sera conservée pour la rédaction, sans prélèvement.
           </p>
@@ -37,26 +37,26 @@ export default function RejoindrePage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl text-ivory">Devenir partenaire</h2>
+          <h2 className="font-display text-2xl text-ink">Devenir partenaire</h2>
           <InquiryForm kind="partenaire" submitLabel="Proposer un partenariat" />
         </section>
 
         <section>
-          <h2 className="font-display text-2xl text-ivory">
+          <h2 className="font-display text-2xl text-ink">
             Proposer un témoignage
           </h2>
           <InquiryForm kind="temoignage" submitLabel="Envoyer le témoignage" />
         </section>
 
         <section>
-          <h2 className="font-display text-2xl text-ivory">
+          <h2 className="font-display text-2xl text-ink">
             Proposer une piste documentaire
           </h2>
           <InquiryForm kind="piste" submitLabel="Envoyer la piste" />
         </section>
 
         <section>
-          <h2 className="font-display text-2xl text-ivory">
+          <h2 className="font-display text-2xl text-ink">
             Contacter la rédaction
           </h2>
           <InquiryForm kind="contact" submitLabel="Envoyer le message" />

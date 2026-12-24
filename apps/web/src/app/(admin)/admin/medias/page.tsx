@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { documentaryHref, listDocumentaries, listPublishedDossiers } from "@/lib/cms";
+import { documentaryHref, listAllArticlesForAdmin, libraryDossiers } from "@/lib/cms";
+import { publicCopy } from "@/lib/public-copy";
 
 export const metadata: Metadata = {
   title: "Admin · Médias",
@@ -9,8 +10,8 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default function AdminMediaPage() {
-  const docs = listDocumentaries();
-  const assets = listPublishedDossiers().flatMap((d) => d.assets);
+  const docs = listAllArticlesForAdmin().filter((a) => a.rubricSlug === "documentaires");
+  const assets = libraryDossiers().flatMap((d) => d.assets);
   return (
     <div className="mx-auto max-w-salle px-[4vw] py-14">
       <h1 className="font-display text-4xl text-ivory">Médias et vidéos</h1>
@@ -21,7 +22,7 @@ export default function AdminMediaPage() {
         {docs.map((d) => (
           <li key={d.id} className="border border-ivory/10 p-4">
             <Link href={documentaryHref(d.slug)} className="text-ivory hover:text-gold">
-              {d.title}
+              {publicCopy(d.title)}
             </Link>
             <p className="mt-1 font-sans text-[10px] uppercase tracking-[0.14em] text-ivory/45">
               {d.youtubeId ? `YouTube ${d.youtubeId}` : "Pas de lien YouTube"}
@@ -33,7 +34,7 @@ export default function AdminMediaPage() {
       <ul className="mt-4 space-y-2 font-serif text-sm text-ivory/70">
         {assets.map((a) => (
           <li key={a.id}>
-            {a.title} · {a.kind}
+            {publicCopy(a.title)} · {a.kind}
             {a.isAiReconstitution
               ? " · Reconstitution historique générée par intelligence artificielle."
               : ""}

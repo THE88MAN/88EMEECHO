@@ -20,7 +20,11 @@ export const dynamic = "force-dynamic";
 
 export default function HomePage() {
   const une = getUneArticle();
-  const latest = listPublishedArticles().slice(0, 3);
+  const published = listPublishedArticles();
+  const latest = [
+    ...(une ? [une] : []),
+    ...published.filter((article) => article.id !== une?.id),
+  ].slice(0, 3);
   const docs = listDocumentaries().slice(0, 3);
   const dossier = getFeaturedDossier();
   const archives = listPublishedDossiers();
@@ -104,42 +108,49 @@ export default function HomePage() {
             {latest.map((article) => (
               <ArticleCard key={article.id} article={article} tone="paper" />
             ))}
+            {latest.length === 0 ? (
+              <p className="font-serif text-ink/70">
+                Aucun article au corps réel n’est publié pour le moment.
+              </p>
+            ) : null}
           </div>
         </div>
       </section>
 
-      <section className="bg-ink">
+      <section className="paper text-ink">
         <div className="mx-auto max-w-salle px-[4vw] py-14">
           <p className="section-kicker">Salle audiovisuelle</p>
           <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-condensed text-5xl uppercase text-ivory">
+            <h2 className="font-condensed text-5xl uppercase text-ink">
               Dernières vidéos documentaires
             </h2>
-            <Link href="/documentaires" className="btn-ghost">
+            <Link href="/documentaires" className="btn-ink">
               Bibliothèque
             </Link>
           </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {docs.map((doc) => (
-              <Link
-                key={doc.id}
-                href={documentaryHref(doc.slug)}
-                className="card-lift border border-ivory/10 bg-ink-soft p-4"
-              >
-                <div className="mb-4 flex h-40 items-end bg-gradient-to-br from-indigo/50 to-terra/30 p-3">
-                  <span className="font-sans text-[10px] uppercase tracking-[0.16em] text-ivory/70">
-                    {doc.youtubeId ? "Lecture disponible" : "Sans lien vidéo public"}
-                  </span>
-                </div>
-                <h3 className="font-display text-2xl text-ivory">
-                  {publicCopy(doc.title)}
-                </h3>
-                <p className="mt-2 font-serif text-sm text-ivory/60">
-                  {publicCopy(doc.synopsis)}
-                </p>
-              </Link>
-            ))}
-          </div>
+          {docs.length === 0 ? (
+            <p className="mt-8 max-w-2xl font-serif text-ink/70">
+              Aucun documentaire au synopsis réel n’est publié. Aucun lien
+              YouTube n’existe dans le projet.
+            </p>
+          ) : (
+            <div className="mt-8 grid gap-5 md:grid-cols-3">
+              {docs.map((doc) => (
+                <Link
+                  key={doc.id}
+                  href={documentaryHref(doc.slug)}
+                  className="card-lift border border-ink/15 bg-[#f7f0e2] p-4"
+                >
+                  <h3 className="font-display text-2xl text-ink">
+                    {publicCopy(doc.title)}
+                  </h3>
+                  <p className="mt-2 font-serif text-sm text-ink/60">
+                    {publicCopy(doc.synopsis)}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -179,28 +190,35 @@ export default function HomePage() {
         </section>
       ) : null}
 
-      <section className="bg-ink-soft">
+      <section className="bg-[#f7f0e2]">
         <div className="mx-auto max-w-salle px-[4vw] py-14">
           <p className="section-kicker">Bibliothèque</p>
-          <h2 className="mt-2 font-condensed text-5xl uppercase text-ivory">
+          <h2 className="mt-2 font-condensed text-5xl uppercase text-ink">
             Archives mises en avant
           </h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {archives.map((d) => (
-              <Link
-                key={d.id}
-                href={`/archives/${d.slug}`}
-                className="card-lift border border-ivory/10 p-5"
-              >
-                <h3 className="font-display text-2xl text-ivory">
-                  {publicCopy(d.title)}
-                </h3>
-                <p className="mt-2 font-serif text-sm text-ivory/65">
-                  {publicCopy(d.summary)}
-                </p>
-              </Link>
-            ))}
-          </div>
+          {archives.length === 0 ? (
+            <p className="mt-8 max-w-2xl font-serif text-ink/70">
+              Aucun fonds d’archives réel n’est encore publié. Les pièces
+              sans provenance vérifiable restent hors de la bibliothèque publique.
+            </p>
+          ) : (
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              {archives.map((d) => (
+                <Link
+                  key={d.id}
+                  href={`/archives/${d.slug}`}
+                  className="card-lift border border-ink/15 p-5"
+                >
+                  <h3 className="font-display text-2xl text-ink">
+                    {publicCopy(d.title)}
+                  </h3>
+                  <p className="mt-2 font-serif text-sm text-ink/65">
+                    {publicCopy(d.summary)}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

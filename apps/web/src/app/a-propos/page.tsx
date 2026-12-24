@@ -13,22 +13,22 @@ export default function AProposPage() {
   const forbidden = listForbiddenSourceNames();
 
   return (
-    <div className="bg-ink">
+    <div className="paper text-ink">
       <PageMasthead
         kicker="Le média"
         title="À propos"
         dek="Média documentaire francophone indépendant, depuis avril 2025."
       />
       <div className="mx-auto max-w-3xl px-[4vw] py-12">
-        <p className="font-serif text-lg leading-relaxed text-ivory/80">
+        <p className="font-serif text-lg leading-relaxed text-ink/80">
           LE 88ÈME ÉCHO documente les mémoires africaines et afro-diasporiques à
           partir de sources vérifiables. Fondateur et directeur éditorial :
           Karamba Gassama.
         </p>
 
         <section className="mt-12">
-          <h2 className="font-display text-2xl text-ivory">Mission</h2>
-          <p className="mt-3 font-serif leading-relaxed text-ivory/70">
+          <h2 className="font-display text-2xl text-ink">Mission</h2>
+          <p className="mt-3 font-serif leading-relaxed text-ink/70">
             Documenter les événements historiques et contemporains en
             privilégiant les archives, les chercheurs et les médias africains,
             ainsi que les sources antillaises et caribéennes internes. Refuser
@@ -37,8 +37,8 @@ export default function AProposPage() {
         </section>
 
         <section className="mt-10">
-          <h2 className="font-display text-2xl text-ivory">Ligne éditoriale</h2>
-          <p className="mt-3 font-serif leading-relaxed text-ivory/70">
+          <h2 className="font-display text-2xl text-ink">Ligne éditoriale</h2>
+          <p className="mt-3 font-serif leading-relaxed text-ink/70">
             Chaque contenu distingue faits historiques établis, informations
             contemporaines vérifiées, interprétations, hypothèses, analyses
             géopolitiques et opinions. La charte complète est publique.
@@ -49,10 +49,10 @@ export default function AProposPage() {
         </section>
 
         <section className="mt-10">
-          <h2 className="font-display text-2xl text-ivory">
+          <h2 className="font-display text-2xl text-ink">
             Méthode de vérification
           </h2>
-          <p className="mt-3 font-serif leading-relaxed text-ivory/70">
+          <p className="mt-3 font-serif leading-relaxed text-ink/70">
             Les informations sensibles, accusations et sujets insuffisamment
             documentés passent par une validation humaine. Si rien n’est
             suffisamment vérifié, aucun article n’est inventé pour remplir le
@@ -61,8 +61,8 @@ export default function AProposPage() {
         </section>
 
         <section className="mt-10">
-          <h2 className="font-display text-2xl text-ivory">Indépendance</h2>
-          <p className="mt-3 font-serif leading-relaxed text-ivory/70">
+          <h2 className="font-display text-2xl text-ink">Indépendance</h2>
+          <p className="mt-3 font-serif leading-relaxed text-ink/70">
             Le média est indépendant. Aucune distinction, agrément ou
             reconnaissance institutionnelle n’est revendiquée ici, faute
             d’obtention officielle.
@@ -70,14 +70,14 @@ export default function AProposPage() {
         </section>
 
         <section className="mt-10">
-          <h2 className="font-display text-2xl text-ivory">
+          <h2 className="font-display text-2xl text-ink">
             Sources journalistiques interdites
           </h2>
           <ul className="mt-3 flex flex-wrap gap-3">
             {forbidden.map((name) => (
               <li
                 key={name}
-                className="border border-terra/50 px-3 py-1 text-sm text-ivory/80"
+                className="border border-terra/50 px-3 py-1 text-sm text-ink/80"
               >
                 {name}
               </li>
@@ -86,10 +86,10 @@ export default function AProposPage() {
         </section>
 
         <section className="mt-10">
-          <h2 className="font-display text-2xl text-ivory">
+          <h2 className="font-display text-2xl text-ink">
             Collaboration et contact
           </h2>
-          <p className="mt-3 font-serif leading-relaxed text-ivory/70">
+          <p className="mt-3 font-serif leading-relaxed text-ink/70">
             Pour proposer un témoignage, une piste documentaire ou un
             partenariat, utilisez la page Rejoindre. Aucun réseau social n’est
             indiqué tant qu’une adresse officielle n’est pas fournie dans le
@@ -100,7 +100,7 @@ export default function AProposPage() {
           </Link>
         </section>
 
-        <p className="mt-10 font-serif text-sm text-ivory/50">
+        <p className="mt-10 font-serif text-sm text-ink/50">
           Domaine officiel : {editorialPolicy.media.domain}. Pas de mise en
           production sans autorisation du directeur éditorial.
         </p>

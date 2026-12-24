@@ -46,7 +46,7 @@ export default async function HistoirePage({ searchParams }: Props) {
   const current = histoireCategories.find((c) => c.slug === categorie);
 
   return (
-    <div className="bg-ink">
+    <div className="paper text-ink">
       <PageMasthead
         kicker="Magazine historique"
         title="Histoire"
@@ -57,7 +57,7 @@ export default async function HistoirePage({ searchParams }: Props) {
           <Link
             href="/histoire"
             className={`border px-3 py-1.5 font-sans text-[10px] uppercase tracking-[0.14em] ${
-              !categorie ? "border-gold text-gold" : "border-ivory/20 text-ivory/70"
+              !categorie ? "border-gold text-gold" : "border-ink/20 text-ink/70"
             }`}
           >
             Tout
@@ -69,7 +69,7 @@ export default async function HistoirePage({ searchParams }: Props) {
               className={`border px-3 py-1.5 font-sans text-[10px] uppercase tracking-[0.14em] ${
                 categorie === c.slug
                   ? "border-gold text-gold"
-                  : "border-ivory/20 text-ivory/70"
+                  : "border-ink/20 text-ink/70"
               }`}
             >
               {c.label}
@@ -78,30 +78,42 @@ export default async function HistoirePage({ searchParams }: Props) {
         </nav>
 
         {current ? (
-          <p className="mt-6 font-serif text-ivory/65">
+          <p className="mt-6 font-serif text-ink/65">
             Rubrique : {current.label}
           </p>
         ) : null}
 
         <section className="mt-12">
-          <h2 className="font-condensed text-4xl uppercase text-ivory">
+          <h2 className="font-condensed text-4xl uppercase text-ink">
             Frise chronologique
           </h2>
           <ol className="mt-6 space-y-4 border-l border-gold/40 pl-6">
+            <li>
+              <p className="font-sans text-[11px] uppercase tracking-[0.16em] text-terra">
+                Avril 2025
+              </p>
+              <p className="font-display text-xl text-ink">
+                Création de LE 88ÈME ÉCHO
+              </p>
+              <p className="font-serif text-sm text-ink/65">
+                Fondateur et directeur éditorial : Karamba Gassama. Média
+                documentaire francophone indépendant.
+              </p>
+            </li>
             {timeline.map((ev) => (
               <li key={ev.id}>
                 <p className="font-sans text-[11px] uppercase tracking-[0.16em] text-gold">
                   {publicCopy(ev.eventDate)}
                 </p>
-                <p className="font-display text-xl text-ivory">
+                <p className="font-display text-xl text-ink">
                   {publicCopy(ev.title)}
                 </p>
-                <p className="font-serif text-sm text-ivory/65">
+                <p className="font-serif text-sm text-ink/65">
                   {publicCopy(ev.body)}
                 </p>
                 <Link
                   href={dossierHref(ev.dossier)}
-                  className="mt-1 inline-block font-sans text-[10px] uppercase tracking-[0.14em] text-ivory/45 hover:text-gold"
+                  className="mt-1 inline-block font-sans text-[10px] uppercase tracking-[0.14em] text-ink/45 hover:text-terra"
                 >
                   Dossier : {publicCopy(ev.dossier.title)}
                 </Link>
@@ -110,8 +122,9 @@ export default async function HistoirePage({ searchParams }: Props) {
           </ol>
         </section>
 
+        {dossiers.length > 0 ? (
         <section className="mt-14">
-          <h2 className="font-condensed text-4xl uppercase text-ivory">
+          <h2 className="font-condensed text-4xl uppercase text-ink">
             Dossiers longue lecture
           </h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -119,25 +132,26 @@ export default async function HistoirePage({ searchParams }: Props) {
               <Link
                 key={d.id}
                 href={dossierHref(d)}
-                className="card-lift border border-ivory/10 p-5"
+                className="card-lift border border-ink/15 p-5"
               >
-                <h3 className="font-display text-2xl text-ivory">
+                <h3 className="font-display text-2xl text-ink">
                   {publicCopy(d.title)}
                 </h3>
-                <p className="mt-2 font-serif text-sm text-ivory/65">
+                <p className="mt-2 font-serif text-sm text-ink/65">
                   {publicCopy(d.summary)}
                 </p>
               </Link>
             ))}
           </div>
         </section>
+        ) : null}
 
         <section className="mt-14">
-          <h2 className="font-condensed text-4xl uppercase text-ivory">
+          <h2 className="font-condensed text-4xl uppercase text-ink">
             Articles illustrés
           </h2>
           {filtered.length === 0 ? (
-            <p className="mt-6 font-serif text-ivory/60">
+            <p className="mt-6 font-serif text-ink/60">
               Aucun article publié dans cette catégorie pour le moment.
             </p>
           ) : (
