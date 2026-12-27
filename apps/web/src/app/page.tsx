@@ -273,17 +273,9 @@ export default function HomePage() {
               Aucune analyse validée n’est publiée pour le moment.
             </p>
           ) : (
-            <div className="mt-6 space-y-4">
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
               {analyses.map((article) => (
-                <article key={article.id} className="border-l-2 border-terra pl-4">
-                  <Link
-                    href={articleHref(article)}
-                    className="font-display text-2xl text-ink hover:text-terra"
-                  >
-                    {publicCopy(article.title)}
-                  </Link>
-                  <p className="mt-2 font-serif text-ink/70">{publicCopy(article.dek)}</p>
-                </article>
+                <ArticleCard key={article.id} article={article} tone="paper" />
               ))}
             </div>
           )}
@@ -358,11 +350,20 @@ export default function HomePage() {
               La cinémathèque
             </Link>
           </div>
-          <ul className="mt-6 divide-y divide-ivory/15 border-y border-ivory/15">
+          <ul className="mt-6 grid gap-5 md:grid-cols-2">
             {cinema.map((film) => (
-              <li key={film.slug} className="grid gap-2 py-4 md:grid-cols-[5rem_1fr]">
-                <p className="font-condensed text-3xl text-gold">{film.year}</p>
-                <div>
+              <li key={film.slug} className="border border-ivory/15">
+                <Link href={`/cinema/${film.slug}`} className="block">
+                  <EditorialVisual
+                    src={film.photo.src}
+                    alt={film.photo.alt}
+                    credit={`${film.photo.credit} · ${film.photo.license}`}
+                    caption={`${film.photo.caption} · ${film.photo.credit}`}
+                    tone="dark"
+                  />
+                </Link>
+                <div className="p-4">
+                  <p className="font-condensed text-2xl text-gold">{film.year}</p>
                   <Link
                     href={`/cinema/${film.slug}`}
                     className="font-display text-2xl text-ivory hover:text-gold"
@@ -422,6 +423,17 @@ export default function HomePage() {
                   href={`/archives/${d.slug}`}
                   className="card-lift border border-ink/15 p-5"
                 >
+                  {d.assets[0]?.imageSrc ? (
+                    <div className="relative mb-4 h-44 overflow-hidden">
+                      <Image
+                        src={d.assets[0].imageSrc}
+                        alt={publicCopy(d.assets[0].title)}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, 480px"
+                      />
+                    </div>
+                  ) : null}
                   <h3 className="font-display text-2xl text-ink">
                     {publicCopy(d.title)}
                   </h3>

@@ -36,7 +36,7 @@ export function EditorialVisual({
             src={src}
             alt={alt}
             fill
-            className="object-cover"
+            className={`object-cover ${hero ? "object-center" : "object-top"}`}
             sizes={hero ? "(max-width: 768px) 100vw, 768px" : "(max-width: 768px) 100vw, 640px"}
           />
         </div>

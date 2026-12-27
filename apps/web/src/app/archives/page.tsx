@@ -44,6 +44,17 @@ export default async function ArchivesPage({
               href={`/archives/${d.slug}`}
               className="card-lift border border-ink/15 bg-[#f7f0e2] p-6"
             >
+              {d.assets[0]?.imageSrc ? (
+                <div className="relative mb-4 h-44 overflow-hidden">
+                  <Image
+                    src={d.assets[0].imageSrc}
+                    alt={publicCopy(d.assets[0].title)}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 480px"
+                  />
+                </div>
+              ) : null}
               <p className="section-kicker">Dossier</p>
               <h2 className="mt-2 font-display text-3xl text-ink">
                 {publicCopy(d.title)}
@@ -92,7 +103,7 @@ export default async function ArchivesPage({
                 <p className="mt-2 font-serif text-sm text-ink/65">
                   {publicCopy(asset.caption)}
                 </p>
-                <p className="mt-2 font-serif text-xs text-ink/45">
+                <p className="mt-2 break-all font-serif text-xs text-ink/45">
                   Origine : {publicCopy(asset.provenance)}
                 </p>
                 {asset.credit ? (

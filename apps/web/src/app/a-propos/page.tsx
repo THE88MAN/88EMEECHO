@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { PageMasthead } from "@/components/journal/PageMasthead";
+import { PHOTOS } from "@/lib/cms/media";
 import { listForbiddenSourceNames } from "@/lib/editorial";
 
 export const metadata: Metadata = {
@@ -20,6 +22,16 @@ export default function AProposPage() {
         dek="Média documentaire francophone indépendant, depuis avril 2025."
       />
       <div className="mx-auto max-w-3xl px-[4vw] py-12">
+        <div className="mb-10 grid gap-3 md:grid-cols-3">
+          {[PHOTOS.greatZimbabwe, PHOTOS.citadelle, PHOTOS.lalibela].map((photo) => (
+            <figure key={photo.src} className="relative h-40 overflow-hidden border border-ink/10">
+              <Image src={photo.src} alt={photo.alt} fill className="object-cover object-top" sizes="33vw" />
+              <figcaption className="absolute bottom-0 left-0 right-0 bg-ink/70 px-2 py-1 font-sans text-[9px] uppercase tracking-[0.12em] text-ivory">
+                {photo.credit} · {photo.license}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
         <p className="font-serif text-lg leading-relaxed text-ink/80">
           LE 88ÈME ÉCHO documente les mémoires africaines et afro-diasporiques à
           partir de sources vérifiables. Fondateur et directeur éditorial :

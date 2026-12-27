@@ -78,7 +78,7 @@ export default async function ArchiveDossierPage({ params }: Props) {
                 <p className="mt-2 font-serif text-sm text-ink/65">
                   {publicCopy(asset.caption)}
                 </p>
-                <p className="mt-1 font-serif text-xs text-ink/45">
+                <p className="mt-1 break-all font-serif text-xs text-ink/45">
                   Origine : {publicCopy(asset.provenance)}
                 </p>
                 {asset.imageSrc ? (

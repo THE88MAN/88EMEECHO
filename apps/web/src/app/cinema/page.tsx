@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageMasthead } from "@/components/journal/PageMasthead";
+import { EditorialVisual } from "@/components/journal/EditorialVisual";
 import { GeoFilter } from "@/components/journal/GeoFilter";
 import { FILM_CATEGORIES, films } from "@/lib/cms/launch-av";
 import { isGeoRegion } from "@/lib/geo";
@@ -47,20 +48,29 @@ export default async function CinemaPage({ searchParams }: Props) {
           ))}
         </nav>
         <GeoFilter basePath="/cinema" region={region} extra={{ categorie }} />
-        <ol className="mt-8 divide-y divide-ink/10 border-y border-ink/15">
+        <ol className="mt-8 grid gap-6 md:grid-cols-2">
           {items.map((film) => (
-            <li key={film.slug} className="grid gap-3 py-5 md:grid-cols-[5.5rem_1fr]">
-              <p className="font-condensed text-4xl text-terra">{film.year}</p>
-              <div>
+            <li key={film.slug} className="border border-ink/15 bg-[#f7f0e2]">
+              <Link href={`/cinema/${film.slug}`} className="block">
+                <EditorialVisual
+                  src={film.photo.src}
+                  alt={film.photo.alt}
+                  credit={`${film.photo.credit} · ${film.photo.license}`}
+                  caption={`${film.photo.caption} · ${film.photo.credit} · ${film.photo.license}`}
+                  tall
+                  tone="paper"
+                />
+              </Link>
+              <div className="p-5">
                 <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-ink/50">
-                  {film.director} · {film.country}
+                  {film.year} · {film.director} · {film.country}
                 </p>
                 <h2 className="mt-1 font-display text-2xl text-ink">
                   <Link href={`/cinema/${film.slug}`} className="hover:text-terra">
                     {film.originalTitle}
                   </Link>
                 </h2>
-                <p className="mt-2 max-w-3xl font-serif text-sm text-ink/70">{film.synopsis}</p>
+                <p className="mt-2 font-serif text-sm text-ink/70">{film.synopsis}</p>
               </div>
             </li>
           ))}

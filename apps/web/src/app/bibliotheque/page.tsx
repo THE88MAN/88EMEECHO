@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   dossierHref,
@@ -46,10 +47,10 @@ export default async function BibliothequePage({ searchParams }: Props) {
     <div className="paper text-ink">
       <div className="mx-auto max-w-salle px-[4vw] py-14 md:py-20">
         <p className="section-kicker">Mémoire vivante</p>
-        <h1 className="mt-3 font-display text-4xl text-parchment md:text-5xl">
+        <h1 className="mt-3 font-display text-4xl text-ink md:text-5xl">
           Bibliothèque historique
         </h1>
-        <p className="mt-4 max-w-2xl font-serif text-base text-parchment/70 md:text-lg">
+        <p className="mt-4 max-w-2xl font-serif text-base text-ink/70 md:text-lg">
           Classement multi-axes — pays, région, siècle, période, personnalité,
           événement, thématique, type de document.
         </p>
@@ -106,7 +107,7 @@ export default async function BibliothequePage({ searchParams }: Props) {
           {(sp.q || sp.facet || sp.kind) && (
             <Link
               href="/bibliotheque"
-              className="px-3 py-2 font-sans text-[11px] uppercase tracking-[0.16em] text-parchment/50 hover:text-terra"
+              className="px-3 py-2 font-sans text-[11px] uppercase tracking-[0.16em] text-ink/50 hover:text-terra"
             >
               Réinitialiser
             </Link>
@@ -115,7 +116,7 @@ export default async function BibliothequePage({ searchParams }: Props) {
 
         <ul className="mt-12 grid gap-6 md:grid-cols-2">
           {dossiers.length === 0 ? (
-            <li className="font-serif text-parchment/50 md:col-span-2">
+            <li className="font-serif text-ink/50 md:col-span-2">
               Aucun dossier pour ces filtres.
             </li>
           ) : (
@@ -124,6 +125,17 @@ export default async function BibliothequePage({ searchParams }: Props) {
                 key={d.id}
                 className="border border-anthracite-light bg-ink p-6 transition hover:border-gold/40"
               >
+                {d.assets[0]?.imageSrc ? (
+                  <div className="relative mb-4 h-44 overflow-hidden">
+                    <Image
+                      src={d.assets[0].imageSrc}
+                      alt={publicCopy(d.assets[0].title)}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 480px"
+                    />
+                  </div>
+                ) : null}
                 <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-gold/70">
                   Dossier
                 </p>
