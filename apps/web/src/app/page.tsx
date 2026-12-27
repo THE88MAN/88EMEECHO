@@ -4,6 +4,7 @@ import { HeroCollage } from "@/components/home/HeroCollage";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { ArticleCard } from "@/components/cms/ArticleCard";
 import { DocumentaryCover } from "@/components/journal/DocumentaryCover";
+import { EditorialVisual } from "@/components/journal/EditorialVisual";
 import {
   articleHref,
   documentaryHref,
@@ -160,17 +161,30 @@ export default function HomePage() {
           ) : (
             <ul className="mt-6 divide-y divide-ink/10 border-y border-ink/15">
               {breaking.map((article) => (
-                <li key={article.id} className="py-4">
-                  <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-terra">
-                    {article.country}
-                    {article.publishedAt ? ` · ${formatDateFr(article.publishedAt)}` : ""}
-                  </p>
-                  <Link
-                    href={articleHref(article)}
-                    className="mt-1 block font-display text-2xl text-ink hover:text-terra"
-                  >
-                    {publicCopy(article.title)}
+                <li key={article.id} className="grid gap-4 py-4 md:grid-cols-[12rem_1fr]">
+                  <Link href={articleHref(article)} className="block">
+                    <EditorialVisual
+                      src={article.coverSrc}
+                      alt={article.coverAlt ?? article.title}
+                      credit={article.coverCredit}
+                      caption={article.coverCredit}
+                      label="Illustration éditoriale — aucun lieu représenté"
+                      tone="paper"
+                    />
                   </Link>
+                  <div>
+                    <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-terra">
+                      {article.country}
+                      {article.publishedAt ? ` · ${formatDateFr(article.publishedAt)}` : ""}
+                    </p>
+                    <Link
+                      href={articleHref(article)}
+                      className="mt-1 block font-display text-2xl text-ink hover:text-terra"
+                    >
+                      {publicCopy(article.title)}
+                    </Link>
+                    <p className="mt-2 font-serif text-sm text-ink/70">{publicCopy(article.dek)}</p>
+                  </div>
                 </li>
               ))}
             </ul>

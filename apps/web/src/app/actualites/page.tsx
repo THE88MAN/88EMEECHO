@@ -166,14 +166,24 @@ export default async function ActualitesPage({ searchParams }: Props) {
           ) : (
             <ul className="mt-6 divide-y divide-ink/10 border-y border-ink/15">
               {items.map((article) => (
-                <li key={article.id} className="grid gap-3 py-5 md:grid-cols-[8rem_1fr]">
-                  <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-terra">
-                    {article.country}
-                  </p>
+                <li key={article.id} className="grid gap-4 py-5 md:grid-cols-[14rem_1fr]">
+                  <Link href={`/articles/${article.slug}`} className="block">
+                    <EditorialVisual
+                      src={article.coverSrc}
+                      alt={article.coverAlt ?? article.title}
+                      credit={article.coverCredit}
+                      caption={article.coverCredit}
+                      label="Illustration éditoriale — aucun lieu représenté"
+                      tone="paper"
+                    />
+                  </Link>
                   <div>
+                    <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-terra">
+                      {article.country}
+                    </p>
                     <Link
                       href={`/articles/${article.slug}`}
-                      className="font-display text-2xl text-ink hover:text-terra"
+                      className="mt-1 block font-display text-2xl text-ink hover:text-terra"
                     >
                       {publicCopy(article.title)}
                     </Link>

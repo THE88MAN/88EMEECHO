@@ -187,6 +187,45 @@ export const PHOTOS = {
     caption:
       "Spanish Town, chef-lieu de la paroisse de St Catherine. Photographie de lieu : la source nomme une maison familiale à St Catherine, pas cette rue. L’image ne montre pas les familles citées.",
   },
+  ghanaSheep: {
+    src: "/media/ghana-sheep.jpg",
+    alt: "Moutons en élevage extensif dans le nord du Ghana",
+    credit: "Ibn Shiraz",
+    license: "CC BY-SA 4.0",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Extensive_Care_Sheep_in_Northern_Ghana.jpg",
+    caption:
+      "Moutons dans le nord du Ghana, photographiés en 2015. Photographie de sujet : elle ne montre pas le marché d’Avenor ni les ventes de décembre 2026.",
+  },
+  makolaEntrance: {
+    src: "/media/makola-entrance.jpg",
+    alt: "Entrée du marché de Makola, Accra",
+    credit: "Benggriff",
+    license: "CC BY-SA 3.0",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Makola_Market_Entrance,_Accra,_Ghana.JPG",
+    caption:
+      "Entrée du marché de Makola, Accra, photographiée en 2013. Photographie de lieu : le reportage parle des marchés du centre d’Accra sans nommer Makola. L’image ne documente pas les ventes de décembre 2026.",
+  },
+  nimaHighway: {
+    src: "/media/nima-highway.jpg",
+    alt: "Circulation sur la voie de Nima, à Accra",
+    credit: "finnish eye",
+    license: "CC BY-SA 2.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Nima_highway,_Accra,_Ghana.jpg",
+    caption:
+      "Voie de Nima, Accra, photographiée en 2005. Photographie de lieu : elle ne montre pas les départs de Noël 2026 ni un accident.",
+  },
+  accraKumasiLindaDor: {
+    src: "/media/accra-kumasi-lindador.jpg",
+    alt: "Aire de repos Linda Dor sur l’axe Accra-Kumasi",
+    credit: "Harunaamadu95",
+    license: "CC BY-SA 4.0",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Linda_Dor_on_Accra_to_Kumasi_highway_in_Ghana.jpg",
+    caption:
+      "Aire de repos Linda Dor, sur l’axe Accra-Kumasi, photographiée en 2023. Photographie de lieu : elle ne montre pas les chantiers de contournement visités le 22 décembre 2026.",
+  },
 } as const satisfies Record<string, CreditedPhoto>;
 
 export function photoCreditLine(photo: CreditedPhoto): string {
