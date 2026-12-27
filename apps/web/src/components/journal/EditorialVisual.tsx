@@ -3,6 +3,7 @@ import Image from "next/image";
 export function EditorialVisual({
   label = "Illustration · logo du média",
   tall = false,
+  hero = false,
   src,
   alt = "",
   credit,
@@ -11,6 +12,7 @@ export function EditorialVisual({
 }: {
   label?: string;
   tall?: boolean;
+  hero?: boolean;
   src?: string | null;
   alt?: string;
   credit?: string | null;
@@ -25,8 +27,18 @@ export function EditorialVisual({
   if (src) {
     return (
       <figure className="border border-ink/10 bg-ink">
-        <div className={`relative overflow-hidden ${tall ? "h-56 md:h-72" : "h-40"}`}>
-          <Image src={src} alt={alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 640px" />
+        <div
+          className={`relative overflow-hidden ${
+            hero ? "h-72 md:h-[28rem]" : tall ? "h-56 md:h-72" : "h-40"
+          }`}
+        >
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            className="object-cover"
+            sizes={hero ? "(max-width: 768px) 100vw, 768px" : "(max-width: 768px) 100vw, 640px"}
+          />
         </div>
         <figcaption className={`px-2 py-1.5 ${captionClass}`}>
           {caption ?? credit ?? label}
@@ -39,7 +51,7 @@ export function EditorialVisual({
     <figure className="border border-ink/10">
       <div
         className={`relative overflow-hidden bg-ink ${
-          tall ? "h-56 md:h-72" : "h-40"
+          hero ? "h-72 md:h-[28rem]" : tall ? "h-56 md:h-72" : "h-40"
         }`}
       >
         <div className="paper absolute inset-0 opacity-30" />

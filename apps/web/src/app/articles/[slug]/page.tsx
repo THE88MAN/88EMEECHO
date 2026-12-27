@@ -102,7 +102,7 @@ export default async function ArticlePage({ params }: Props) {
                 : article.coverCredit
             }
             label="Illustration éditoriale — aucun lieu représenté"
-            tall
+            hero
           />
           {article.country || article.sourceDate ? (
             <p className="mb-8 font-sans text-[11px] uppercase tracking-[0.14em] text-ink/50">
