@@ -107,7 +107,7 @@ export default async function BibliothequePage({ searchParams }: Props) {
           {(sp.q || sp.facet || sp.kind) && (
             <Link
               href="/bibliotheque"
-              className="px-3 py-2 font-sans text-[11px] uppercase tracking-[0.16em] text-ink/50 hover:text-terra"
+              className="px-3 py-2 font-sans text-[11px] uppercase tracking-[0.16em] text-parchment underline-offset-4 hover:text-ivory hover:underline"
             >
               Réinitialiser
             </Link>

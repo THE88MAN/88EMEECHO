@@ -48,7 +48,7 @@ export default async function RecherchePage({ searchParams }: Props) {
         )}
 
         {forbidden && (
-          <p className="mt-8 border border-terra/40 bg-ink p-4 font-serif text-sm text-ink/70">
+          <p className="mt-8 border border-terra/40 bg-ink p-4 font-serif text-sm text-ivory/80">
             Requête liée à une source journalistique interdite. Aucun résultat
             éditorial servi.
           </p>
