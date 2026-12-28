@@ -36,11 +36,22 @@ function distanceFromBottom() {
   return root.scrollHeight - window.scrollY - window.innerHeight;
 }
 
+function pageCanScroll() {
+  return document.documentElement.scrollHeight - window.innerHeight > 8;
+}
+
+function isPinnedToBottom() {
+  // A small auto-scroll that only clears the footer can leave the top of the
+  // page on screen. That is not a reader who has gone to the bottom.
+  const movedDown = window.scrollY > Math.min(160, window.innerHeight * 0.35);
+  return pageCanScroll() && distanceFromBottom() <= 8 && movedDown;
+}
+
 function setChromeHeight(px: number, keepAtBottom = false) {
   const next = Math.max(0, px);
   const previous = readChromeHeight();
   document.documentElement.style.setProperty(CHROME_HEIGHT_VAR, `${next}px`);
-  if (keepAtBottom) {
+  if (keepAtBottom && next > 0) {
     window.scrollTo(0, document.documentElement.scrollHeight);
     return;
   }
@@ -123,7 +134,7 @@ export function CampaignChrome({ state }: { state: CampaignChromeState }) {
 
   useEffect(() => {
     const syncPinned = () => {
-      pinnedToBottom.current = distanceFromBottom() <= 8;
+      pinnedToBottom.current = isPinnedToBottom();
     };
     syncPinned();
     window.addEventListener("scroll", syncPinned, { passive: true });
@@ -154,7 +165,7 @@ export function CampaignChrome({ state }: { state: CampaignChromeState }) {
     const update = () => {
       const keepAtBottom = pinnedToBottom.current;
       setChromeHeight(Math.ceil(node.getBoundingClientRect().height), keepAtBottom);
-      if (keepAtBottom) pinnedToBottom.current = true;
+      pinnedToBottom.current = isPinnedToBottom();
     };
     update();
     const observer = new ResizeObserver(update);
