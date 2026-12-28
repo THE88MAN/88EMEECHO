@@ -4,7 +4,7 @@ export type OfficialCampaignStats = {
   goal: number;
   raised: number;
   percent: number;
-  supporters: number;
+  supporters: number | null;
   daysLeft: number | null;
   currency: string;
   source: "ulule";
@@ -24,26 +24,40 @@ export function parseOfficialCampaignStats(payload: unknown): OfficialCampaignSt
   const row = payload as Record<string, unknown>;
   const goal = finiteNumber(row.goal ?? row.goal_amount);
   const raised = finiteNumber(row.amount_raised ?? row.committed ?? row.raised);
-  const supporters = finiteNumber(row.supporters_count ?? row.nb_supporters ?? row.orders_count);
+  const supporters = finiteNumber(
+    row.supporters_count ?? row.nb_supporters ?? row.orders_count ?? row.nb_contributors,
+  );
   const percentRaw = finiteNumber(row.percent ?? row.funding_percent);
-  if (goal === null || raised === null || supporters === null) return null;
-  if (goal <= 0 || raised < 0 || supporters < 0) return null;
+  if (goal === null || raised === null) return null;
+  if (goal <= 0 || raised < 0) return null;
+  if (supporters !== null && supporters < 0) return null;
   const percent =
     percentRaw !== null && percentRaw >= 0
       ? Math.round(percentRaw)
       : Math.round((raised / goal) * 100);
   const days = finiteNumber(row.days_left ?? row.time_left_days);
+  const daysFromEnd = daysLeftFromDate(row.date_end ?? row.ends_at);
   const currency =
     typeof row.currency === "string" && /^[A-Z]{3}$/.test(row.currency) ? row.currency : "EUR";
   return {
     goal,
     raised,
     percent,
-    supporters: Math.round(supporters),
-    daysLeft: days !== null && days >= 0 ? Math.round(days) : null,
+    supporters: supporters === null ? null : Math.round(supporters),
+    daysLeft:
+      days !== null && days >= 0
+        ? Math.round(days)
+        : daysFromEnd,
     currency,
     source: "ulule",
   };
+}
+
+function daysLeftFromDate(value: unknown): number | null {
+  if (typeof value !== "string" || !value.trim()) return null;
+  const end = Date.parse(value);
+  if (!Number.isFinite(end)) return null;
+  return Math.max(0, Math.ceil((end - Date.now()) / 86_400_000));
 }
 
 function slugFromCampaignUrl(campaignUrl: string): string | null {

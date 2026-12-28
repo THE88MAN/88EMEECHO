@@ -26,7 +26,7 @@ export function PublicChrome({
     <>
       {header}
       <main>{children}</main>
-      <div className="bg-ink pb-24 md:pb-0">{footer}</div>
+      <div className="bg-ink pb-48 md:pb-0">{footer}</div>
       <CampaignChrome state={campaign} />
     </>
   );

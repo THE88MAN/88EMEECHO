@@ -143,9 +143,9 @@ export default async function RejoindrePage() {
             </div>
           ) : (
             <p className="mt-4 font-serif text-sm text-ink/70">
-              Le widget officiel Ulule sera affiché lorsque la campagne
-              permettra de le charger. Le bouton ci-dessus mène à la page
-              officielle.
+              {ended
+                ? "Le widget officiel Ulule sera affiché lorsque la campagne permettra de le charger. Le bilan reste consultable sur la page Soutenir."
+                : "Le widget officiel Ulule sera affiché lorsque la campagne permettra de le charger. Le bouton ci-dessus mène à la page officielle."}
             </p>
           )}
         </aside>

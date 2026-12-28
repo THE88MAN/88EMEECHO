@@ -41,6 +41,10 @@ assert(
   "un jeu officiel complet est accepté",
 );
 assert(
+  parseOfficialCampaignStats({ goal: 1000, amount_raised: 250 })?.supporters === null,
+  "une collecte officielle reste lisible sans nombre de contributeurs",
+);
+assert(
   parseOfficialCampaignStats({ goal: 1000 }) === null,
   "un objectif seul ne suffit pas à afficher une collecte",
 );

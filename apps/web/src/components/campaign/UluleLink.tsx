@@ -27,10 +27,10 @@ export function UluleLink({
       onClick={() => {
         if (!measurementAllowed()) return;
         const body = JSON.stringify({ placement });
-        if (navigator.sendBeacon) {
+        const beaconSent =
+          typeof navigator.sendBeacon === "function" &&
           navigator.sendBeacon("/api/ulule-click", new Blob([body], { type: "application/json" }));
-          return;
-        }
+        if (beaconSent) return;
         void fetch("/api/ulule-click", {
           method: "POST",
           headers: { "Content-Type": "application/json" },

@@ -191,6 +191,31 @@ export function getCampaignSettings(): CampaignSettings {
   return sanitizeCampaignSettings(stored);
 }
 
+export function campaignSaveError(input: unknown): string | null {
+  const raw = input && typeof input === "object" ? (input as Record<string, unknown>) : {};
+  if (typeof raw.campaignUrl !== "string" || !isUluleCampaignUrl(raw.campaignUrl)) {
+    return "Indiquez l’adresse HTTPS d’une campagne Ulule, pas celle d’un profil.";
+  }
+  if (typeof raw.coverSrc !== "string" || !isSafeCoverSrc(raw.coverSrc.trim())) {
+    return "La couverture doit être un chemin local du site, par exemple /media/banniere-karamba.jpg.";
+  }
+  if (typeof raw.videoUrl === "string" && raw.videoUrl.trim() && !youtubeEmbedUrl(raw.videoUrl)) {
+    return "La vidéo doit être une adresse YouTube HTTPS, ou rester vide.";
+  }
+  if (raw.financialGoal !== null && raw.financialGoal !== undefined && raw.financialGoal !== "") {
+    const goal =
+      typeof raw.financialGoal === "number"
+        ? raw.financialGoal
+        : typeof raw.financialGoal === "string"
+          ? Number(raw.financialGoal.trim())
+          : Number.NaN;
+    if (!Number.isInteger(goal) || goal <= 0 || goal > 10_000_000) {
+      return "L’objectif financier doit être un nombre entier d’euros, ou rester vide.";
+    }
+  }
+  return null;
+}
+
 export async function saveCampaignSettings(input: unknown): Promise<CampaignSettings> {
   const settings = sanitizeCampaignSettings(input);
   await writeJsonFile(STORE, settings);

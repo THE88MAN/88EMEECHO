@@ -31,10 +31,12 @@ export function CampaignStats({
           <dt className="font-sans text-[10px] uppercase tracking-[0.16em] text-ink/50">Progression</dt>
           <dd className="font-display text-2xl text-ink">{stats.percent} %</dd>
         </div>
-        <div>
-          <dt className="font-sans text-[10px] uppercase tracking-[0.16em] text-ink/50">Contributeurs</dt>
-          <dd className="font-display text-2xl text-ink">{stats.supporters}</dd>
-        </div>
+        {stats.supporters !== null ? (
+          <div>
+            <dt className="font-sans text-[10px] uppercase tracking-[0.16em] text-ink/50">Contributeurs</dt>
+            <dd className="font-display text-2xl text-ink">{stats.supporters}</dd>
+          </div>
+        ) : null}
         {stats.daysLeft !== null ? (
           <div>
             <dt className="font-sans text-[10px] uppercase tracking-[0.16em] text-ink/50">Temps restant</dt>
