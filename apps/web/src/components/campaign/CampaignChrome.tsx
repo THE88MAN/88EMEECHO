@@ -16,6 +16,16 @@ function readChromeHeight() {
   return Number.isFinite(value) ? value : 0;
 }
 
+function scrollInstantly(top: number) {
+  // html uses scroll-behavior: smooth. Programmatic footer clearance must
+  // land immediately, otherwise the bottom pin is cleared mid-animation.
+  window.scrollTo({ top, left: 0, behavior: "instant" });
+}
+
+function scrollByInstantly(delta: number) {
+  window.scrollBy({ top: delta, left: 0, behavior: "instant" });
+}
+
 function revealFooterIfCovered(chromeHeight: number) {
   if (chromeHeight <= 0) return;
   const footer = document.querySelector("footer");
@@ -28,7 +38,7 @@ function revealFooterIfCovered(chromeHeight: number) {
     rect.bottom <= window.innerHeight + chromeHeight;
   if (!footerInReach) return;
   const overlap = rect.bottom - chromeTop;
-  if (overlap > 1) window.scrollBy(0, overlap);
+  if (overlap > 1) scrollByInstantly(overlap);
 }
 
 function distanceFromBottom() {
@@ -52,7 +62,7 @@ function setChromeHeight(px: number, keepAtBottom = false) {
   const previous = readChromeHeight();
   document.documentElement.style.setProperty(CHROME_HEIGHT_VAR, `${next}px`);
   if (keepAtBottom && next > 0) {
-    window.scrollTo(0, document.documentElement.scrollHeight);
+    scrollInstantly(document.documentElement.scrollHeight);
     return;
   }
   if (next > previous) revealFooterIfCovered(next);
@@ -165,7 +175,9 @@ export function CampaignChrome({ state }: { state: CampaignChromeState }) {
     const update = () => {
       const keepAtBottom = pinnedToBottom.current;
       setChromeHeight(Math.ceil(node.getBoundingClientRect().height), keepAtBottom);
-      pinnedToBottom.current = isPinnedToBottom();
+      pinnedToBottom.current = keepAtBottom
+        ? pageCanScroll() && distanceFromBottom() <= 8
+        : isPinnedToBottom();
     };
     update();
     const observer = new ResizeObserver(update);
