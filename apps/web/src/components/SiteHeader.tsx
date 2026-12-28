@@ -27,7 +27,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/5 bg-ink/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-salle items-center justify-between gap-4 px-[4vw] py-3">
+      <div className="mx-auto flex w-full items-center justify-between gap-4 px-[4vw] py-3">
         <Link
           href="/"
           className="flex min-w-0 items-center gap-3"
@@ -42,8 +42,8 @@ export function SiteHeader() {
             priority
           />
           <span className="hidden h-10 w-px bg-gold/50 sm:block" aria-hidden />
-          <span className="min-w-0 shrink-0">
-            <span className="block whitespace-nowrap font-condensed text-lg uppercase tracking-[0.08em] text-ivory sm:text-xl">
+          <span className="min-w-0">
+            <span className="block whitespace-nowrap font-condensed text-base uppercase tracking-[0.08em] text-ivory sm:text-xl">
               LE 88ÈME ÉCHO
             </span>
             <span className="mt-0.5 inline-block whitespace-nowrap bg-terra px-2 py-0.5 font-sans text-[9px] uppercase tracking-[0.18em] text-ivory">
@@ -82,7 +82,10 @@ export function SiteHeader() {
           >
             Recherche
           </button>
-          <Link href="/rejoindre" className="btn-gold hidden whitespace-nowrap sm:inline-flex">
+          <Link href="/soutenir" className="btn-gold hidden whitespace-nowrap sm:inline-flex">
+            Soutenir le média
+          </Link>
+          <Link href="/rejoindre" className="btn-ghost hidden whitespace-nowrap sm:inline-flex">
             Rejoindre l’Écho
           </Link>
           <button
@@ -95,6 +98,12 @@ export function SiteHeader() {
             Menu
           </button>
         </div>
+      </div>
+
+      <div className="border-t border-white/5 px-[4vw] py-2 sm:hidden">
+        <Link href="/soutenir" className="btn-gold w-full">
+          Soutenir le média
+        </Link>
       </div>
 
       {searchOpen && (
@@ -146,8 +155,15 @@ export function SiteHeader() {
               Recherche
             </Link>
             <Link
-              href="/rejoindre"
+              href="/soutenir"
               className="btn-gold mt-2 w-fit"
+              onClick={() => setOpen(false)}
+            >
+              Soutenir le média
+            </Link>
+            <Link
+              href="/rejoindre"
+              className="btn-ghost mt-2 w-fit"
               onClick={() => setOpen(false)}
             >
               Rejoindre l’Écho

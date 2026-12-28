@@ -13,8 +13,15 @@ export default function ConfidentialitePage() {
           enregistrés pour la rédaction. Ils ne sont pas revendus.
         </p>
         <p>
-          Aucun traceur publicitaire tiers n’est installé. Un consentement
-          spécifique n’est donc pas requis pour la navigation actuelle.
+          Aucun traceur publicitaire n’est installé pour la lecture du journal.
+          La mesure des clics vers la campagne Ulule, et l’affichage du widget
+          officiel Ulule, ne commencent qu’après votre accord. Ce choix est
+          conservé dans un cookie du site. Les contributions et les paiements
+          se font uniquement sur Ulule.
+        </p>
+        <p>
+          Vous pouvez refuser cette mesure. Les boutons vers la campagne
+          restent utilisables.
         </p>
         <p>
           Pour une demande d’accès ou de suppression, utilisez le formulaire de

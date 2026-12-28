@@ -99,20 +99,32 @@ export const metadata: Metadata = {
     : {}),
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const { hydrateDocuments } = await import("@/lib/persist/file-store");
+  const { getCampaignSettings } = await import("@/lib/campaign/settings");
   await hydrateDocuments();
+  const campaign = getCampaignSettings();
   return (
     <html lang="fr">
       <body
         className={`${display.variable} ${condensed.variable} ${carton.variable} ${sans.variable} ${serif.variable} ${oswald.variable} min-h-screen bg-ivory text-ink antialiased`}
       >
         <SeoJsonLd data={organizationJsonLd()} />
-        <PublicChrome header={<SiteHeader />} footer={<SiteFooter />}>
+        <PublicChrome
+          header={<SiteHeader />}
+          footer={<SiteFooter />}
+          campaign={{
+            campaignUrl: campaign.campaignUrl,
+            active: campaign.status === "active",
+            showFloatingButton: campaign.showFloatingButton,
+          }}
+        >
           {children}
         </PublicChrome>
       </body>

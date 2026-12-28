@@ -1,9 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/NewsletterForm";
+import { UluleLink } from "@/components/campaign/UluleLink";
+import { getCampaignSettings } from "@/lib/campaign/settings";
 import { mainNav } from "@/lib/nav";
 
 export function SiteFooter() {
+  const campaign = getCampaignSettings();
   return (
     <footer className="border-t border-gold/20 bg-ink">
       <div className="mx-auto grid max-w-salle gap-10 px-[4vw] py-14 md:grid-cols-4">
@@ -38,9 +41,14 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <a href="https://fr.ulule.com/88emeecho/" className="hover:text-gold" rel="noreferrer">
+              <Link href="/soutenir" className="hover:text-gold">
+                Soutenir le média
+              </Link>
+            </li>
+            <li>
+              <UluleLink href={campaign.campaignUrl} placement="pied-de-page" className="hover:text-gold">
                 Campagne Ulule
-              </a>
+              </UluleLink>
             </li>
           </ul>
         </div>

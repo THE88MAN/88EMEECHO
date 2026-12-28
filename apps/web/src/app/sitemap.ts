@@ -24,6 +24,7 @@ const STATIC_PATHS = [
   "/bibliotheque",
   "/a-propos",
   "/rejoindre",
+  "/soutenir",
   "/sources",
   "/corrections",
   "/charte",

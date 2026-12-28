@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { CampaignStats } from "@/components/campaign/CampaignStats";
+import { UluleLink } from "@/components/campaign/UluleLink";
+import { UluleWidget } from "@/components/campaign/UluleWidget";
 import { InquiryForm } from "@/components/InquiryForm";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { PageMasthead } from "@/components/journal/PageMasthead";
-import { PHOTOS } from "@/lib/cms/media";
+import { getCampaignSettings } from "@/lib/campaign/settings";
 import {
-  ULULE_BUTTON_HREF,
-  ULULE_BUTTON_LABEL,
-  ULULE_TRUST_LINE,
-} from "@/lib/ulule";
+  fetchOfficialCampaignStats,
+  officialWidgetIsUsable,
+  officialWidgetUrl,
+} from "@/lib/campaign/stats";
+import { PHOTOS } from "@/lib/cms/media";
+import { ULULE_TRUST_LINE } from "@/lib/ulule";
 
 export const metadata: Metadata = {
   title: "Rejoindre",
@@ -57,7 +63,18 @@ const supportUses = [
   "indépendance économique du média",
 ];
 
-export default function RejoindrePage() {
+export const dynamic = "force-dynamic";
+
+export default async function RejoindrePage() {
+  const campaign = getCampaignSettings();
+  const stats = await fetchOfficialCampaignStats(campaign.campaignUrl);
+  const widgetCandidate = officialWidgetUrl(campaign.campaignUrl);
+  const widget =
+    widgetCandidate && (await officialWidgetIsUsable(campaign.campaignUrl))
+      ? widgetCandidate
+      : null;
+  const ended = campaign.status === "ended";
+
   return (
     <div className="paper text-ink">
       <PageMasthead
@@ -99,13 +116,38 @@ export default function RejoindrePage() {
             Campagne Ulule
           </p>
           <p className="mt-3 font-serif text-xl italic text-ink">{ULULE_TRUST_LINE}</p>
-          <p className="mt-3 font-serif text-sm text-ink/70">
-            La campagne officielle est ouverte sur Ulule. Aucun montant,
-            objectif ou compteur n’est repris ici.
-          </p>
-          <a href={ULULE_BUTTON_HREF} className="btn-gold mt-5 inline-flex" rel="noreferrer">
-            {ULULE_BUTTON_LABEL}
-          </a>
+          {ended ? (
+            <>
+              <p className="mt-3 font-serif text-ink/80">{campaign.thanksBody}</p>
+              <p className="mt-3 font-serif text-sm text-ink/70">{campaign.bilanText}</p>
+              <Link href="/soutenir" className="btn-ink mt-5 inline-flex">
+                Lire le bilan
+              </Link>
+            </>
+          ) : (
+            <>
+              <CampaignStats settings={campaign} stats={stats} />
+              <div className="mt-5 flex flex-wrap gap-3">
+                <UluleLink href={campaign.campaignUrl} placement="rejoindre" className="btn-gold">
+                  {campaign.primaryCta}
+                </UluleLink>
+                <Link href="/soutenir" className="btn-ink">
+                  {campaign.secondaryCta}
+                </Link>
+              </div>
+            </>
+          )}
+          {widget ? (
+            <div className="mt-6">
+              <UluleWidget src={widget} campaignUrl={campaign.campaignUrl} />
+            </div>
+          ) : (
+            <p className="mt-4 font-serif text-sm text-ink/70">
+              {ended
+                ? "Le widget officiel Ulule sera affiché lorsque la campagne permettra de le charger. Le bilan reste consultable sur la page Soutenir."
+                : "Le widget officiel Ulule sera affiché lorsque la campagne permettra de le charger. Le bouton ci-dessus mène à la page officielle."}
+            </p>
+          )}
         </aside>
 
         <section id="communaute">
