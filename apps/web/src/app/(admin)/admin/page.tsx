@@ -42,6 +42,7 @@ export default function AdminDashboardPage() {
       </p>
       <nav className="mt-8 flex flex-wrap gap-3">
         {[
+          ["/admin/campagne", "Campagne Ulule"],
           ["/admin/articles", "Articles"],
           ["/admin/articles/nouveau", "Nouvel article"],
           ["/admin/medias", "Médias"],

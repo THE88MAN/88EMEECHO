@@ -2,14 +2,17 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { CampaignChrome, type CampaignChromeState } from "@/components/campaign/CampaignChrome";
 
 export function PublicChrome({
   header,
   footer,
+  campaign,
   children,
 }: {
   header: ReactNode;
   footer: ReactNode;
+  campaign: CampaignChromeState;
   children: ReactNode;
 }) {
   const pathname = usePathname();
@@ -23,7 +26,8 @@ export function PublicChrome({
     <>
       {header}
       <main>{children}</main>
-      {footer}
+      <div className="bg-ink pb-24 md:pb-0">{footer}</div>
+      <CampaignChrome state={campaign} />
     </>
   );
 }

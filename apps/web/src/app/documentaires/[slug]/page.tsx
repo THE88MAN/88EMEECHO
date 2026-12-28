@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SupportBox } from "@/components/campaign/SupportBox";
 import { PageMasthead } from "@/components/journal/PageMasthead";
 import { DocumentaryCover } from "@/components/journal/DocumentaryCover";
 import {
@@ -9,6 +10,7 @@ import {
   getSourcesByIds,
   listDocumentaries,
 } from "@/lib/cms";
+import { getCampaignSettings } from "@/lib/campaign/settings";
 import { formatDateFr, publicCopy } from "@/lib/public-copy";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -110,6 +112,8 @@ export default async function DocumentairePage({ params }: Props) {
             </ul>
           </section>
         )}
+
+        <SupportBox settings={getCampaignSettings()} placement="documentaire" />
 
         {related.length > 0 && (
           <section className="mt-10">

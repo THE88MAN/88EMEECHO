@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SupportBox } from "@/components/campaign/SupportBox";
 import { ContentLabelBadge } from "@/components/cms/ContentLabelBadge";
 import { EditorialVisual } from "@/components/journal/EditorialVisual";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
@@ -19,6 +20,7 @@ import {
   articleMetadata,
   breadcrumbJsonLd,
 } from "@/lib/distribution";
+import { getCampaignSettings } from "@/lib/campaign/settings";
 import { formatDateFr, publicCopy } from "@/lib/public-copy";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -205,6 +207,8 @@ export default async function ArticlePage({ params }: Props) {
         <div className="mt-14">
           <ShareButtons path={path} title={title} />
         </div>
+
+        <SupportBox settings={getCampaignSettings()} placement="article" />
 
         {related.length > 0 && (
           <section className="mt-12">

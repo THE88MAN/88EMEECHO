@@ -19,7 +19,10 @@ import {
 import { films } from "@/lib/cms/launch-av";
 import { homeCategories } from "@/lib/nav";
 import { formatDateFr, publicCopy } from "@/lib/public-copy";
-import { ULULE_BUTTON_HREF, ULULE_TRUST_LINE } from "@/lib/ulule";
+import { CampaignBanner } from "@/components/campaign/CampaignBanner";
+import { UluleLink } from "@/components/campaign/UluleLink";
+import { getCampaignSettings } from "@/lib/campaign/settings";
+import { ULULE_TRUST_LINE } from "@/lib/ulule";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +37,7 @@ function parisDay(iso: string | null | undefined): string {
 }
 
 export default function HomePage() {
+  const campaign = getCampaignSettings();
   const une = getUneArticle();
   const published = listJournalArticles();
   const news = published.filter((article) =>
@@ -100,6 +104,8 @@ export default function HomePage() {
           <HeroCollage />
         </div>
       </section>
+
+      {campaign.showHomeBanner ? <CampaignBanner settings={campaign} /> : null}
 
       <nav aria-label="Catégories" className="paper border-y border-ink/10">
         <div className="mx-auto flex max-w-salle flex-wrap items-center gap-x-5 gap-y-2 px-[4vw] py-3">
@@ -456,9 +462,20 @@ export default function HomePage() {
             Soutenir le journal
           </h2>
           <p className="mt-4 max-w-2xl font-serif text-ink/75">{ULULE_TRUST_LINE}</p>
-          <a href={ULULE_BUTTON_HREF} className="btn-gold mt-6 inline-flex" rel="noreferrer">
-            Voir la campagne
-          </a>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {campaign.status === "ended" ? (
+              <a href="/soutenir" className="btn-gold inline-flex">
+                Lire le bilan
+              </a>
+            ) : (
+              <UluleLink href={campaign.campaignUrl} placement="banniere-accueil" className="btn-gold">
+                {campaign.primaryCta}
+              </UluleLink>
+            )}
+            <a href="/soutenir" className="btn-ink inline-flex">
+              {campaign.secondaryCta}
+            </a>
+          </div>
         </div>
       </section>
 

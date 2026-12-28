@@ -37,6 +37,7 @@ export {
   filterDocumentaries,
   getDocumentaryBySlug,
   listDocumentaries,
+  listOriginalDocumentaries,
 } from "./documentaries";
 
 export function cmsArticles(): CmsArticle[] {
