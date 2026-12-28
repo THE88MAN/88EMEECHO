@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArticleCard } from "@/components/cms/ArticleCard";
+import { DocumentaryCover } from "@/components/journal/DocumentaryCover";
+import { EditorialVisual } from "@/components/journal/EditorialVisual";
 import { PageMasthead } from "@/components/journal/PageMasthead";
 import {
   documentaryHref,
@@ -81,22 +84,39 @@ export default function CaraibesPage() {
               </div>
             ) : null}
             {item.countryFilms.length > 0 ? (
-              <ul className="mt-4 space-y-2">
+              <ul className="mt-4 grid gap-4 md:grid-cols-2">
                 {item.countryFilms.map((film) => (
-                  <li key={film.slug}>
-                    <Link href={`/cinema/${film.slug}`} className="text-ink hover:text-terra">
-                      {film.originalTitle} · {film.director} · {film.year}
+                  <li key={film.slug} className="border border-ink/15">
+                    <Link href={`/cinema/${film.slug}`} className="block">
+                      <EditorialVisual
+                        src={film.photo.src}
+                        alt={film.photo.alt}
+                        credit={`${film.photo.credit} · ${film.photo.license}`}
+                        caption={`${film.photo.caption} · ${film.photo.credit}`}
+                        tone="paper"
+                      />
                     </Link>
+                    <div className="p-4">
+                      <Link href={`/cinema/${film.slug}`} className="font-display text-xl text-ink hover:text-terra">
+                        {film.originalTitle}
+                      </Link>
+                      <p className="mt-1 font-serif text-sm text-ink/65">
+                        {film.director} · {film.year}
+                      </p>
+                    </div>
                   </li>
                 ))}
               </ul>
             ) : null}
             {item.countryDocs.length > 0 ? (
-              <ul className="mt-4 space-y-2">
+              <ul className="mt-4 grid gap-4 md:grid-cols-2">
                 {item.countryDocs.map((doc) => (
-                  <li key={doc.id}>
-                    <Link href={documentaryHref(doc.slug)} className="text-ink hover:text-terra">
-                      {doc.title}
+                  <li key={doc.id} className="border border-ink/15 p-4">
+                    <Link href={documentaryHref(doc.slug)} className="block">
+                      <DocumentaryCover doc={doc} />
+                      <span className="font-display text-xl text-ink hover:text-terra">
+                        {doc.title}
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -122,10 +142,21 @@ export default function CaraibesPage() {
           {dossiers.length === 0 ? (
             <p className="mt-4 font-serif text-ink/65">Aucun fonds caribéen publié.</p>
           ) : (
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-4 grid gap-4 md:grid-cols-2">
               {dossiers.map((dossier) => (
-                <li key={dossier.id}>
-                  <Link href={`/archives/${dossier.slug}`} className="text-ink hover:text-terra">
+                <li key={dossier.id} className="border border-ink/15 p-4">
+                  {dossier.assets[0]?.imageSrc ? (
+                    <div className="relative mb-3 h-40 overflow-hidden">
+                      <Image
+                        src={dossier.assets[0].imageSrc}
+                        alt={dossier.assets[0].title}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, 480px"
+                      />
+                    </div>
+                  ) : null}
+                  <Link href={`/archives/${dossier.slug}`} className="font-display text-xl text-ink hover:text-terra">
                     {dossier.title}
                   </Link>
                 </li>

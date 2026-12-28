@@ -226,6 +226,140 @@ export const PHOTOS = {
     caption:
       "Aire de repos Linda Dor, sur l’axe Accra-Kumasi, photographiée en 2023. Photographie de lieu : elle ne montre pas les chantiers de contournement visités le 22 décembre 2026.",
   },
+  souleymaneCisse: {
+    src: "/media/souleymane-cisse.jpg",
+    alt: "Portrait du cinéaste Souleymane Cissé",
+    credit: "Magicwindowz",
+    license: "CC BY-SA 4.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Ciss%C3%A9_2018.jpg",
+    caption:
+      "Souleymane Cissé, photographié en 2018. Portrait du réalisateur : ce n’est ni une affiche ni un photogramme de Yeelen.",
+  },
+  euzhanPalcy: {
+    src: "/media/euzhan-palcy.jpg",
+    alt: "Portrait d’Euzhan Palcy",
+    credit: "Harald Krichel",
+    license: "CC BY-SA 3.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Euzhan_Palcy-66418.jpg",
+    caption:
+      "Euzhan Palcy. Portrait de la réalisatrice : ce n’est ni une affiche ni un photogramme de La Rue Cases-Nègres.",
+  },
+  matiDiop: {
+    src: "/media/mati-diop.jpg",
+    alt: "Mati Diop à la Berlinale 2024",
+    credit: "Elena Ternovaja",
+    license: "CC BY-SA 3.0",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Mati_Diop_at_Berlinale_2024-1.jpg",
+    caption:
+      "Mati Diop à la Berlinale 2024. Portrait de la réalisatrice : ce n’est ni une affiche ni un photogramme d’Atlantique.",
+  },
+  wanuriKahiu: {
+    src: "/media/wanuri-kahiu.jpg",
+    alt: "Wanuri Kahiu au Festival de Sundance 2025",
+    credit: "Bryan Berlin",
+    license: "CC BY-SA 4.0",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Wanuri_Kahiu_at_the_2025_Sundance_Film_Festival.jpg",
+    caption:
+      "Wanuri Kahiu au Festival de Sundance 2025. Portrait de la réalisatrice : ce n’est ni une affiche ni un photogramme de Rafiki.",
+  },
+  sissako: {
+    src: "/media/sissako.jpg",
+    alt: "Abderrahmane Sissako à la cérémonie des César 2016",
+    credit: "Georges Biard",
+    license: "CC BY-SA 3.0",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Abderrahmane_Sissako_C%C3%A9sar_2016.jpg",
+    caption:
+      "Abderrahmane Sissako aux César 2016. Portrait du réalisateur : ce n’est ni une affiche ni un photogramme de Bamako.",
+  },
+  raoulPeck: {
+    src: "/media/raoul-peck.jpg",
+    alt: "Raoul Peck lors d’une conférence à Francfort en 2014",
+    credit: "Jojona",
+    license: "CC BY-SA 3.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Raoul_Peck_(2014).jpg",
+    caption:
+      "Raoul Peck à Francfort, 2014. Portrait du réalisateur : ce n’est ni une affiche ni un photogramme de I Am Not Your Negro.",
+  },
+  dakarCorniche: {
+    src: "/media/dakar-corniche.jpg",
+    alt: "Corniche Est et lagon à Dakar",
+    credit: "Ibfal",
+    license: "CC BY-SA 4.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Corniche_Est_Dakar_Lagon.jpg",
+    caption:
+      "Corniche Est, Dakar. Photographie de lieu au Sénégal : ce n’est ni une affiche ni un photogramme du film.",
+  },
+  dakarCornicheEst: {
+    src: "/media/dakar-corniche-est.jpg",
+    alt: "Vue depuis la route de la Corniche Est à Dakar",
+    credit: "jbdodane",
+    license: "CC BY 2.0",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:20130502-IMG_2224_(8750139759).jpg",
+    caption:
+      "Corniche Est, Dakar, vue vers l’Hôpital Principal. Photographie de lieu au Sénégal : ce n’est ni une affiche ni un photogramme du film.",
+  },
+  goreeIsland: {
+    src: "/media/goree-island.jpg",
+    alt: "Île de Gorée, Sénégal",
+    credit: "Adjoajo",
+    license: "CC BY-SA 4.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Goree_Island_2.jpg",
+    caption:
+      "Île de Gorée, Sénégal. Photographie de lieu : ce n’est ni une affiche ni un photogramme du film.",
+  },
+  dakarGoreeSunset: {
+    src: "/media/dakar-goree-sunset.jpg",
+    alt: "Coucher de soleil sur Dakar vu depuis Gorée",
+    credit: "Fawaz.tairou",
+    license: "CC BY 4.0",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Gor%C3%A9e_2024_-_coucher_de_soleil_sur_Dakar_-_25.jpg",
+    caption:
+      "Dakar vu depuis Gorée, 2024. Photographie de lieu au Sénégal : ce n’est ni une affiche ni un photogramme du film.",
+  },
+  ouagaFespaco: {
+    src: "/media/ouaga-fespaco.jpg",
+    alt: "Rue des étoiles sur l’avenue Kwame Nkrumah à Ouagadougou, pendant le FESPACO",
+    credit: "Yendifa",
+    license: "CC0",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:29_%C3%A9dition_du_FESPACO.jpg",
+    caption:
+      "Avenue Kwame Nkrumah, Ouagadougou, pendant le FESPACO. Photographie de lieu au Burkina Faso : ce n’est ni une affiche ni un photogramme du film.",
+  },
+  capeCoastCastle: {
+    src: "/media/cape-coast-castle.jpg",
+    alt: "Cape Coast Castle, Ghana",
+    credit: "Matti Blume",
+    license: "CC BY-SA 4.0",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Castle,_Cape_Coast_(P1100223).jpg",
+    caption:
+      "Cape Coast Castle, Ghana. Photographie de lieu liée à la mémoire de la traite : ce n’est ni une affiche ni un photogramme de Sankofa.",
+  },
+  martiniqueStJames: {
+    src: "/media/martinique-st-james.jpg",
+    alt: "Plantation St. James en Martinique",
+    credit: "J. Depaz",
+    license: "Public domain",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:J._Depaz_-_Plantation_St._James,_Martinique_5610827445.jpg",
+    caption:
+      "Plantation St. James, Martinique. Photographie ancienne de lieu : ce n’est ni une affiche ni un photogramme de La Rue Cases-Nègres.",
+  },
+  bamako: {
+    src: "/media/bamako.jpg",
+    alt: "Vue de Bamako en 2004",
+    credit: "Syced",
+    license: "CC0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:2004_June_23,_Bamako_2.jpg",
+    caption:
+      "Bamako, 2004. Photographie de lieu : ce n’est ni une affiche ni un photogramme du film.",
+  },
 } as const satisfies Record<string, CreditedPhoto>;
 
 export function photoCreditLine(photo: CreditedPhoto): string {

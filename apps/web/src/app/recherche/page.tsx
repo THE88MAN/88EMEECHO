@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { PageMasthead } from "@/components/journal/PageMasthead";
 import { searchIndex } from "@/lib/cms";
@@ -47,7 +48,7 @@ export default async function RecherchePage({ searchParams }: Props) {
         )}
 
         {forbidden && (
-          <p className="mt-8 border border-terra/40 bg-ink p-4 font-serif text-sm text-ink/70">
+          <p className="mt-8 border border-terra/40 bg-ink p-4 font-serif text-sm text-ivory/80">
             Requête liée à une source journalistique interdite. Aucun résultat
             éditorial servi.
           </p>
@@ -60,7 +61,21 @@ export default async function RecherchePage({ searchParams }: Props) {
         {results.length > 0 && (
           <ul className="mt-10 divide-y divide-ink/10 border-y border-ink/15">
             {results.map((r) => (
-              <li key={`${r.type}-${r.id}`} className="py-5">
+              <li key={`${r.type}-${r.id}`} className="grid gap-4 py-5 md:grid-cols-[10rem_1fr]">
+                {r.imageSrc ? (
+                  <Link href={r.href} className="relative block h-28 overflow-hidden border border-ink/10">
+                    <Image
+                      src={r.imageSrc}
+                      alt={r.imageAlt ?? r.title}
+                      fill
+                      className="object-cover"
+                      sizes="160px"
+                    />
+                  </Link>
+                ) : (
+                  <div className="hidden md:block" />
+                )}
+                <div>
                 <p className="font-sans text-[11px] uppercase tracking-widest text-gold/70">
                   {r.meta}
                 </p>
@@ -73,6 +88,7 @@ export default async function RecherchePage({ searchParams }: Props) {
                 <p className="mt-1 font-serif text-sm text-ink/55">
                   {publicCopy(r.dek)}
                 </p>
+                </div>
               </li>
             ))}
           </ul>

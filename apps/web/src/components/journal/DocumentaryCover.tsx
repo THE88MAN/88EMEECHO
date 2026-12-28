@@ -37,9 +37,9 @@ export function DocumentaryCover({
       <div className="relative aspect-video overflow-hidden border border-ink/10 bg-ink">
         <Image
           src={doc.coverSrc}
-          alt={`Miniature officielle : ${publicCopy(doc.title)}`}
+          alt={publicCopy(doc.title)}
           fill
-          className="object-cover"
+          className="object-cover object-top"
           sizes="(max-width: 768px) 100vw, 720px"
           priority={priority}
         />

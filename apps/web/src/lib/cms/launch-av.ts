@@ -1,3 +1,4 @@
+import { PHOTOS, type CreditedPhoto } from "./media";
 import type { GeoRegion } from "./types";
 
 export type FilmRecord = {
@@ -16,6 +17,7 @@ export type FilmRecord = {
   region: GeoRegion;
   wikipediaUrl: string;
   legalWatchUrl: string | null;
+  photo: CreditedPhoto;
 };
 
 export type OriginalDoc = {
@@ -39,6 +41,7 @@ export type RecommendedDoc = {
   wikipediaUrl: string;
   legalWatchUrl: string | null;
   region: GeoRegion;
+  photo: CreditedPhoto;
 };
 
 export const FILM_CATEGORIES = [
@@ -64,12 +67,13 @@ export const films: FilmRecord[] = [
     synopsis:
       "Premier long métrage d’Ousmane Sembène, adapté d’une nouvelle de son recueil Voltaïque. Le film suit une jeune femme sénégalaise employée dans une famille française.",
     context:
-      "Wikipedia le présente comme le début de long métrage de Sembène, en 1966. Aucune affiche sous licence libre n’a été retenue.",
+      "Wikipedia le présente comme le début de long métrage de Sembène, en 1966. Aucune affiche officielle sous licence libre n’a été retenue. La photographie associée montre la Corniche de Dakar.",
     distinction: null,
     category: "Les classiques",
     region: "afrique",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Black_Girl_(1966_film)",
     legalWatchUrl: null,
+    photo: PHOTOS.dakarCorniche,
   },
   {
     slug: "touki-bouki",
@@ -88,6 +92,7 @@ export const films: FilmRecord[] = [
     region: "afrique",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Touki_Bouki",
     legalWatchUrl: null,
+    photo: PHOTOS.goreeIsland,
   },
   {
     slug: "yeelen",
@@ -106,6 +111,7 @@ export const films: FilmRecord[] = [
     region: "afrique",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Yeelen",
     legalWatchUrl: null,
+    photo: PHOTOS.souleymaneCisse,
   },
   {
     slug: "la-rue-cases-negres",
@@ -124,6 +130,7 @@ export const films: FilmRecord[] = [
     region: "caraibes-antilles",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Sugar_Cane_Alley",
     legalWatchUrl: null,
+    photo: PHOTOS.euzhanPalcy,
   },
   {
     slug: "the-harder-they-come",
@@ -142,6 +149,7 @@ export const films: FilmRecord[] = [
     region: "caraibes-antilles",
     wikipediaUrl: "https://en.wikipedia.org/wiki/The_Harder_They_Come",
     legalWatchUrl: null,
+    photo: PHOTOS.kingston,
   },
   {
     slug: "borom-sarret",
@@ -160,6 +168,7 @@ export const films: FilmRecord[] = [
     region: "afrique",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Borom_Sarret",
     legalWatchUrl: null,
+    photo: PHOTOS.dakarCornicheEst,
   },
   {
     slug: "yaaba",
@@ -178,6 +187,7 @@ export const films: FilmRecord[] = [
     region: "afrique",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Yaaba",
     legalWatchUrl: null,
+    photo: PHOTOS.ouagaFespaco,
   },
   {
     slug: "atlantique",
@@ -196,6 +206,7 @@ export const films: FilmRecord[] = [
     region: "afrique",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Atlantics",
     legalWatchUrl: null,
+    photo: PHOTOS.matiDiop,
   },
   {
     slug: "rafiki",
@@ -214,6 +225,7 @@ export const films: FilmRecord[] = [
     region: "afrique",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Rafiki_(film)",
     legalWatchUrl: null,
+    photo: PHOTOS.wanuriKahiu,
   },
   {
     slug: "moolaade",
@@ -232,6 +244,7 @@ export const films: FilmRecord[] = [
     region: "afrique",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Moolaadé",
     legalWatchUrl: null,
+    photo: PHOTOS.ouagaFespaco,
   },
   {
     slug: "mandabi",
@@ -250,6 +263,7 @@ export const films: FilmRecord[] = [
     region: "afrique",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Mandabi",
     legalWatchUrl: null,
+    photo: PHOTOS.dakarGoreeSunset,
   },
   {
     slug: "hyenes",
@@ -268,6 +282,7 @@ export const films: FilmRecord[] = [
     region: "afrique",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Hyenas_(1992_film)",
     legalWatchUrl: null,
+    photo: PHOTOS.dakarCorniche,
   },
   {
     slug: "bamako",
@@ -286,6 +301,7 @@ export const films: FilmRecord[] = [
     region: "afrique",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Bamako_(film)",
     legalWatchUrl: null,
+    photo: PHOTOS.sissako,
   },
   {
     slug: "sankofa",
@@ -304,6 +320,7 @@ export const films: FilmRecord[] = [
     region: "afrique",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Sankofa_(film)",
     legalWatchUrl: null,
+    photo: PHOTOS.capeCoastCastle,
   },
   {
     slug: "xala",
@@ -322,6 +339,7 @@ export const films: FilmRecord[] = [
     region: "afrique",
     wikipediaUrl: "https://en.wikipedia.org/wiki/Xala",
     legalWatchUrl: null,
+    photo: PHOTOS.goreeIsland,
   },
 ];
 
@@ -368,6 +386,7 @@ export const recommendedDocs: RecommendedDoc[] = [
     wikipediaUrl: "https://en.wikipedia.org/wiki/I_Am_Not_Your_Negro",
     legalWatchUrl: null,
     region: "caraibes-antilles",
+    photo: PHOTOS.raoulPeck,
   },
   {
     slug: "life-and-debt",
@@ -381,6 +400,7 @@ export const recommendedDocs: RecommendedDoc[] = [
     wikipediaUrl: "https://en.wikipedia.org/wiki/Life_and_Debt",
     legalWatchUrl: null,
     region: "caraibes-antilles",
+    photo: PHOTOS.kingston,
   },
 ];
 

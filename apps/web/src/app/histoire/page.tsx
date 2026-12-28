@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { PageMasthead } from "@/components/journal/PageMasthead";
 import { ArticleCard } from "@/components/cms/ArticleCard";
@@ -138,6 +139,17 @@ export default async function HistoirePage({ searchParams }: Props) {
                 href={dossierHref(d)}
                 className="card-lift border border-ink/15 p-5"
               >
+                {d.assets[0]?.imageSrc ? (
+                  <div className="relative mb-4 h-44 overflow-hidden">
+                    <Image
+                      src={d.assets[0].imageSrc}
+                      alt={publicCopy(d.assets[0].title)}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 480px"
+                    />
+                  </div>
+                ) : null}
                 <h3 className="font-display text-2xl text-ink">
                   {publicCopy(d.title)}
                 </h3>

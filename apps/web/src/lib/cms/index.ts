@@ -1,5 +1,5 @@
 import { rubricsMeta } from "@/lib/demo/content";
-import { listDocumentaries } from "./documentaries";
+import { listDocumentaries, listRecommendedDocumentaries } from "./documentaries";
 import { films } from "./launch-av";
 import { adminRoles } from "./seed";
 import {
@@ -215,11 +215,11 @@ export function getFeaturedDossier(): LibraryDossier | undefined {
 }
 
 export type SearchHit =
-  | { type: "article"; id: string; title: string; dek: string; href: string; meta: string }
-  | { type: "dossier"; id: string; title: string; dek: string; href: string; meta: string }
-  | { type: "documentaire"; id: string; title: string; dek: string; href: string; meta: string }
-  | { type: "source"; id: string; title: string; dek: string; href: string; meta: string }
-  | { type: "film"; id: string; title: string; dek: string; href: string; meta: string };
+  | { type: "article"; id: string; title: string; dek: string; href: string; meta: string; imageSrc?: string | null; imageAlt?: string }
+  | { type: "dossier"; id: string; title: string; dek: string; href: string; meta: string; imageSrc?: string | null; imageAlt?: string }
+  | { type: "documentaire"; id: string; title: string; dek: string; href: string; meta: string; imageSrc?: string | null; imageAlt?: string }
+  | { type: "source"; id: string; title: string; dek: string; href: string; meta: string; imageSrc?: string | null; imageAlt?: string }
+  | { type: "film"; id: string; title: string; dek: string; href: string; meta: string; imageSrc?: string | null; imageAlt?: string };
 
 function fold(value: string): string {
   return value
@@ -249,6 +249,8 @@ export function searchIndex(query: string): SearchHit[] {
         dek: a.dek,
         href: articleHref(a),
         meta: rubricTitle(a.rubricSlug),
+        imageSrc: a.coverSrc,
+        imageAlt: a.coverAlt ?? a.title,
       });
     }
   }
@@ -265,11 +267,13 @@ export function searchIndex(query: string): SearchHit[] {
         dek: d.summary,
         href: dossierHref(d),
         meta: "Archives",
+        imageSrc: d.assets[0]?.imageSrc,
+        imageAlt: d.assets[0]?.title ?? d.title,
       });
     }
   }
 
-  for (const doc of listDocumentaries()) {
+  for (const doc of [...listDocumentaries(), ...listRecommendedDocumentaries()]) {
     if (doc.articleSlug && hits.some((h) => h.type === "article" && h.href === `/articles/${doc.articleSlug}`)) {
       continue;
     }
@@ -285,6 +289,8 @@ export function searchIndex(query: string): SearchHit[] {
         dek: doc.synopsis,
         href: documentaryHref(doc.slug),
         meta: "Documentaires",
+        imageSrc: doc.coverSrc,
+        imageAlt: doc.title,
       });
     }
   }
@@ -320,6 +326,8 @@ export function searchIndex(query: string): SearchHit[] {
         dek: film.synopsis,
         href: `/cinema/${film.slug}`,
         meta: "Cinéma",
+        imageSrc: film.photo.src,
+        imageAlt: film.photo.alt,
       });
     }
   }
