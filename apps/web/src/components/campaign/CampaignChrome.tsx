@@ -8,8 +8,43 @@ import { MEASURE_COOKIE } from "@/lib/campaign/consent";
 
 const CHROME_HEIGHT_VAR = "--campaign-chrome-height";
 
-function setChromeHeight(px: number) {
-  document.documentElement.style.setProperty(CHROME_HEIGHT_VAR, `${px}px`);
+function readChromeHeight() {
+  const raw = getComputedStyle(document.documentElement)
+    .getPropertyValue(CHROME_HEIGHT_VAR)
+    .trim();
+  const value = Number.parseFloat(raw);
+  return Number.isFinite(value) ? value : 0;
+}
+
+function revealFooterIfCovered(chromeHeight: number) {
+  if (chromeHeight <= 0) return;
+  const footer = document.querySelector("footer");
+  if (!footer) return;
+  const rect = footer.getBoundingClientRect();
+  const chromeTop = window.innerHeight - chromeHeight;
+  const footerInReach =
+    rect.top < window.innerHeight &&
+    rect.bottom > 0 &&
+    rect.bottom <= window.innerHeight + chromeHeight;
+  if (!footerInReach) return;
+  const overlap = rect.bottom - chromeTop;
+  if (overlap > 1) window.scrollBy(0, overlap);
+}
+
+function distanceFromBottom() {
+  const root = document.documentElement;
+  return root.scrollHeight - window.scrollY - window.innerHeight;
+}
+
+function setChromeHeight(px: number, keepAtBottom = false) {
+  const next = Math.max(0, px);
+  const previous = readChromeHeight();
+  document.documentElement.style.setProperty(CHROME_HEIGHT_VAR, `${next}px`);
+  if (keepAtBottom) {
+    window.scrollTo(0, document.documentElement.scrollHeight);
+    return;
+  }
+  if (next > previous) revealFooterIfCovered(next);
 }
 
 export type CampaignChromeState = {
@@ -79,11 +114,21 @@ function ConsentBanner({
 export function CampaignChrome({ state }: { state: CampaignChromeState }) {
   const pathname = usePathname();
   const chromeRef = useRef<HTMLDivElement>(null);
+  const pinnedToBottom = useRef(false);
   const [consent, setConsent] = useState<ConsentState>("pending");
 
   useEffect(() => {
     setConsent(readConsent());
   }, []);
+
+  useEffect(() => {
+    const syncPinned = () => {
+      pinnedToBottom.current = distanceFromBottom() <= 8;
+    };
+    syncPinned();
+    window.addEventListener("scroll", syncPinned, { passive: true });
+    return () => window.removeEventListener("scroll", syncPinned);
+  }, [pathname]);
 
   const showFloat =
     state.active &&
@@ -107,7 +152,9 @@ export function CampaignChrome({ state }: { state: CampaignChromeState }) {
       return;
     }
     const update = () => {
-      setChromeHeight(Math.ceil(node.getBoundingClientRect().height));
+      const keepAtBottom = pinnedToBottom.current;
+      setChromeHeight(Math.ceil(node.getBoundingClientRect().height), keepAtBottom);
+      if (keepAtBottom) pinnedToBottom.current = true;
     };
     update();
     const observer = new ResizeObserver(update);
