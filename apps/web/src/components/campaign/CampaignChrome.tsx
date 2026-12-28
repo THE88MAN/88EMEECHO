@@ -2,9 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { UluleLink } from "@/components/campaign/UluleLink";
 import { MEASURE_COOKIE } from "@/lib/campaign/consent";
+
+const CHROME_HEIGHT_VAR = "--campaign-chrome-height";
+
+function setChromeHeight(px: number) {
+  document.documentElement.style.setProperty(CHROME_HEIGHT_VAR, `${px}px`);
+}
 
 export type CampaignChromeState = {
   campaignUrl: string;
@@ -72,22 +78,55 @@ function ConsentBanner({
 
 export function CampaignChrome({ state }: { state: CampaignChromeState }) {
   const pathname = usePathname();
+  const chromeRef = useRef<HTMLDivElement>(null);
   const [consent, setConsent] = useState<ConsentState>("pending");
 
   useEffect(() => {
     setConsent(readConsent());
   }, []);
 
-  if (pathname.startsWith("/admin") || consent === "pending") return null;
-
   const showFloat =
-    state.active && state.showFloatingButton && pathname !== "/soutenir";
+    state.active &&
+    state.showFloatingButton &&
+    pathname !== "/soutenir" &&
+    !pathname.startsWith("/admin");
   const consentOpen = consent === null;
+  const visible =
+    !pathname.startsWith("/admin") &&
+    consent !== "pending" &&
+    (showFloat || consentOpen);
 
-  if (!showFloat && !consentOpen) return null;
+  useEffect(() => {
+    if (!visible) {
+      setChromeHeight(0);
+      return;
+    }
+    const node = chromeRef.current;
+    if (!node) {
+      setChromeHeight(0);
+      return;
+    }
+    const update = () => {
+      setChromeHeight(Math.ceil(node.getBoundingClientRect().height));
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(node);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [visible, showFloat, consentOpen]);
+
+  useEffect(() => {
+    return () => setChromeHeight(0);
+  }, []);
+
+  if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40">
+    <div ref={chromeRef} className="fixed inset-x-0 bottom-0 z-40">
       {showFloat ? (
         <div className="border-t border-gold/30 bg-ink px-[4vw] py-2 md:hidden">
           <UluleLink href={state.campaignUrl} placement="flottant" className="btn-gold w-full">
